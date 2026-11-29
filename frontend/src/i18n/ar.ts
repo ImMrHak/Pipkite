@@ -68,7 +68,7 @@ export const ar: Dict = {
     homeAria: 'الصفحة الرئيسية لـ Pipkite',
   },
 
-  nav: { how: 'كيف يعمل', features: 'المزايا', speed: 'السرعة', ai: 'الذكاء الاصطناعي', guide: 'الدليل', faq: 'الأسئلة', contact: 'تواصل معنا' },
+  nav: { how: 'كيف يعمل', guide: 'دليل الإعداد', faq: 'الأسئلة', contact: 'تواصل معنا' },
 
   footer: {
     tagline: 'ناسخ مجاني لإشارات Telegram إلى MetaTrader 5 لنظام Windows. يقرأ معظم التنسيقات ويتعلّم الباقي.',

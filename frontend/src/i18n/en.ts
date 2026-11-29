@@ -68,7 +68,7 @@ export const en = {
     homeAria: 'Pipkite home',
   },
 
-  nav: { how: 'How it works', features: 'Features', speed: 'Speed', ai: 'AI', guide: 'Guide', faq: 'FAQ', contact: 'Contact Us' },
+  nav: { how: 'How it works', guide: 'Setup guide', faq: 'FAQ', contact: 'Contact Us' },
 
   footer: {
     tagline: 'Free Telegram-to-MetaTrader 5 signal copier for Windows. Reads most signal formats, learns the rest.',

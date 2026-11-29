@@ -67,7 +67,7 @@ export const es: Dict = {
     homeAria: 'Inicio de Pipkite',
   },
 
-  nav: { how: 'Cómo funciona', features: 'Funciones', speed: 'Velocidad', ai: 'IA', guide: 'Guía', faq: 'Preguntas', contact: 'Contáctanos' },
+  nav: { how: 'Cómo funciona', guide: 'Guía de instalación', faq: 'Preguntas', contact: 'Contáctanos' },
 
   footer: {
     tagline: 'Copiador gratis de señales de Telegram a MetaTrader 5 para Windows. Lee la mayoría de formatos y aprende el resto.',
