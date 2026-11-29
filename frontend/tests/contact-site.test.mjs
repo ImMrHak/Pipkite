@@ -8,21 +8,45 @@ const alternateLinks = (markup) => [...markup.matchAll(/hreflang="([^"]+)" href=
   .sort();
 
 const locales = [
-  ['en', '', 'index.html', 'Contact Us'],
-  ['fr', '/fr', 'fr.html', 'Contactez-nous'],
-  ['es', '/es', 'es.html', 'Contáctanos'],
-  ['ar', '/ar', 'ar.html', 'تواصل معنا'],
+  ['en', '', 'index.html', 'Contact Us', 'Home'],
+  ['fr', '/fr', 'fr.html', 'Contactez-nous', 'Accueil'],
+  ['es', '/es', 'es.html', 'Contáctanos', 'Inicio'],
+  ['ar', '/ar', 'ar.html', 'تواصل معنا', 'الرئيسية'],
 ];
 
-for (const [locale, prefix, home, label] of locales) {
+function assertNavigation(page, prefix, currentPage, homeLabel) {
+  const header = page.match(/<header id="site-header"[^>]*>(.*?)<\/header>/s)?.[1];
+  assert.ok(header);
+  const menus = [...header.matchAll(/<nav\b[^>]*>(.*?)<\/nav>/gs)];
+  assert.equal(menus.length, 2); // desktop and mobile
+
+  const home = prefix || '/';
+  for (const [, menu] of menus) {
+    const links = [...menu.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+    assert.deepEqual(links.slice(0, 5).map(([, href]) => href), [
+      home, `${home}#how`, `${prefix}/telegram-to-mt5-copier`, `${home}#faq`, `${prefix}/contact`,
+    ]);
+    assert.equal(links[0][2].trim(), homeLabel);
+    assert.doesNotMatch(menu, /href="[^"]*#(?:features|speed|ai)"/);
+    const currentLinks = links.filter(([anchor]) => anchor.includes('aria-current="page"'));
+    assert.deepEqual(currentLinks.map(([, href]) => href), [currentPage]);
+  }
+}
+
+for (const [locale, prefix, home, label, homeLabel] of locales) {
   test(`publishes a standalone contact page and navigation in ${locale}`, async () => {
     const path = `${prefix}/contact`;
     const homepage = await read(home);
+    assertNavigation(homepage, prefix, prefix || '/', homeLabel);
+    for (const section of ['how', 'features', 'speed', 'ai', 'faq']) {
+      assert.ok(homepage.includes(`id="${section}"`), `Homepage section #${section}`);
+    }
     const link = new RegExp(`<a\\b[^>]*href="${path}"[^>]*>\\s*${label}\\s*</a>`, 'g');
     assert.equal([...homepage.matchAll(link)].length, 3); // desktop, mobile, footer
     assert.doesNotMatch(homepage, /data-support-widget|data-contact-form/);
 
     const page = await read(`${path.slice(1)}.html`);
+    assertNavigation(page, prefix, path, homeLabel);
     const title = page.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.equal(title?.match(/Pipkite/g)?.length, 1);
     assert.match(page, /<meta name="description" content="[^"]+"/);
