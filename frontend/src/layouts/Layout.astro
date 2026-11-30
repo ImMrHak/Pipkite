@@ -155,22 +155,26 @@ const jsonLd = JSON.stringify(graph(organization(site), website(site, lang), ...
       }
 
       document.addEventListener('click', async (ev) => {
-        const btn = (ev.target as HTMLElement).closest<HTMLElement>('[data-copy], [data-copy-target]');
+        if (!(ev.target instanceof Element)) return;
+        const btn = ev.target.closest<HTMLElement>('[data-copy], [data-copy-target]');
         if (!btn) return;
+        const status = btn.dataset.copyStatus ? document.getElementById(btn.dataset.copyStatus) : null;
         const text =
           btn.dataset.copy ??
           document.querySelector(btn.dataset.copyTarget ?? '')?.textContent?.trim() ??
           '';
         try {
           await navigator.clipboard.writeText(text);
+          const copied = document.body.dataset.copied ?? 'Copied';
+          if (status) status.textContent = copied;
           const label = btn.querySelector('[data-copy-label]');
           if (label) {
             const old = label.textContent;
-            label.textContent = document.body.dataset.copied ?? 'Copied';
+            label.textContent = copied;
             setTimeout(() => (label.textContent = old), 1500);
           }
         } catch {
-          // clipboard blocked, ignore
+          if (status) status.textContent = status.dataset.copyFailure ?? '';
         }
       });
     </script>

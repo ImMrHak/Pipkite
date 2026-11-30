@@ -26,7 +26,7 @@ const activeLink = 'aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg
   class="sticky top-0 z-40 border-b border-line bg-bg"
   data-home={path === '/' ? '' : undefined}
 >
-  <div class="container-page flex h-16 items-center justify-between gap-3">
+  <div class="container-page flex h-16 items-center justify-between gap-3 xl:max-w-7xl">
     <a href={L('/')} aria-label={d.common.homeAria}><Logo /></a>
 
     <nav class="hidden items-center gap-0.5 xl:flex" aria-label={d.common.mainNav}>
@@ -84,11 +84,15 @@ const activeLink = 'aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg
         <Icon name="moon" class="dark:hidden" />
       </button>
       <a href={L('/license')} aria-current={path === '/license' ? 'page' : undefined}
-        class="btn-ghost hidden min-h-11 !px-4 !py-2 whitespace-nowrap sm:inline-flex">{d.common.freeKey}</a>
+        class="btn-ghost hidden min-h-11 !px-4 !py-2 whitespace-nowrap md:inline-flex">{d.common.freeKey}</a>
       <a href={L('/download')} aria-current={path === '/download' ? 'page' : undefined}
-        class="btn-primary hidden min-h-11 !px-4 !py-2 whitespace-nowrap shadow-none sm:inline-flex">
+        class="btn-primary hidden min-h-11 !px-4 !py-2 whitespace-nowrap shadow-none md:inline-flex">
         <Icon name="download" size={16} />
         {d.common.download}
+      </a>
+      <a href={L('/donate')} aria-current={path === '/donate' ? 'page' : undefined}
+        class:list={['btn-ghost hidden min-h-11 !px-3 !py-2 whitespace-nowrap md:inline-flex', activeLink]}>
+        {d.donate.nav}
       </a>
       <button
         id="menu-toggle"
@@ -113,11 +117,13 @@ const activeLink = 'aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg
           </a>
         ))
       }
-      <div class="mt-3 grid grid-cols-2 gap-2 sm:hidden">
-        <a href={L('/license')} aria-current={path === '/license' ? 'page' : undefined} class="btn-ghost">{d.common.freeKey}</a>
-        <a href={L('/download')} aria-current={path === '/download' ? 'page' : undefined} class="btn-primary shadow-none">
+      <div class="mt-3 grid grid-cols-2 gap-2 md:hidden">
+        <a href={L('/license')} aria-current={path === '/license' ? 'page' : undefined} class="btn-ghost col-span-2">{d.common.freeKey}</a>
+        <a href={L('/download')} aria-current={path === '/download' ? 'page' : undefined} class="btn-primary min-h-11 !px-2.5 shadow-none">
           <Icon name="download" size={16} /> {d.common.download}
         </a>
+        <a href={L('/donate')} aria-current={path === '/donate' ? 'page' : undefined}
+          class:list={['btn-ghost min-h-11 !px-2.5', activeLink]}>{d.donate.nav}</a>
       </div>
     </nav>
   </div>

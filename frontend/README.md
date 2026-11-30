@@ -41,6 +41,9 @@ Copy `.env.example` to `.env` and fill it in:
 | `PUBLIC_DOWNLOAD_BASE` | Where the installer and zip are hosted. Leave empty to serve them from `/downloads`. `{version}` is replaced with the site version, e.g. `https://github.com/ImMrHak/Pipkite/releases/download/v{version}`. |
 | `PUBLIC_DOWNLOADS_MIN` | The download counter only appears from this number on (default 500, `0` = always). |
 | `PUBLIC_SUPPORT_TURNSTILE_SITE_KEY` | Optional public site key. Pair it with the backend secret and hostname for the same Cloudflare widget. |
+| `PUBLIC_DONATION_BTC_ADDRESS` | Optional public receiving address for BTC on Bitcoin mainnet. |
+| `PUBLIC_DONATION_SOL_ADDRESS` | Optional public receiving address for native SOL on Solana mainnet. |
+| `PUBLIC_DONATION_ETH_ADDRESS` | Optional public receiving address for native ETH on Ethereum mainnet. |
 
 ## Contact Us
 
@@ -50,13 +53,31 @@ Keep `PUBLIC_API_BASE` unset for same-origin requests. For a separate API origin
 See `SUPPORT-CONTACT.md` in the private backend for email settings and delivery retries.
 After building, run `node --test tests/contact-site.test.mjs` to verify the page and navigation in all four languages.
 
+## Crypto donations
+
+Use **Donate** beside **Download** in the navigation. Each card shows copy,
+QR and wallet controls once its public address is configured. Cards with empty settings show that
+their receiving address is unavailable. The donation pages are marked `noindex` and omitted from the
+sitemap until at least one address is configured.
+
+Set the public mainnet receiving addresses in `frontend/.env` for local development, or in the
+server `.env` for the Docker Compose build. Restart Astro or rebuild the website when you update the
+addresses. Keep private keys and recovery phrases in your wallet.
+
+The build rejects malformed addresses, Bitcoin testnet addresses and invalid Ethereum checksums on
+mixed-case addresses. Ethereum and Solana address formats do not identify the network. Before
+publishing, check the network in your receiving wallet and compare its address with the address
+shown, copied and scanned from the page.
+
+Run `node --test tests/donation.test.mjs` for the address validation checks.
+
 ## Project layout
 
 ```
 frontend/
 ├── src/
 │   ├── i18n/         all the text, one file per language (en.ts is the reference)
-│   ├── views/        the pages: Home, Download, License, Guide, Contact, Changelog, Privacy, 404
+│   ├── views/        the pages: Home, Download, License, Guide, Contact, Donate, Changelog, Privacy, 404
 │   ├── pages/        the routes (English at /, other languages at /fr, /es, /ar)
 │   ├── components/   header, footer and home page sections
 │   ├── layouts/      the shared page layout

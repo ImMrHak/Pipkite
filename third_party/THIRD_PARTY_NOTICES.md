@@ -11,6 +11,10 @@
 | zlib (`z.dll`) | vcpkg `zlib:x64-windows` | zlib license (`licenses/zlib-LICENSE.txt`) | TDLib dependency (shipped) |
 | Spring Boot | 4.1.1 (backend only) | Apache License 2.0 | AI backend |
 | Apache Maven Wrapper | 3.3.4 / Maven 3.9.16 (backend build only) | Apache License 2.0 | Backend build |
+| [@scure/base](https://github.com/paulmillr/scure-base) | 2.4.0 | MIT (license in npm package) | Decode and validate donation addresses at website build time |
+| [@noble/hashes](https://github.com/paulmillr/noble-hashes) | 2.4.0 | MIT (license in npm package) | Verify Ethereum address checksums at website build time |
+| [uqr](https://github.com/unjs/uqr) | 0.1.3 | MIT (license in npm package) | Generate donation QR codes at website build time |
+| [Cryptocurrency Icons](https://github.com/spothq/cryptocurrency-icons/tree/1a63530be6e374711a8554f31b17e4cb92c25fa5) | `1a63530` | CC0 1.0 | Bitcoin, Solana and Ethereum icons on the donation page |
 
 Windows CNG, DPAPI, WinHTTP and named pipes are operating-system APIs. MetaTrader 5 and MQL5 are
 products of MetaQuotes; SignalRelay ships its own EA (source and compiled .ex5) and a bridge DLL that it

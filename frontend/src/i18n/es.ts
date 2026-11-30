@@ -329,6 +329,26 @@ export const es: Dict = {
     lead: 'Descarga gratis, clave gratis y un asistente de configuración guiado.',
   },
 
+  donate: {
+    title: 'Apoya a Pipkite',
+    nav: 'Donar',
+    lead: 'Ayuda a financiar el desarrollo y el mantenimiento de Pipkite. Las donaciones son opcionales.',
+    coins: {
+      btc: { name: 'Bitcoin', network: 'Red principal de Bitcoin' },
+      sol: { name: 'Solana', network: 'Red principal de Solana' },
+      eth: { name: 'Ethereum', network: 'Red principal de Ethereum' },
+    },
+    send: 'Envía la moneda indicada por la red correspondiente. Comprueba la dirección completa en tu cartera antes de confirmar.',
+    address: 'Dirección de recepción',
+    copy: 'Copiar dirección',
+    copyFailed: 'El portapapeles no está disponible. Selecciona y copia la dirección de arriba.',
+    openWallet: 'Abrir en la cartera',
+    qr: (coin: string) => `Código QR de la dirección de ${coin} de Pipkite`,
+    scan: 'Mostrar el código QR',
+    public: 'Las transferencias se registran en una cadena de bloques pública.',
+    unavailable: 'Dirección de recepción aún no disponible.',
+  },
+
   download: {
     breadcrumb: 'Descargar',
     h1: 'Descarga el copiador gratis de Telegram a MT5',
