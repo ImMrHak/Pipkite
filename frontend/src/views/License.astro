@@ -126,6 +126,8 @@ const e = lc.errors;
 </Layout>
 
 <script>
+  import { trackWebsiteAction } from '../analytics/browser';
+
   const form = document.getElementById('license-form') as HTMLFormElement;
   const msg = form.dataset;
   const error = document.getElementById('form-error')!;
@@ -175,6 +177,7 @@ const e = lc.errors;
 
       const data = await res.json();
       if (data?.status !== 'ACTIVE') throw new Error(msg.errUnexpected);
+      trackWebsiteAction('license_request_succeeded');
       document.querySelector('#email-sent strong')!.textContent = email;
       form.reset();
       (document.getElementById('result') as HTMLDialogElement).showModal();

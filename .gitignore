@@ -11,6 +11,8 @@ out/
 dist/
 backend/target/
 # Secrets and signing keys never belong in source control
+/.env
+.local-umami/
 *.key
 devkeys/
 # Local data

@@ -6,7 +6,7 @@ It has the landing page, the download page, the free license key page, a step-by
 changelog, privacy page and Contact Us page, in **English, French, Spanish and Arabic** (Arabic is right-to-left).
 
 Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). The result is plain static
-HTML with no third-party analytics. The optional Turnstile script loads when a visitor needs to verify a support request.
+HTML with optional self-hosted analytics. The Turnstile script loads when a visitor needs to verify a support request.
 
 ## Quick start
 
@@ -41,6 +41,7 @@ Copy `.env.example` to `.env` and fill it in:
 | `PUBLIC_DOWNLOAD_BASE` | Where the installer and zip are hosted. Leave empty to serve them from `/downloads`. `{version}` is replaced with the site version, e.g. `https://github.com/ImMrHak/Pipkite/releases/download/v{version}`. |
 | `PUBLIC_DOWNLOADS_MIN` | The download counter only appears from this number on (default 500, `0` = always). |
 | `PUBLIC_SUPPORT_TURNSTILE_SITE_KEY` | Optional public site key. Pair it with the backend secret and hostname for the same Cloudflare widget. |
+| `PUBLIC_UMAMI_WEBSITE_ID` | Optional public website ID for analytics. Enable it with the server bundle's Umami setup. |
 
 ## Contact Us
 
@@ -49,6 +50,14 @@ Keep `PUBLIC_API_BASE` unset for same-origin requests. For a separate API origin
 
 See `SUPPORT-CONTACT.md` in the private backend for email settings and delivery retries.
 After building, run `node --test tests/contact-site.test.mjs` to verify the page and navigation in all four languages.
+
+## Website analytics
+
+The server bundle includes a private Umami setup with a runbook at `umami/README.md`. The Caddy image serves the
+tracker and receives events on the website origin when the public website ID is set at build time. For static
+hosting or the nginx example, keep the website ID empty.
+
+After building, run `node --test tests/umami-*.test.mjs` to check the analytics payload and script policy.
 
 ## Project layout
 

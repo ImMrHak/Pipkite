@@ -6,6 +6,7 @@ import notoArabic from '../assets/fonts/noto-sans-arabic-subset.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { analyticsWebsiteId } from '../analytics/payload';
 import { API_BASE, DOWNLOADS_PUBLIC_MIN, SITE_NAME } from '../config';
 import { THEME_SCRIPT } from '../theme-script.mjs';
 import { abs, graph, organization, website } from '../seo/schema';
@@ -26,6 +27,7 @@ const { lang, path, title, description, schema = [], ogImage = '/og.png', ogType
 const d = t(lang);
 const meta = LOCALE_META[lang];
 const site = Astro.site!;
+const analyticsId = import.meta.env.PROD && !noindex ? analyticsWebsiteId(import.meta.env.PUBLIC_UMAMI_WEBSITE_ID) : undefined;
 const canonical = abs(site, localize(lang, path));
 const image = abs(site, ogImage);
 const alternates = LOCALES.map((l) => ({ lang: l, href: abs(site, localize(l, path)) }));
@@ -82,6 +84,8 @@ const jsonLd = JSON.stringify(graph(organization(site), website(site, lang), ...
     data-lang={lang}
     data-page={noindex ? undefined : path}
     data-downloads-min={DOWNLOADS_PUBLIC_MIN}
+    data-analytics-website={analyticsId}
+    data-analytics-origin={analyticsId ? site.origin : undefined}
   >
     <a
       href="#main"
@@ -95,6 +99,9 @@ const jsonLd = JSON.stringify(graph(organization(site), website(site, lang), ...
     <Footer lang={lang} />
 
     <script>
+      import { startWebsiteAnalytics, trackWebsiteAction } from '../analytics/browser';
+
+      startWebsiteAnalytics();
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
@@ -132,8 +139,12 @@ const jsonLd = JSON.stringify(graph(organization(site), website(site, lang), ...
       };
       if (body.page && !optedOut) send('pageview', { path: body.page, lang: body.lang });
       document.addEventListener('click', (ev) => {
-        const link = (ev.target as HTMLElement).closest<HTMLElement>('[data-dl]');
-        if (link) send('download', { kind: link.dataset.dl });
+        if (!(ev.target instanceof Element)) return;
+        const link = ev.target.closest<HTMLElement>('[data-dl]');
+        if (link) {
+          send('download', { kind: link.dataset.dl });
+          trackWebsiteAction('download_click', link.dataset.dl);
+        }
       });
 
       const counters = document.querySelectorAll<HTMLElement>('[data-downloads]');

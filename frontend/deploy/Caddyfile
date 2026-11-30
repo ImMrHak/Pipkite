@@ -1,5 +1,6 @@
 # env: SITE_DOMAIN, API_UPSTREAM (default localhost:8080), SITE_ROOT (default /srv),
 # ADMIN_DOMAIN and ADMIN_UPSTREAM (default localhost:4321) for the admin panel
+# PUBLIC_UMAMI_WEBSITE_ID gates the tracker. UMAMI_UPSTREAM defaults to localhost:3001.
 # not using `precompressed`: caddy 2.10 sends 206 for those even without a Range header
 
 {
@@ -39,6 +40,58 @@ www.{$SITE_DOMAIN:localhost} {
 	@static path /favicon.svg /apple-touch-icon.png /icon-*.png /og.png /site.webmanifest /downloads/*
 	header @static Cache-Control "public, max-age=86400"
 	header ?Cache-Control "public, max-age=0, must-revalidate"
+
+	# Collect from the website through two public routes. The Umami UI stays on the Access tunnel.
+	@analytics {
+		path /_analytics/*
+		expression `{env.PUBLIC_UMAMI_WEBSITE_ID} != ""`
+	}
+	handle @analytics {
+		@tracker {
+			path /_analytics/script.js
+			method GET
+		}
+		handle @tracker {
+			rewrite * /script.js?
+			reverse_proxy {$UMAMI_UPSTREAM:127.0.0.1:3001} {
+				header_up -Authorization
+				header_up -Cookie
+				header_up -Referer
+				header_down -Server
+				header_down -Set-Cookie
+			}
+		}
+		@optOut {
+			path /_analytics/api/send
+			method POST
+			expression `{http.request.header.DNT} == "1" || {http.request.header.Sec-GPC} == "1"`
+		}
+		handle @optOut {
+			header Cache-Control "no-store"
+			respond 204
+		}
+		@collector {
+			path /_analytics/api/send
+			method POST
+			header Origin https://{$SITE_DOMAIN:localhost}
+		}
+		handle @collector {
+			request_body {
+				max_size 16KB
+			}
+			rewrite * /api/send?
+			reverse_proxy {$UMAMI_UPSTREAM:127.0.0.1:3001} {
+				header_up X-Real-IP {client_ip}
+				header_up -Authorization
+				header_up -Cookie
+				header_up -Referer
+				header_down Cache-Control "no-store"
+				header_down -Server
+				header_down -Set-Cookie
+			}
+		}
+		respond 404
+	}
 
 	# only the endpoints the site and the app use, the rest 404s
 	handle /api/* {

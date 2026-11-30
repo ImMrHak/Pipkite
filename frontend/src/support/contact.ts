@@ -1,4 +1,5 @@
 import type { Dict } from '../i18n';
+import { trackWebsiteAction } from '../analytics/browser';
 import { verifyVisitor } from './turnstile';
 
 type ContactSession = {
@@ -112,6 +113,7 @@ export function mountContactForm(root: HTMLElement) {
       remember();
 
       reference.textContent = await sendTicket({ ...body, requestId });
+      trackWebsiteAction('support_request_accepted');
       delete session.pending;
       remember();
       form.reset();

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Website admins can use private Umami reports for traffic, download clicks and completed requests.
 - Find Home, the setup guide and support more easily in the website navigation.
 - Use Contact Us in the website navigation or footer to send a support request and get a reference number.
   The form gives you more room to write and has a centered send button. Find the support email and troubleshooting
