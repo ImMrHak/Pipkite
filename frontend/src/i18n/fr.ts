@@ -329,6 +329,26 @@ export const fr: Dict = {
     lead: 'Téléchargement gratuit, clé gratuite et assistant de configuration guidé.',
   },
 
+  donate: {
+    title: 'Soutenir Pipkite',
+    nav: 'Faire un don',
+    lead: 'Aidez à financer le développement et la maintenance de Pipkite. Les dons sont facultatifs.',
+    coins: {
+      btc: { name: 'Bitcoin', network: 'Réseau principal Bitcoin' },
+      sol: { name: 'Solana', network: 'Réseau principal Solana' },
+      eth: { name: 'Ethereum', network: 'Réseau principal Ethereum' },
+    },
+    send: 'Envoyez la cryptomonnaie indiquée sur le réseau correspondant. Vérifiez l’adresse complète dans votre portefeuille avant de confirmer.',
+    address: 'Adresse de réception',
+    copy: 'Copier l’adresse',
+    copyFailed: 'Le presse-papiers est indisponible. Sélectionnez et copiez l’adresse ci-dessus.',
+    openWallet: 'Ouvrir dans le portefeuille',
+    qr: (coin: string) => `Code QR de l’adresse ${coin} de Pipkite`,
+    scan: 'Afficher le code QR',
+    public: 'Les transferts sont inscrits sur une blockchain publique.',
+    unavailable: 'Adresse de réception pas encore disponible.',
+  },
+
   download: {
     breadcrumb: 'Télécharger',
     h1: 'Téléchargez le copieur Telegram vers MT5 gratuit',

@@ -1,0 +1,79 @@
+---
+import { renderSVG } from 'uqr';
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { donationCoins } from '../donations/config';
+import { t, type Lang } from '../i18n';
+import { breadcrumbs, webPage } from '../seo/schema';
+
+const { lang } = Astro.props as { lang: Lang };
+const { donate: d } = t(lang);
+const path = '/donate';
+const trail = [{ name: d.title, path }];
+const site = Astro.site!;
+const schema = [webPage(site, lang, path, d.title, d.lead), breadcrumbs(site, lang, trail)];
+const hasAddress = donationCoins.some((coin) => coin.payment);
+const qr = (uri: string) => `data:image/svg+xml;base64,${Buffer.from(renderSVG(uri, { border: 4, ecc: 'M' })).toString('base64')}`;
+---
+
+<Layout lang={lang} path={path} title={d.title} description={d.lead} schema={schema} noindex={!hasAddress}>
+  <div class="container-page pt-10 sm:pt-16">
+    <header class="mx-auto max-w-2xl text-center">
+      <Breadcrumbs lang={lang} trail={trail} />
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{d.title}</h1>
+      <p class="mx-auto mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{d.lead}</p>
+    </header>
+
+    <div class="mx-auto mt-8 grid max-w-5xl items-start gap-4 md:grid-cols-3 sm:mt-10">
+      {donationCoins.map(({ code, symbol, payment }) => {
+        const { name, network } = d.coins[code];
+        const titleId = `donation-${code}-title`;
+        const statusId = `donation-${code}-status`;
+
+        return (
+          <article class="card min-w-0 overflow-hidden" aria-labelledby={titleId} data-donation-coin={code}>
+            <div class="flex items-center gap-3.5 p-5 lg:p-6">
+              <img src={`/coins/${code}.svg`} width="48" height="48" class="size-12 shrink-0" alt="" />
+              <div class="min-w-0 grow">
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <h2 id={titleId} class="text-xl font-semibold tracking-tight">{name}</h2>
+                  <span dir="ltr" class="rounded-md bg-surface-2 px-1.5 py-0.5 text-xs font-medium text-muted">{symbol}</span>
+                </div>
+                <p class="mt-1 text-sm text-muted">{network}</p>
+              </div>
+            </div>
+
+            <div class="border-t border-line bg-bg p-4 lg:p-5">
+              {payment ? (
+                <div>
+                  <p class="text-sm font-medium">{d.address}</p>
+                  <code class="mt-2 block select-all rounded-lg bg-surface-2 p-3 text-start font-mono text-xs leading-relaxed break-all text-fg" dir="ltr" data-donation-address>{payment.address}</code>
+                  <button type="button" class="btn-primary mt-3 min-h-11 w-full shadow-none" data-copy={payment.address} data-copy-status={statusId}>
+                    <Icon name="copy" size={16} /> {d.copy}
+                  </button>
+                  <p id={statusId} class="text-sm text-muted not-empty:mt-2" role="status" data-copy-failure={d.copyFailed}></p>
+                  <details class="group mt-2">
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-lg px-2 text-center text-sm font-medium text-accent-strong hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+                      <Icon name="plus" size={16} class="shrink-0 transition group-open:rotate-45" /> {d.scan}
+                    </summary>
+                    <div class="space-y-3 pt-2 text-center">
+                      <img src={qr(payment.uri)} alt={d.qr(name)} width="168" height="168" loading="lazy" class="mx-auto aspect-square w-42 max-w-full rounded-lg bg-white" />
+                      <a class="btn-ghost min-h-11 w-full" href={payment.uri}>{d.openWallet}</a>
+                    </div>
+                  </details>
+                </div>
+              ) : (
+                <p class="flex min-h-11 items-center justify-center rounded-lg bg-surface-2 px-3 py-2 text-center text-sm text-muted">{d.unavailable}</p>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    {hasAddress && (
+      <p class="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-muted">{d.send} {d.public}</p>
+    )}
+  </div>
+</Layout>

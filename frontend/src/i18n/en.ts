@@ -330,6 +330,26 @@ export const en = {
     lead: 'Free download, free key, and a guided setup wizard.',
   },
 
+  donate: {
+    title: 'Support Pipkite',
+    nav: 'Donate',
+    lead: 'An optional donation helps develop and maintain Pipkite.',
+    coins: {
+      btc: { name: 'Bitcoin', network: 'Bitcoin mainnet' },
+      sol: { name: 'Solana', network: 'Solana mainnet' },
+      eth: { name: 'Ethereum', network: 'Ethereum mainnet' },
+    },
+    send: 'Send the listed coin on the matching network. Check the full address in your wallet before you confirm.',
+    address: 'Receiving address',
+    copy: 'Copy address',
+    copyFailed: 'Clipboard unavailable. Select and copy the address above.',
+    openWallet: 'Open in wallet',
+    qr: (coin: string) => `QR code for Pipkite’s ${coin} address`,
+    scan: 'Show QR code',
+    public: 'Transfers are recorded on a public blockchain.',
+    unavailable: 'Receiving address not available yet.',
+  },
+
   download: {
     breadcrumb: 'Download',
     h1: 'Download the free Telegram to MT5 copier',

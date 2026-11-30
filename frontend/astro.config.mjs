@@ -16,6 +16,7 @@ const site = (env.SITE_URL || 'https://pipkite.com').replace(/\/$/, '');
 // only needed when the API lives on another origin
 const apiOrigin = /^https?:\/\//.test(env.PUBLIC_API_BASE ?? '') ? new URL(env.PUBLIC_API_BASE).origin : null;
 const turnstileOrigin = env.PUBLIC_SUPPORT_TURNSTILE_SITE_KEY?.trim() ? 'https://challenges.cloudflare.com' : null;
+const donationsEnabled = ['BTC', 'SOL', 'ETH'].some((coin) => env[`PUBLIC_DONATION_${coin}_ADDRESS`]?.trim());
 
 // astro hashes its own scripts, this one is ours
 const themeScriptHash = `sha256-${createHash('sha256').update(THEME_SCRIPT).digest('base64')}`;
@@ -74,7 +75,7 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/get-license') && !/\/404$/.test(page),
+      filter: (page) => !page.includes('/get-license') && !/\/404$/.test(page) && (donationsEnabled || !/\/donate\/?$/.test(page)),
       // the real content date, google ignores lastmod that changes on every build
       lastmod: new Date(CONTENT_UPDATED),
       i18n: { defaultLocale: 'en', locales: LOCALES },
