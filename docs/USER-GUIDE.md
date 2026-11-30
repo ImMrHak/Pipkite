@@ -273,9 +273,6 @@ On the Pipkite website, open **Setup guide** in the navigation for installation 
 **Contact Us** in the navigation or footer to send a support request and get a reference number. The
 troubleshooting guide and [support@pipkite.com](mailto:support@pipkite.com) are below the form.
 
-**Donate** beside **Download** in the website navigation opens the optional Bitcoin,
-Solana and Ethereum donation page. Check the network and receiving address before sending.
-
 ## Words you'll see
 
 | Word | Meaning |
