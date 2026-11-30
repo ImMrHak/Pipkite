@@ -577,6 +577,22 @@ export const fr: Dict = {
     downloadButton: (v: string) => `Télécharger la ${v}`,
     latest: "Dernière version",
     releases: {
+      '1.0.8': [
+        {
+          h: 'À lire après la mise à jour',
+          items: [
+            'Les formats intégrés lisent désormais les zones d’entrée abrégées : chaque canal qui en utilise un affiche Not copying yet dans Signal rules. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Start copying. Ses réglages sont conservés.',
+          ],
+        },
+        {
+          h: 'Nouveautés et corrections',
+          items: [
+            'Les zones d’entrée abrégées sont lues : « BUY 3630/25 » donne 3625–3630 et « SELL 3630-34 » donne 3630–3634. Avant, ces signaux étaient refusés comme trop larges.',
+            'Décocher un canal sur la page Telegram fonctionne à nouveau. Un canal en pause restait coché et semblait bloqué ; seuls les canaux copiés sont maintenant cochés.',
+            'Site web : une page Contact pour envoyer une demande d’aide et recevoir un numéro de suivi, et un menu plus simple.',
+          ],
+        },
+      ],
       '1.0.7': [
         {
           h: 'À lire après la mise à jour',

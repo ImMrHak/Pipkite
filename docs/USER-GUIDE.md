@@ -186,6 +186,7 @@ Check for parser updates and the installed parsers.
 - **Limits:** how old a signal may be, max spread, slippage, open positions, daily loss, trading hours.
 - **Entry ranges:** for "buy 4299-4295", Pipkite waits for the price to enter the range. **Force-enter** (off by
   default) still takes the trade if the price slipped just past it by a few pips.
+  A short range like "buy 3630/25" is read as 3625-3630.
 - **AI review:** tick **Review every signal with AI** to see Good / Uncertain / Bad next to each signal.
 
 ![Execution policy](images/execution-policy.png)

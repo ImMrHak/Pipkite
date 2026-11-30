@@ -577,6 +577,22 @@ export const es: Dict = {
     downloadButton: (v: string) => `Descargar ${v}`,
     latest: "Última versión",
     releases: {
+      '1.0.8': [
+        {
+          h: 'Léelo después de actualizar',
+          items: [
+            'Los formatos integrados ahora leen zonas de entrada abreviadas, así que cada canal que usa uno muestra Not copying yet en Signal rules. Selecciónalo allí para ver sus últimas señales tal como Pipkite las lee y, si están bien, pulsa Start copying. Se conservan sus ajustes.',
+          ],
+        },
+        {
+          h: 'Novedades y correcciones',
+          items: [
+            'Se leen las zonas de entrada abreviadas: «BUY 3630/25» es 3625–3630 y «SELL 3630-34» es 3630–3634. Antes, estas señales se rechazaban por demasiado amplias.',
+            'Desmarcar un canal en la página de Telegram vuelve a funcionar. Un canal en pausa seguía marcado y parecía bloqueado; ahora solo se marcan los canales que se copian.',
+            'Sitio web: una página de contacto para enviar una solicitud de ayuda y recibir un número de referencia, y un menú más sencillo.',
+          ],
+        },
+      ],
       '1.0.7': [
         {
           h: 'Léelo después de actualizar',

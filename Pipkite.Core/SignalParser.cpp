@@ -625,8 +625,24 @@ Signal parseWithTemplate(std::string_view raw, const CompiledTemplate& t, const 
                 ambiguity.push_back("Entry has more than two values");
                 continue;
             }
-            double lo = e.nums[0].value, hi = e.nums[0].value;
-            for (auto& n : e.nums) { lo = std::min(lo, n.value); hi = std::max(hi, n.value); }
+            std::vector<double> vals;
+            for (auto& n : e.nums) vals.push_back(n.value);
+            if (vals.size() == 2) {
+                // "3630/25" or "3630-34": a 1-2 digit second price is written short, its leading digits taken from the first
+                const auto& n = e.nums[1];
+                const std::string_view digits = std::string_view(norm.text).substr(n.nb, n.ne - n.nb);
+                const bool shortForm = (digits.size() == 1 || digits.size() == 2) && std::all_of(digits.begin(), digits.end(), [](char c) { return c >= '0' && c <= '9'; });
+                const double step = digits.size() == 1 ? 10.0 : 100.0;
+                if (shortForm && vals[0] >= step * 10) {
+                    const double base = std::floor(vals[0] / step) * step + vals[1];
+                    double best = base;
+                    for (double c : {base - step, base + step})
+                        if (std::fabs(c - vals[0]) < std::fabs(best - vals[0])) best = c;
+                    vals[1] = best;
+                }
+            }
+            double lo = vals[0], hi = vals[0];
+            for (double v : vals) { lo = std::min(lo, v); hi = std::max(hi, v); }
             auto& target = e.fromDirection ? fromDir : fromLabel;
             if (target && (target->low != lo || target->high != hi)) ambiguity.push_back("Conflicting entry values");
             target = PriceRange{lo, hi};

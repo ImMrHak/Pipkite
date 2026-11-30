@@ -1,13 +1,18 @@
 # Changelog
 
-## Unreleased
+## 1.0.8
 
-- Website admins can use private Umami reports for traffic, download clicks and completed requests.
-- Find Home, the setup guide and support more easily in the website navigation.
-- Use Contact Us in the website navigation or footer to send a support request and get a reference number.
-  The form gives you more room to write and has a centered send button. Find the support email and troubleshooting
-  guide below it. The footer starts below the first screen.
-- Use shorter Contact Us page titles in all four languages.
+- **After updating, press Start copying once per channel.** The built-in formats now read short entry ranges (see
+  below), so a channel that uses one shows **Not copying yet** on Signal rules. Select it there to see its latest
+  signals as Pipkite reads them. If they're right, press **Start copying**. Its settings are kept.
+- **Short entry ranges are read.** "BUY 3630/25" is read as 3625-3630 and "SELL 3630-34" as 3630-3634: a second
+  price written with only its last one or two digits takes the rest from the first. Before, such signals were
+  refused as "too wide to be one price range".
+- **Unticking a channel works again.** On the Telegram page, a paused channel kept showing its tick, so it looked
+  stuck and couldn't be ticked again to copy. Now only channels that are copying are ticked; tick a paused one to copy
+  it again with its settings.
+- **Website: Contact Us.** Send a support request from the Contact Us page (in the menu or the footer) and get a
+  reference number. The menu is simpler, with Home, the setup guide and support easy to find.
 
 ## 1.0.7
 
