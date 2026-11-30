@@ -578,6 +578,22 @@ export const en = {
     downloadButton: (v: string) => `Download ${v}`,
     latest: "Latest",
     releases: {
+      '1.0.8': [
+        {
+          h: 'Read this after updating',
+          items: [
+            'The built-in formats now read short entry ranges, so each channel that uses one shows Not copying yet on Signal rules. Select it there to see its latest signals as Pipkite reads them, and if they’re right, press Start copying. Its settings are kept.',
+          ],
+        },
+        {
+          h: 'New and fixed',
+          items: [
+            'Short entry ranges are read: “BUY 3630/25” is 3625–3630 and “SELL 3630-34” is 3630–3634. Before, these signals were refused as too wide.',
+            'Unticking a channel on the Telegram page works again. A paused channel kept showing its tick, so it looked stuck; now only channels that are copying are ticked.',
+            'Website: a Contact Us page to send a support request and get a reference number, and a simpler menu.',
+          ],
+        },
+      ],
       '1.0.7': [
         {
           h: 'Read this after updating',

@@ -869,7 +869,7 @@ json Engine::handleOnEngineThread(const std::string& method, const json& params)
         json arr = json::array();
         for (auto& c : telegram_->chats()) {
             const SourceBinding* b = policy_.findSource(c.chatId);
-            arr.push_back({{"chatId", std::to_string(c.chatId)}, {"title", c.title}, {"type", c.type}, {"selected", b != nullptr}});
+            arr.push_back({{"chatId", std::to_string(c.chatId)}, {"title", c.title}, {"type", c.type}, {"selected", b != nullptr && b->enabled}});  // a paused chat shows unticked
         }
         return arr;
     }

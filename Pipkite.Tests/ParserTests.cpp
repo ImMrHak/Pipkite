@@ -425,10 +425,16 @@ TEST(universal_reads_real_channel_traps_safely) {
     auto b = parseUniversal("XAUUSD BUY 4000-3995\nSL 30 pips\nTP 4010");
     CHECK(outcomeOf(b) != "signal");
     CHECK(!b.stopLossOmitted);
-    // "3485/87" is short for 3485-3487: never guessed, and the reason says why
+    // "3485/87" is short for 3485-3487, and "3698/02" for 3698-3702 (the closest price)
     auto c = parseUniversal("XAUUSD SELL 3485/87\nTP 3480\nSL 3493");
-    CHECK(outcomeOf(c) != "signal");
-    CHECK(c.diagnostics.back().find("too wide") != std::string::npos);
+    CHECK_EQ(outcomeOf(c), std::string("signal"));
+    CHECK(c.entry && c.entry->low == 3485 && c.entry->high == 3487);
+    auto up = parseUniversal("XAUUSD BUY 3698/02\nTP 3710\nSL 3690");
+    CHECK(up.entry && up.entry->low == 3698 && up.entry->high == 3702);
+    // a 3-digit short price is not expanded: never guessed, and the reason says why
+    auto wide = parseUniversal("XAUUSD SELL 3485/870\nTP 3480\nSL 3493");
+    CHECK(outcomeOf(wide) != "signal");
+    CHECK(wide.diagnostics.back().find("too wide") != std::string::npos);
     // result posts and @mentions are chatter, not signals waiting for review
     CHECK_EQ(outcomeOf(parseUniversal("XAUUSD SELL💥\nTARGET ⁴ COMPLETE 120+ PIPS DONE\n3586 check✔️")), std::string("ignore"));
     CHECK_EQ(outcomeOf(parseUniversal("XAUUSD SELL 🕯\nTP 2 HIT😎\nPrice Touched (3554)\n100+ PIPS RUNNING PROFIT")), std::string("ignore"));
