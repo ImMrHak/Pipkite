@@ -1,9 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- Find optional Bitcoin, Solana and Ethereum donations using **Donate** beside **Download**.
-
 ## 1.0.8
 
 - **After updating, press Start copying once per channel.** The built-in formats now read short entry ranges (see
