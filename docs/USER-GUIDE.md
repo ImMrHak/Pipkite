@@ -186,7 +186,8 @@ Check for parser updates and the installed parsers.
 - **Limits:** how old a signal may be, max spread, slippage, open positions, daily loss, trading hours.
 - **Entry ranges:** for "buy 4299-4295", Pipkite waits for the price to enter the range. **Force-enter** (off by
   default) still takes the trade if the price slipped just past it by a few pips.
-  A short range like "buy 3630/25" is read as 3625-3630.
+  A short range like "buy 3630/25" is read as 3625-3630, and a range alone on the line under BUY or SELL counts as
+  its entry.
 - **AI review:** tick **Review every signal with AI** to see Good / Uncertain / Bad next to each signal.
 
 ![Execution policy](images/execution-policy.png)
@@ -230,10 +231,9 @@ three. **Good** means 60% or more, **Bad** 40% or less, **Uncertain** in between
 first less often, so it can be Bad even when the reward is big. It's advice: it doesn't block trades. It's an
 estimate, it can be wrong, and it's not a promise of profit.
 
-With MetaTrader connected, the market moves that chance a little: the trend on H4, H1 and M15, an overextended or
-pulled-back entry, and the stop and TP1 against the recent H1 range. The review also warns about a very tight or very
-wide stop and a spread that takes much of the stop or of the move to TP1. Without MetaTrader it can only use the
-signal's distances, so it says **Uncertain** at best.
+With MetaTrader connected, the trend on H4, H1 and M15 moves that chance a little. The review also warns about a very
+tight or very wide stop and a spread that takes much of the stop or of the move to TP1. Without MetaTrader it can only
+use the signal's distances, so it says **Uncertain** at best.
 
 Only the signal (symbol, side, entry, SL, TPs) and recent price candles of that symbol (M1 to H4) are sent, never
 your account or messages. The signal and its verdict are kept with your license key to help the AI learn.

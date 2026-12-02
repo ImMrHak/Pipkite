@@ -225,7 +225,8 @@ ParserTemplate universalTemplate() {
     // "Hold BUY" is trade management
     // 1.2.0: a take profit inside the entry zone is read (the planner uses only targets beyond the price paid)
     // 1.3.0: a short second entry price is read ("3630/25" is 3625-3630, "3630-34" is 3630-3634)
-    t.version = "1.3.0";
+    // 1.4.0: a price alone on the line under the direction is its entry ("XAUUSD BUY (ZONE)" / "3624-3614"); "BUY LIMITS"
+    t.version = "1.4.0";
     t.name = "Universal (built in)";
     t.description = "Reads common signal layouts in any channel: GOLD/XAUUSD, BUY/LONG, entry ranges, SL, numbered TPs, emojis.";
     t.allowGluedTokens = true;  // "SELL4295" is common; the shared negative corpus still has to pass
@@ -303,7 +304,7 @@ std::vector<ParserTemplate> builtinTemplates() {
     {
         ParserTemplate t = starterStrictTemplate();
         t.id = "strict_labels";
-        t.version = "1.3.0";  // same parser changes as universal 1.3.0
+        t.version = "1.4.0";  // same parser changes as universal 1.4.0
         t.name = "Strict labels only";
         t.description = "The careful choice: needs Entry/SL/TP written as labels, no market words, no glued numbers. Reads less, guesses nothing.";
         out.push_back(t);

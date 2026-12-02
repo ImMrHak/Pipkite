@@ -293,6 +293,27 @@ TEST(builder_learns_labels_from_highlights) {
     CHECK_EQ(s.targets[0].price, 4310.0);
 }
 
+// an entry is often a range: highlighting "3624 - 3614" teaches its label like a single price would
+TEST(builder_learns_an_entry_range_highlight) {
+    auto base = starterStrictTemplate();
+    base.id = "learned";
+    std::string sample = "XAUUSD BUY\nPrice band 3624 - 3614\nSL 3610\nTP 3628";
+    const auto at = static_cast<std::uint32_t>(sample.find("3624"));
+    std::vector<HighlightLabel> labels{{"entry", at, at + 11, ""}};
+    CHECK_EQ(sample.substr(at, 11), std::string("3624 - 3614"));
+    auto r = learnFromHighlights(base, sample, labels);
+    CHECK(r.warnings.empty());
+    CHECK_EQ(r.learned.size(), std::size_t(1));
+    auto c = CompiledTemplate::compile(r.updated).value();
+    ParseContext ctx;
+    auto s = parseWithTemplate(sample, *c, ctx);
+    CHECK_EQ(std::string(toString(s.status)), std::string("Valid"));
+    CHECK(s.entry && s.entry->low == 3614 && s.entry->high == 3624);
+    // two numbers are a range; three are not
+    auto bad = learnFromHighlights(base, "BUY\nZone 1 - 2 - 3", {{"entry", 9, 18, ""}});
+    CHECK_EQ(bad.warnings.size(), std::size_t(1));
+}
+
 TEST(registry_publish_activate_rollback_and_leases) {
     ParserRegistry reg;
     auto t1 = starterGoldTemplate();
@@ -415,6 +436,16 @@ TEST(take_profit_inside_the_entry_zone_is_read) {
     auto sell = parseUniversal("XAUUSD SELL 4020-4026\nSL 4038\nTP 4021\nTP 4010");
     CHECK_EQ(std::string(toString(sell.status)), std::string("Valid"));
     CHECK_EQ(std::string(toString(parseUniversal("XAUUSD SELL 4020-4026\nSL 4038\nTP 4027").status)), std::string("Invalid"));
+}
+
+// "XAUUSD BUY (ZONE)" with the range alone on the next line: only a bare one- or two-price line is the entry
+TEST(entry_on_the_line_under_the_direction) {
+    auto a = parseUniversal("XAUUSD BUY (ZONE)\n3624-3614\nSL 3610\nTP 3628");
+    CHECK_EQ(outcomeOf(a), std::string("signal"));
+    CHECK(a.entry && a.entry->low == 3614 && a.entry->high == 3624);
+    CHECK(outcomeOf(parseUniversal("XAUUSD BUY\n+40\nSL 3610\nTP 3628")) != "signal");             // a result, not a price
+    CHECK(outcomeOf(parseUniversal("XAUUSD BUY\n3624 3620 3616\nSL 3610\nTP 3628")) != "signal");  // three prices: not a range
+    CHECK(outcomeOf(parseUniversal("XAUUSD BUY\nHold 3624\nSL 3610\nTP 3628")) != "signal");       // words on the line
 }
 
 TEST(universal_reads_real_channel_traps_safely) {

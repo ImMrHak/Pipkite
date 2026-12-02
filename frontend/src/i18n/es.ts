@@ -20,7 +20,7 @@ export const es: Dict = {
     guideDesc:
       'Guía paso a paso para copiar señales de Telegram a MetaTrader 5: conecta Telegram y MT5, elige el formato de cada canal, fija tus reglas de riesgo y prueba seguro.',
     changelogTitle: `Novedades de Pipkite – Versión ${VERSION}`,
-    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: ajustes por canal, un límite de stop-loss por símbolo y solo setups reales operados.`,
+    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: la entrada en la línea debajo de BUY o SELL, BUY LIMITS y una revisión con IA más precisa.`,
     contactTitle: 'Contactar con el soporte de Pipkite',
     contactDesc: 'Contacta con el soporte de Pipkite para obtener ayuda con la instalación, la conexión a Telegram o MetaTrader 5 y los problemas técnicos.',
     privacyTitle: 'Privacidad – Qué recoge Pipkite y por qué',
@@ -270,7 +270,7 @@ export const es: Dict = {
       },
       {
         q: '¿La revisión con IA siempre acierta?',
-        a: 'No. Estima la probabilidad de que el precio alcance el TP1 antes del stop-loss: primero a partir de las distancias de la propia señal (un TP1 a la mitad de distancia que el stop se alcanza primero unas dos veces de cada tres) y luego un poco a partir del mercado: la tendencia en H4, H1 y M15, el momentum y el rango reciente. Buena significa 60 % o más; Mala, 40 % o menos. Es una estimación, no una promesa de beneficio; se muestra como consejo junto a cada señal y la mejoramos con el tiempo.',
+        a: 'No. Estima la probabilidad de que el precio alcance el TP1 antes del stop-loss: primero a partir de las distancias de la propia señal (un TP1 a la mitad de distancia que el stop se alcanza primero unas dos veces de cada tres) y luego un poco a partir de la tendencia en H4, H1 y M15. Buena significa 60 % o más; Mala, 40 % o menos. Es una estimación, no una promesa de beneficio; se muestra como consejo junto a cada señal y la mejoramos con el tiempo.',
       },
       {
         q: '¿La IA ve mi cuenta?',
@@ -597,6 +597,23 @@ export const es: Dict = {
     downloadButton: (v: string) => `Descargar ${v}`,
     latest: "Última versión",
     releases: {
+      '1.0.9': [
+        {
+          h: 'Léelo después de actualizar',
+          items: [
+            'Los formatos integrados ahora leen dos formas más de escribir una señal, así que cada canal que usa uno muestra Not copying yet en Signal rules. Selecciónalo allí para ver sus últimas señales tal como Pipkite las lee y, si están bien, pulsa Start copying. Se conservan sus ajustes.',
+          ],
+        },
+        {
+          h: 'Novedades y correcciones',
+          items: [
+            'Se lee una entrada en la línea debajo de BUY o SELL: «XAUUSD BUY (ZONE)» con «3624-3614» sola en la línea siguiente es una compra en 3614–3624. Solo cuenta una línea con uno o dos precios y nada más.',
+            '«BUY LIMITS» y «SELL LIMITS» se leen como BUY LIMIT y SELL LIMIT.',
+            'Teach Pipkite acepta una zona de entrada: marcar «3624 - 3614» como entrada ya no dice que no es un número.',
+            'Una revisión con IA más precisa: su probabilidad de alcanzar el TP1 antes del stop-loss ahora se calibra con un año de precios reales del oro. Una entrada en sobrecompra o sobreventa y los objetivos más allá del rango reciente ya no cambian esa probabilidad.',
+          ],
+        },
+      ],
       '1.0.8': [
         {
           h: 'Léelo después de actualizar',

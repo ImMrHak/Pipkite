@@ -224,7 +224,7 @@ void TelegramClient::onAuthState(const json& st) {
               {"system_language_code", "en"},
               {"device_model", "Windows PC"},
               {"system_version", "Windows"},
-              {"application_version", "Pipkite 1.0.8"}});
+              {"application_version", "Pipkite 1.0.9"}});
     } else if (t == "authorizationStateWaitPhoneNumber") {
         state_ = TelegramAuthState::WaitPhone;
     } else if (t == "authorizationStateWaitCode") {

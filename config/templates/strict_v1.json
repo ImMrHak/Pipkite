@@ -26,7 +26,8 @@
       "LONG"
     ],
     "limit": [
-      "LIMIT"
+      "LIMIT",
+      "LIMITS"
     ],
     "now": [],
     "sell": [

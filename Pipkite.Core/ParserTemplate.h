@@ -28,7 +28,7 @@ struct ParserTemplate {
 
     std::vector<std::string> buyWords{"BUY", "LONG"};
     std::vector<std::string> sellWords{"SELL", "SHORT"};
-    std::vector<std::string> limitWords{"LIMIT"};
+    std::vector<std::string> limitWords{"LIMIT", "LIMITS"};
     std::vector<std::string> stopWords{"STOP"};
     std::vector<std::string> nowWords{"NOW", "MARKET", "CMP", "MARKET EXECUTION"};
 

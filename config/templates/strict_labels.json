@@ -26,7 +26,8 @@
       "LONG"
     ],
     "limit": [
-      "LIMIT"
+      "LIMIT",
+      "LIMITS"
     ],
     "now": [],
     "sell": [
@@ -117,5 +118,5 @@
     "XAGUSD": "XAGUSD",
     "XAUUSD": "XAUUSD"
   },
-  "version": "1.3.0"
+  "version": "1.4.0"
 }

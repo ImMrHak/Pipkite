@@ -21,7 +21,7 @@ export const en = {
     guideDesc:
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
-    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: per-channel settings, a stop-loss limit per symbol and only real setups traded.`,
+    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: an entry on the line under BUY or SELL, BUY LIMITS and a more accurate AI review.`,
     contactTitle: 'Contact Pipkite Support',
     contactDesc: 'Contact Pipkite support for help installing Pipkite, connecting Telegram or MetaTrader 5, or troubleshooting an issue.',
     privacyTitle: 'Privacy – What Pipkite Collects and Why',
@@ -271,7 +271,7 @@ export const en = {
       },
       {
         q: 'Is the AI review always right?',
-        a: 'No. It estimates the chance that price reaches TP1 before the stop-loss: first from the signal’s own distances (a TP1 half as far as the stop is reached first about two times in three), then a little from the market: the trend on H4, H1 and M15, momentum and the recent range. Good means 60% or more, Bad 40% or less. It’s an estimate, not a promise of profit, shown as advice next to each signal, and we’re improving it over time.',
+        a: 'No. It estimates the chance that price reaches TP1 before the stop-loss: first from the signal’s own distances (a TP1 half as far as the stop is reached first about two times in three), then a little from the trend on H4, H1 and M15. Good means 60% or more, Bad 40% or less. It’s an estimate, not a promise of profit, shown as advice next to each signal, and we’re improving it over time.',
       },
       {
         q: 'Does the AI see my account?',
@@ -598,6 +598,23 @@ export const en = {
     downloadButton: (v: string) => `Download ${v}`,
     latest: "Latest",
     releases: {
+      '1.0.9': [
+        {
+          h: 'Read this after updating',
+          items: [
+            'The built-in formats now read two more layouts, so each channel that uses one shows Not copying yet on Signal rules. Select it there to see its latest signals as Pipkite reads them, and if they’re right, press Start copying. Its settings are kept.',
+          ],
+        },
+        {
+          h: 'New and fixed',
+          items: [
+            'An entry on the line under BUY or SELL is read: “XAUUSD BUY (ZONE)” with “3624-3614” alone on the next line is a buy at 3614–3624. Only a line with one or two prices and nothing else counts.',
+            '“BUY LIMITS” and “SELL LIMITS” are read like BUY LIMIT and SELL LIMIT.',
+            'Teach Pipkite takes an entry range: highlighting “3624 - 3614” as the entry no longer says it isn’t a number.',
+            'A more accurate AI review: its chance of TP1 before the stop-loss is now weighed on a year of real gold prices. An overbought or oversold entry and targets beyond the recent range no longer change that chance.',
+          ],
+        },
+      ],
       '1.0.8': [
         {
           h: 'Read this after updating',

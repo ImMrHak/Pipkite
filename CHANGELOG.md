@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.9
+
+- **After updating, press Start copying once per channel.** The built-in formats now read two more layouts (see
+  below), so a channel that uses one shows **Not copying yet** on Signal rules. Select it there to see its latest
+  signals as Pipkite reads them. If they're right, press **Start copying**. Its settings are kept.
+- **An entry on the line under BUY or SELL is read.** "XAUUSD BUY (ZONE)" with "3624-3614" alone on the next line is
+  a buy at 3614-3624. Only a line with one or two prices and nothing else counts.
+- **"BUY LIMITS" and "SELL LIMITS" are read** like BUY LIMIT and SELL LIMIT.
+- **Teach Pipkite takes an entry range.** Highlighting "3624 - 3614" as the entry no longer says it is not a number.
+- **A more accurate AI review.** Its chance of TP1 before the stop loss is now weighed on a year of real gold prices.
+  An overbought or oversold entry and targets beyond the recent range no longer move the score: on those prices they
+  didn't change which level was reached first.
+
 ## 1.0.8
 
 - **After updating, press Start copying once per channel.** The built-in formats now read short entry ranges (see

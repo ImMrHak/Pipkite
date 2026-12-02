@@ -111,7 +111,17 @@ LearnResult learnFromHighlights(const ParserTemplate& base, const std::string& s
             continue;
         }
         bool isInt = false;
-        if (!parseStrictNumber(text, opt, &isInt)) {
+        auto isRange = [&] {  // an entry highlighted as "3624 - 3614" or "3624/3614": exactly two numbers
+            for (std::string_view sep : {"-", "/", "\xE2\x80\x93"}) {
+                const auto at = text.find(sep);
+                if (at == std::string::npos || text.find(sep, at + 1) != std::string::npos) continue;
+                if (parseStrictNumber(trim(std::string_view(text).substr(0, at)), opt, &isInt) &&
+                    parseStrictNumber(trim(std::string_view(text).substr(at + sep.size())), opt, &isInt))
+                    return true;
+            }
+            return false;
+        };
+        if (!parseStrictNumber(text, opt, &isInt) && !(lab.field == "entry" && isRange())) {
             r.warnings.push_back("Highlighted " + lab.field + " value '" + text + "' is not a number in the template's number format");
             continue;
         }

@@ -51,7 +51,8 @@
       "خرید"
     ],
     "limit": [
-      "LIMIT"
+      "LIMIT",
+      "LIMITS"
     ],
     "now": [
       "NOW",
@@ -298,5 +299,5 @@
     "الذهب": "XAUUSD",
     "ذهب": "XAUUSD"
   },
-  "version": "1.3.0"
+  "version": "1.4.0"
 }

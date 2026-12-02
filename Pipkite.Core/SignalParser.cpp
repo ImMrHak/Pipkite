@@ -72,7 +72,29 @@ public:
     }
 
     void run() {
-        for (auto& line : lines_) scanLine(line);
+        for (std::size_t k = 0; k < lines_.size(); ++k) {
+            const std::size_t dirs = directions.size(), ents = entries.size();
+            scanLine(lines_[k]);
+            // "XAUUSD BUY (ZONE)" with "3624-3614" alone on the next line: that line is the direction's entry
+            if (directions.size() == dirs + 1 && entries.size() == ents && k + 1 < lines_.size() && isBarePriceLine(lines_[k + 1])) {
+                EntryHit eh{{}, tk(lines_[k], 0).line, true};
+                for (std::size_t j = 0; j < lines_[k + 1].size(); ++j)
+                    if (tk(lines_[k + 1], j).type == TokenType::Number) eh.nums.push_back(*numberAt(lines_[k + 1], j));
+                entries.push_back(std::move(eh));
+                ++k;
+            }
+        }
+    }
+
+    // one or two prices and nothing else but punctuation (no words, no "+40", no "%")
+    bool isBarePriceLine(const std::vector<int>& L) const {
+        int nums = 0;
+        for (int i : L) {
+            const Token& t = toks_[i];
+            if (t.type == TokenType::Number) ++nums;
+            else if (t.type != TokenType::Punct || t.text == "+" || t.text == "%" || t.text == "?") return false;
+        }
+        return nums == 1 || nums == 2;
     }
 
     // Collected facts
