@@ -1,8 +1,8 @@
 // update on every release
 
 export const SITE_NAME = 'Pipkite';
-export const VERSION = '1.0.9';
-export const CONTENT_UPDATED = '2026-12-02';
+export const VERSION = '1.1.0';
+export const CONTENT_UPDATED = '2026-12-04';
 
 // empty = hidden
 export const CONTACT_EMAIL = 'support@pipkite.com';
@@ -11,9 +11,10 @@ export const GITHUB_URL = 'https://github.com/ImMrHak/Pipkite';
 export const IDEAS_URL = `${GITHUB_URL}/issues/new`;
 // official profiles for schema.org sameAs
 export const SAME_AS: string[] = [GITHUB_URL];
-export const RELEASE_DATE = '2026-12-02';
+export const RELEASE_DATE = '2026-12-04';
 // every release, newest first: the changelog page lists them with the notes in i18n changelog.releases
 export const RELEASES = [
+  { version: '1.1.0', date: '2026-12-04' },
   { version: '1.0.9', date: '2026-12-02' },
   { version: '1.0.8', date: '2026-11-30' },
   { version: '1.0.7', date: '2026-11-27' },
@@ -38,13 +39,13 @@ export const DOWNLOADS = {
     name: `Pipkite-${VERSION}-setup.exe`,
     url: `${downloadBase}/Pipkite-${VERSION}-setup.exe`,
     size: '29.3 MB',
-    sha256: 'd493781cc9802209ac588d632b7895dc2b122c4e72c2dde3bbee7417e9025406',
+    sha256: '4ddb7c5b7713cfa3be1821787ba9ec55680e6c0d80404606ba3af928d1ee1c75',
   },
   portable: {
     name: `Pipkite-${VERSION}-win-x64.zip`,
     url: `${downloadBase}/Pipkite-${VERSION}-win-x64.zip`,
     size: '33.1 MB',
-    sha256: 'ce4d9beec9f3bd9ba1490762e0d565782225b6d4ee3dc8b420e41d6096e6be95',
+    sha256: 'aeb9d6ec54b39153177b0244e299f51b06928af8503c1667c9b00498d51163f8',
   },
 } as const;
 

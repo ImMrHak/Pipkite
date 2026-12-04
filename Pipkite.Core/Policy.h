@@ -63,7 +63,8 @@ struct SourceBinding {
     bool enabled = true;
     std::string parserId = "gold_provider_v1";
     std::string parserVersion;  // empty = follow the active version
-    EntryMode entryMode = EntryMode::WaitForRange;  // price distances come from the symbol's maxEntryDeviationPrice
+    // new channels follow each message; saved ones keep their mode. Price distances come from maxEntryDeviationPrice
+    EntryMode entryMode = EntryMode::Automatic;
     bool overrideSizing = false;
     SizingPolicy sizing;
     bool overrideTargets = false;

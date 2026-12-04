@@ -87,7 +87,7 @@ public:
 
         TableLayoutPanel^ tm = L::Form2();
         maxAge_ = L::Num(1, 3600, 30, 0, 1);
-        L::AddField(tm, "Max signal age (s)", maxAge_, "For channels set to Enter right away: NOW signals older than this are skipped.");
+        L::AddField(tm, "Max signal age (s)", maxAge_, "For signals entered right away (NOW signals, and every signal of a Market orders channel): older than this, they are skipped.");
         rangeExpiry_ = L::Num(1, 86400, 120, 0, 10);
         L::AddField(tm, "Range expiry (s)", rangeExpiry_, "For channels that wait for the entry price: stop waiting this long after the message was posted.");
         pendingExpiry_ = L::Num(60, 604800, 3600, 0, 60);

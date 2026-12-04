@@ -21,7 +21,7 @@ export const en = {
     guideDesc:
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
-    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: an entry on the line under BUY or SELL, BUY LIMITS and a more accurate AI review.`,
+    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: Automatic entry from each message, and Market orders for channels that never write NOW.`,
     contactTitle: 'Contact Pipkite Support',
     contactDesc: 'Contact Pipkite support for help installing Pipkite, connecting Telegram or MetaTrader 5, or troubleshooting an issue.',
     privacyTitle: 'Privacy – What Pipkite Collects and Why',
@@ -516,7 +516,7 @@ export const en = {
 <li><strong>Take-profits:</strong> use one target, or split the position across several. Targets the price has already passed when the trade opens (a take-profit inside the entry zone) are left out, and the next one is used.</li>
 <li><strong>Symbol limits:</strong> at the top of the page, pick each symbol you trade from your broker's list and set its maximum spread, entry deviation and lot size. A symbol without a max spread is never traded. Gold, silver and the main currency pairs come with suggested limits: click <em>Use suggested limits</em>, check them, then save.</li>
 <li><strong>Other limits:</strong> maximum signal age, open positions, daily loss and trading hours.</li>
-<li><strong>Entry ranges:</strong> for "buy 4299–4295" signals, Pipkite waits for price to enter the range. Optional <em>force-enter</em> takes the trade if price slipped just past it by a few pips you choose.</li>
+<li><strong>Entry ranges:</strong> for "buy 4299–4295" signals, Pipkite waits for price to enter the range. Optional <em>force-enter</em> takes the trade if price slipped just past it by a few pips you choose. With <em>Market orders</em>, for channels that never write NOW, every signal enters right away if price is within your entry deviation.</li>
 <li><strong>AI review:</strong> turn on "review every signal" to see a Good / Uncertain / Bad opinion next to each signal in the live feed.</li>
 </ul>`,
       },
@@ -598,6 +598,15 @@ export const en = {
     downloadButton: (v: string) => `Download ${v}`,
     latest: "Latest",
     releases: {
+      '1.1.0': [
+        {
+          h: 'New',
+          items: [
+            'Automatic entry: each message decides how it enters. A message that says NOW enters right away, BUY LIMIT or SELL STOP at one price becomes a pending order, and any other signal, a price or a zone like “BUY 3622-3627”, waits until the price is inside it. It’s the default for a new channel; a channel you already had keeps its choice, and you can switch it to Automatic in Signal rules → Channel settings → How it enters.',
+            'Market orders, for channels that never write NOW but mean every signal to be taken at once: each signal enters right away if the price is within the symbol’s Entry deviation of its entry (set it in Symbol limits, for example 3.00 for gold) and the message is no older than Max signal age. Further away, it’s skipped rather than chased. LIMIT or STOP at one price still becomes a pending order.',
+          ],
+        },
+      ],
       '1.0.9': [
         {
           h: 'Read this after updating',

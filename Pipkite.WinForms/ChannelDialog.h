@@ -105,7 +105,8 @@ public:
         s->Controls->Add(L::Group("Symbol", sym));
 
         TableLayoutPanel^ en = L::Form2();
-        entry_ = L::Combo(320, gcnew array<String^>{"Wait for the entry price", "Enter right away (NOW signals)", "Pending orders only (LIMIT / STOP)"});
+        entry_ = L::Combo(320, gcnew array<String^>{"Automatic (from each message)", "Wait for the entry price", "Enter right away (NOW signals)",
+                                                    "Pending orders only (LIMIT / STOP)", "Market orders (every signal right away)"});
         entry_->DropDownStyle = ComboBoxStyle::DropDownList;
         entry_->SelectedIndexChanged += gcnew EventHandler(this, &ChannelDialog::OnChoice);
         L::AddField(en, "How it enters", entry_,
@@ -178,7 +179,11 @@ private:
         tradeSymbol_ = J::Str(b, "tradeSymbol");
         ShowSymbol();
         String^ mode = J::Str(b, "entryMode", "wait_for_range");
-        entry_->SelectedIndex = mode == "immediate_within_tolerance" ? 1 : mode == "explicit_pending_only" ? 2 : 0;
+        entry_->SelectedIndex = mode == "automatic"                    ? 0
+                                : mode == "immediate_within_tolerance" ? 2
+                                : mode == "explicit_pending_only"      ? 3
+                                : mode == "market_orders"              ? 4
+                                                                       : 1;
         JObj^ sizing = J::Obj(b, "sizing");
         globalSizing_->Checked = !J::Bool(b, "overrideSizing");
         sizingMode_->SelectedIndex = J::Str(sizing, "mode", "fixed_total_lots") == "risk_percent" ? 1 : 0;
@@ -202,9 +207,14 @@ private:
     // only the fields that apply to the current choices are shown
     void ShowApplicableFields() {
         const int mode = entry_->SelectedIndex;
-        entryHint_->Text = mode == 1   ? "Only NOW / market messages that give an entry price. Entered at once if the price is within the symbol's Entry deviation "
+        entryHint_->Text = mode == 0   ? "Each message decides: NOW enters right away, LIMIT or STOP at one price becomes a pending order, and "
+                                         "anything else (a price or a zone) waits until the price is inside it. The same limits apply as in the other modes."
+                           : mode == 2 ? "Only NOW / market messages that give an entry price. Entered at once if the price is within the symbol's Entry deviation "
                                          "of it, and if the message is no older than Max signal age (Execution policy)."
-                           : mode == 2 ? "Only messages that say LIMIT or STOP. Placed as a pending order at the message's price, cancelled after Pending expiry "
+                           : mode == 4 ? "For channels whose signals are meant at market. Every signal is entered at once, with or without NOW, if the price is "
+                                         "within the symbol's Entry deviation of its entry and the message is no older than Max signal age (Execution "
+                                         "policy). Further away, it is skipped. LIMIT or STOP at one price still becomes a pending order."
+                           : mode == 3 ? "Only messages that say LIMIT or STOP. Placed as a pending order at the message's price, cancelled after Pending expiry "
                                          "(Execution policy). Your broker must support order expiry."
                                        : "Waits until the price is inside the message's entry range (a single price: within the symbol's Entry deviation), for up "
                                          "to Range expiry (Execution policy).";
@@ -264,7 +274,12 @@ private:
         JObj^ p = J::New();
         p["chatId"] = J::Str(binding_, "chatId");
         p["tradeSymbol"] = tradeSymbol_ == nullptr ? "" : tradeSymbol_;
-        p["entryMode"] = entry_->SelectedIndex == 1 ? "immediate_within_tolerance" : entry_->SelectedIndex == 2 ? "explicit_pending_only" : "wait_for_range";
+        const int mode = entry_->SelectedIndex;
+        p["entryMode"] = mode == 0   ? "automatic"
+                         : mode == 2 ? "immediate_within_tolerance"
+                         : mode == 3 ? "explicit_pending_only"
+                         : mode == 4 ? "market_orders"
+                                     : "wait_for_range";
         p["overrideSizing"] = !globalSizing_->Checked;
         JObj^ sizing = J::New();
         sizing["mode"] = sizingMode_->SelectedIndex == 1 ? "risk_percent" : "fixed_total_lots";

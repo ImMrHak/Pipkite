@@ -41,6 +41,11 @@ struct Decision {
     std::vector<std::string> checks;  // passed checks, for the processing timeline
 };
 
+// How this signal enters. Automatic follows the message: LIMIT or STOP at one price is a pending order, NOW enters
+// right away, anything else (a price or a zone, a LIMIT zone too) waits for the price. MarketOrders is for channels
+// whose signals are meant at market: LIMIT/STOP as in Automatic, everything else right away, NOW or not.
+EntryMode entryModeFor(EntryMode configured, const Signal& s);
+
 struct PlanningInput {
     const Signal* signal = nullptr;
     const SourceBinding* binding = nullptr;

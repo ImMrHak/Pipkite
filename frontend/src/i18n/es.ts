@@ -20,7 +20,7 @@ export const es: Dict = {
     guideDesc:
       'Guía paso a paso para copiar señales de Telegram a MetaTrader 5: conecta Telegram y MT5, elige el formato de cada canal, fija tus reglas de riesgo y prueba seguro.',
     changelogTitle: `Novedades de Pipkite – Versión ${VERSION}`,
-    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: la entrada en la línea debajo de BUY o SELL, BUY LIMITS y una revisión con IA más precisa.`,
+    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: entrada automática según cada mensaje, y Market orders para canales que nunca escriben NOW.`,
     contactTitle: 'Contactar con el soporte de Pipkite',
     contactDesc: 'Contacta con el soporte de Pipkite para obtener ayuda con la instalación, la conexión a Telegram o MetaTrader 5 y los problemas técnicos.',
     privacyTitle: 'Privacidad – Qué recoge Pipkite y por qué',
@@ -515,7 +515,7 @@ export const es: Dict = {
 <li><strong>Take-profits:</strong> un solo objetivo, o la posición repartida entre varios. Los objetivos que el precio ya superó al abrirse la operación (un take-profit dentro de la zona de entrada) se dejan fuera y se usa el siguiente.</li>
 <li><strong>Límites por símbolo:</strong> arriba de la página, elige cada símbolo que operas de la lista de tu bróker y fija su spread máximo, su desviación de entrada y su tamaño de lote. Un símbolo sin spread máximo nunca se opera. El oro, la plata y los principales pares de divisas traen límites sugeridos: pulsa <em>Use suggested limits</em>, revísalos y guarda.</li>
 <li><strong>Otros límites:</strong> antigüedad máxima de la señal, posiciones abiertas, pérdida diaria y horario de trading.</li>
-<li><strong>Zonas de entrada:</strong> con señales «buy 4299–4295», Pipkite espera a que el precio entre en la zona. La opción <em>force-enter</em> abre la operación si el precio la rebasó por unos pocos pips que tú eliges.</li>
+<li><strong>Zonas de entrada:</strong> con señales «buy 4299–4295», Pipkite espera a que el precio entre en la zona. La opción <em>force-enter</em> abre la operación si el precio la rebasó por unos pocos pips que tú eliges. Con <em>Market orders</em>, para canales que nunca escriben NOW, cada señal entra de inmediato si el precio está dentro de tu desviación de entrada.</li>
 <li><strong>Revisión con IA:</strong> activa «review every signal» para ver una opinión Buena / Incierta / Mala junto a cada señal en el feed en directo.</li>
 </ul>`,
       },
@@ -597,6 +597,15 @@ export const es: Dict = {
     downloadButton: (v: string) => `Descargar ${v}`,
     latest: "Última versión",
     releases: {
+      '1.1.0': [
+        {
+          h: 'Novedades',
+          items: [
+            'Entrada automática: cada mensaje decide cómo entra. Un mensaje que dice NOW entra de inmediato, BUY LIMIT o SELL STOP a un solo precio se convierte en una orden pendiente, y cualquier otra señal, un precio o una zona como «BUY 3622-3627», espera a que el precio esté dentro. Es lo predeterminado para un canal nuevo; un canal que ya tenías mantiene su elección, y puedes cambiarlo a Automatic en Signal rules → Channel settings → How it enters.',
+            'Market orders, para canales que nunca escriben NOW pero quieren que cada señal se tome al momento: cada señal entra de inmediato si el precio está dentro de la Entry deviation del símbolo respecto a su entrada (configúrala en Symbol limits, por ejemplo 3.00 para el oro) y el mensaje no es más antiguo que Max signal age. Más lejos, se omite en lugar de perseguirla. Un LIMIT o STOP a un solo precio sigue siendo una orden pendiente.',
+          ],
+        },
+      ],
       '1.0.9': [
         {
           h: 'Léelo después de actualizar',

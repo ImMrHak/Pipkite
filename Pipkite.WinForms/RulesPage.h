@@ -242,7 +242,11 @@ private:
         String^ sym = J::Str(b, "tradeSymbol");
         String^ mode = J::Str(b, "entryMode", "wait_for_range");
         String^ text = (sym == "" ? "message's symbol" : sym + " only") + " · " +
-                       (mode == "immediate_within_tolerance" ? "enters right away" : mode == "explicit_pending_only" ? "pending orders" : "waits for the price");
+                       (mode == "automatic"                    ? "entry from each message"
+                        : mode == "immediate_within_tolerance" ? "enters right away"
+                        : mode == "explicit_pending_only"      ? "pending orders"
+                        : mode == "market_orders"              ? "every signal right away"
+                                                               : "waits for the price");
         if (J::Bool(b, "overrideSizing")) text += " · own sizing";
         if (J::Bool(b, "overrideTargets")) text += " · own take-profit";
         return text;

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0
+
+- **Automatic entry: each message decides how it enters.** A message that says NOW enters right away, BUY LIMIT or
+  SELL STOP at one price becomes a pending order, and any other signal, a price or a zone like "BUY 3622-3627",
+  waits until the price is inside it. It is the default for a new channel; a channel you already had keeps its
+  choice, and you can switch it to **Automatic** in **Signal rules → Channel settings → How it enters**.
+- **Market orders for channels that never write NOW.** Some channels mean every signal to be taken at once.
+  **How it enters → Market orders** enters each signal right away, NOW or not, if the price is within the symbol's
+  **Entry deviation** of its entry (set it in **Symbol limits**, for example 3.00 for gold) and the message is no
+  older than **Max signal age**. Further away, it is skipped rather than chased. LIMIT or STOP at one price still
+  becomes a pending order.
+
 ## 1.0.9
 
 - **After updating, press Start copying once per channel.** The built-in formats now read two more layouts (see

@@ -11,7 +11,7 @@
 namespace sr {
 
 inline constexpr const char* kProductName = "Pipkite";
-inline constexpr const char* kProductVersion = "1.0.9";
+inline constexpr const char* kProductVersion = "1.1.0";
 inline constexpr int kConfigSchemaVersion = 1;
 inline constexpr int kProtocolVersion = 1;
 inline constexpr std::int64_t kCopierMagic = 20260930;  // MT5 magic number for copier-owned orders
@@ -20,7 +20,7 @@ enum class ParseStatus { Valid, Incomplete, Ambiguous, Unsupported, Invalid };
 enum class MessageKind { TradeSetup, Commentary, Management, NonText, Empty };
 enum class Side { Buy, Sell };
 enum class OrderKind { Market, Limit, Stop };
-enum class EntryMode { WaitForRange, ImmediateWithinTolerance, ExplicitPendingOnly };
+enum class EntryMode { WaitForRange, ImmediateWithinTolerance, ExplicitPendingOnly, Automatic, MarketOrders };
 enum class ExecutionMode { Preview, Automatic };
 enum class AiMode { Off, Advisory, LocalGate, BackendGate };
 enum class AiVerdict { Good, Bad, Uncertain, Unavailable };

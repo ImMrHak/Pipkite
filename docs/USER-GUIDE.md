@@ -125,9 +125,14 @@ settings**:
 
 - **Broker symbol:** only for a channel that posts one instrument. Its signals trade that symbol, and a message for
   another symbol is skipped. Otherwise each message trades its own symbol.
-- **How it enters:** **Wait for the entry price** (the default: Pipkite waits until the price is inside the
-  message's entry range), **Enter right away** (NOW signals with a price, while they are fresh), or **Pending orders
-  only** (LIMIT / STOP messages become pending orders). Every mode uses the symbol's **Entry deviation**.
+- **How it enters:** **Automatic** (the default for a new channel: each message decides. NOW enters right away,
+  LIMIT or STOP at one price becomes a pending order, and anything else, a price or a zone, waits until the price is
+  inside it), or one mode for every message: **Wait for the entry price**, **Enter right away** (NOW signals with a
+  price, while they are fresh) or **Pending orders only** (LIMIT / STOP messages become pending orders). For a
+  channel whose signals are meant to be taken at once but never say NOW, pick **Market orders**: every signal is
+  entered right away, if the price is within the symbol's **Entry deviation** of its entry and the message is no
+  older than **Max signal age**; LIMIT or STOP at one price still becomes a pending order. Every mode uses the
+  symbol's **Entry deviation**. A channel you already had keeps its choice.
 
 A trade needs a real setup: an entry price, a stop loss and a take profit. BUY NOW or SELL NOW without a price goes
 to Review and is never traded.

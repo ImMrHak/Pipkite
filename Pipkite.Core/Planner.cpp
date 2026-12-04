@@ -137,6 +137,14 @@ std::optional<std::string> ExecutionPlanner::resolveBrokerSymbol(const Signal& s
     return canonical;  // exact name only; the terminal must report this symbol verbatim
 }
 
+EntryMode entryModeFor(EntryMode configured, const Signal& s) {
+    if (configured != EntryMode::Automatic && configured != EntryMode::MarketOrders) return configured;
+    if (s.explicitKind && s.entry && s.entry->low == s.entry->high) return EntryMode::ExplicitPendingOnly;
+    if (s.explicitKind) return EntryMode::WaitForRange;  // a LIMIT zone has no one price to place an order at
+    if (s.marketIntent || configured == EntryMode::MarketOrders) return EntryMode::ImmediateWithinTolerance;
+    return EntryMode::WaitForRange;
+}
+
 Decision ExecutionPlanner::evaluate(const PlanningInput& in) const {
     std::vector<std::string> checks;
     const Signal& s = *in.signal;
@@ -201,15 +209,20 @@ Decision ExecutionPlanner::evaluate(const PlanningInput& in) const {
     if (slFromDistance && !(lim.maxStopDistancePrice > 0))
         return reject("No stop loss in the message and no max stop distance set for " + *brokerSymbol + " in Symbol limits", checks);
 
+    const EntryMode mode = entryModeFor(b.entryMode, s);
+    if (b.entryMode == EntryMode::Automatic || b.entryMode == EntryMode::MarketOrders)
+        checks.push_back(std::string(b.entryMode == EntryMode::Automatic ? "entry from the message: " : "market orders channel: ") +
+                         (mode == EntryMode::ExplicitPendingOnly ? "pending order" : mode == EntryMode::ImmediateWithinTolerance ? "right away" : "waits for the price"));
+
     // Execution deadline for this candidate.
     std::int64_t expiryMs = 0;
-    if (b.entryMode == EntryMode::ImmediateWithinTolerance) expiryMs = s.publishedAtMs + static_cast<std::int64_t>(p.maxImmediateAgeSeconds) * 1000;
+    if (mode == EntryMode::ImmediateWithinTolerance) expiryMs = s.publishedAtMs + static_cast<std::int64_t>(p.maxImmediateAgeSeconds) * 1000;
     else expiryMs = s.publishedAtMs + static_cast<std::int64_t>(p.rangeExpirySeconds) * 1000;
     if (s.expiryMinutes) expiryMs = std::min(expiryMs, s.publishedAtMs + static_cast<std::int64_t>(*s.expiryMinutes) * 60000);
     if (in.nowMs > expiryMs) return reject("Signal expired before it became executable", checks);
 
     auto waitOrReject = [&](const std::string& why) {
-        if (b.entryMode == EntryMode::WaitForRange) {
+        if (mode == EntryMode::WaitForRange) {
             Decision d;
             d.kind = DecisionKind::Waiting;
             d.reason = why;
@@ -234,7 +247,7 @@ Decision ExecutionPlanner::evaluate(const PlanningInput& in) const {
     std::int64_t pendingExpiryMs = 0;
     double forceSlack = 0;  // extra entry-deviation tolerance when a force-enter deliberately slipped past the band
 
-    switch (b.entryMode) {
+    switch (mode) {
         case EntryMode::WaitForRange: {
             if (!s.entry) return reject(kNoEntryPrice, checks);
             double lo = s.entry->low, hi = s.entry->high;
@@ -262,7 +275,8 @@ Decision ExecutionPlanner::evaluate(const PlanningInput& in) const {
         }
         case EntryMode::ImmediateWithinTolerance: {
             if (age > static_cast<std::int64_t>(p.maxImmediateAgeSeconds) * 1000) return reject("Signal is older than the max signal age for entering right away", checks);
-            if (!s.marketIntent) return reject("This channel enters right away, which takes only NOW / market signals; this one has no NOW", checks);
+            if (!s.marketIntent && b.entryMode != EntryMode::MarketOrders)
+                return reject("This channel enters right away, which takes only NOW / market signals; this one has no NOW", checks);
             if (!s.entry) return reject(kNoEntryPrice, checks);
             const double tol = lim.maxEntryDeviationPrice;  // the symbol's own distance, as in every entry mode
             const double lo = s.entry->low - tol, hi = s.entry->high + tol;
@@ -426,10 +440,10 @@ Decision ExecutionPlanner::evaluate(const PlanningInput& in) const {
     plan.side = *s.side;
     plan.kind = kind;
     plan.entry = s.entry;
-    if (plan.entry && b.entryMode == EntryMode::WaitForRange && plan.entry->low == plan.entry->high) {
+    if (plan.entry && mode == EntryMode::WaitForRange && plan.entry->low == plan.entry->high) {
         plan.entry = PriceRange{plan.entry->low - lim.maxEntryDeviationPrice, plan.entry->high + lim.maxEntryDeviationPrice};
     }
-    if (plan.entry && b.entryMode == EntryMode::ImmediateWithinTolerance) {
+    if (plan.entry && mode == EntryMode::ImmediateWithinTolerance) {
         plan.entry = PriceRange{plan.entry->low - lim.maxEntryDeviationPrice, plan.entry->high + lim.maxEntryDeviationPrice};
     }
     plan.pendingPrice = pendingPrice;

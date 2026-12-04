@@ -40,6 +40,8 @@ const char* toString(EntryMode v) {
         case EntryMode::WaitForRange: return "wait_for_range";
         case EntryMode::ImmediateWithinTolerance: return "immediate_within_tolerance";
         case EntryMode::ExplicitPendingOnly: return "explicit_pending_only";
+        case EntryMode::Automatic: return "automatic";
+        case EntryMode::MarketOrders: return "market_orders";
     }
     return "wait_for_range";
 }
@@ -108,6 +110,8 @@ std::optional<EntryMode> entryModeFromString(const std::string& s) {
     if (s == "wait_for_range") return EntryMode::WaitForRange;
     if (s == "immediate_within_tolerance") return EntryMode::ImmediateWithinTolerance;
     if (s == "explicit_pending_only") return EntryMode::ExplicitPendingOnly;
+    if (s == "automatic") return EntryMode::Automatic;
+    if (s == "market_orders") return EntryMode::MarketOrders;
     return std::nullopt;
 }
 

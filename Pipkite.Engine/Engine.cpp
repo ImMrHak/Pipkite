@@ -811,7 +811,7 @@ void Engine::applyDecision(Signal s, const SourceBinding& b, Decision d, json ti
             }
             const std::string why = canDispatchReason();
             if (!why.empty()) {
-                if (paused_ || b.entryMode != EntryMode::WaitForRange || !d.plan) {
+                if (paused_ || entryModeFor(b.entryMode, s) != EntryMode::WaitForRange || !d.plan) {
                     d.kind = DecisionKind::Rejected;
                     d.reason = why;
                     item["reason"] = why;

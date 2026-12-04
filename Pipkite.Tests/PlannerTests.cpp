@@ -105,6 +105,7 @@ TEST(planner_preview_mode_never_plans_dispatch) {
 
 TEST(planner_sell_uses_bid_and_spread_cap) {
     Fixture f;
+    f.binding.entryMode = EntryMode::WaitForRange;  // a too-wide spread waits; under Automatic this NOW signal would not
     auto s = f.signal("GOLD (XAUUSD) Sell NOW\nEntry 4302-4306\nTP1 4296\nTP2 4288\nSL 4316");
     f.quote = {"XAUUSD", 4303.00, 4303.30, kNow, kNow};
     auto d = f.eval(s);
@@ -218,6 +219,96 @@ TEST(planner_immediate_and_pending_modes) {
     f.gold.expirationModes = 15;
     auto noKind = f.signal("XAUUSD BUY 4290\nSL 4280\nTP 4310");
     CHECK_EQ(std::string(toString(f.eval(noKind).kind)), std::string("Rejected"));  // never infer LIMIT vs STOP
+}
+
+TEST(planner_automatic_entry_follows_each_message) {
+    Fixture f;
+    CHECK(f.binding.entryMode == EntryMode::Automatic);  // a new channel
+    auto kindOf = [&](const Signal& s) { return std::string(toString(f.eval(s).kind)); };
+
+    // NOW: entered at once within the symbol's entry deviation; further away it is refused, not waited for
+    auto nowSig = f.signal("GOLD SELL NOW 4303\nSL 4316\nTP 4290");
+    f.quote = {"XAUUSD", 4303.20, 4303.50, kNow, kNow};
+    auto d = f.eval(nowSig);
+    CHECK_EQ(std::string(toString(d.kind)), std::string("Planned"));
+    CHECK(d.plan && d.plan->kind == OrderKind::Market);
+    f.quote = {"XAUUSD", 4305.00, 4305.30, kNow, kNow};
+    CHECK_EQ(kindOf(nowSig), std::string("Rejected"));
+
+    // LIMIT at one price: a pending order
+    f.quote = {"XAUUSD", 4297.00, 4297.30, kNow, kNow};
+    d = f.eval(f.signal("XAUUSD BUY LIMIT 4290\nSL 4280\nTP 4310"));
+    CHECK_EQ(std::string(toString(d.kind)), std::string("Planned"));
+    CHECK(d.plan && d.plan->kind == OrderKind::Limit);
+
+    // a price or a zone with no NOW or LIMIT: waits until the price is inside it, then a market order
+    auto price = f.signal("XAUUSD BUY 4290\nSL 4280\nTP 4310");
+    CHECK_EQ(kindOf(price), std::string("Waiting"));
+    auto zone = f.signal(kBuyRange);  // 4295-4300
+    f.quote = {"XAUUSD", 4304.00, 4304.30, kNow, kNow};
+    CHECK_EQ(kindOf(zone), std::string("Waiting"));
+    f.quote = {"XAUUSD", 4297.00, 4297.30, kNow, kNow};
+    d = f.eval(zone);
+    CHECK_EQ(std::string(toString(d.kind)), std::string("Planned"));
+    CHECK(d.plan && d.plan->kind == OrderKind::Market);
+
+    // a LIMIT zone has no one price for a pending order, so it waits like any zone
+    auto limitZone = f.signal("XAUUSD BUY LIMIT 4300 - 4295\nSL 4287\nTP 4310");
+    CHECK(limitZone.explicitKind && limitZone.entry && limitZone.entry->low == 4295 && limitZone.entry->high == 4300);
+    f.quote = {"XAUUSD", 4304.00, 4304.30, kNow, kNow};
+    CHECK(entryModeFor(EntryMode::Automatic, limitZone) == EntryMode::WaitForRange);
+    CHECK_EQ(kindOf(limitZone), std::string("Waiting"));
+
+    // a manual choice still wins over the message
+    CHECK(entryModeFor(EntryMode::WaitForRange, nowSig) == EntryMode::WaitForRange);
+    CHECK(entryModeFor(EntryMode::ExplicitPendingOnly, zone) == EntryMode::ExplicitPendingOnly);
+
+    // saved: "automatic" round-trips; a channel saved without a mode keeps waiting for the price
+    auto saved = SourceBinding::fromJson(nlohmann::json{{"chatId", "-5"}, {"entryMode", "automatic"}});
+    CHECK(saved && saved.value().entryMode == EntryMode::Automatic);
+    CHECK_EQ(saved.value().toJson().value("entryMode", ""), std::string("automatic"));
+    auto old = SourceBinding::fromJson(nlohmann::json{{"chatId", "-5"}});
+    CHECK(old && old.value().entryMode == EntryMode::WaitForRange);
+}
+
+TEST(planner_market_orders_channel_enters_every_signal_right_away) {
+    Fixture f;
+    f.binding.entryMode = EntryMode::MarketOrders;
+    f.policy.symbolLimits["XAUUSD"].maxEntryDeviationPrice = 3.0;  // the user allows $3 from the zone
+    auto kindOf = [&](const Signal& s, std::int64_t now = kNow) { return std::string(toString(f.eval(s, now).kind)); };
+
+    // a zone with no NOW, as a market-execution channel posts it: entered at once
+    auto zone = f.signal("GOLD SELL SETUP\n\nGold Sell Zone 4300 - 4305\n\nSL : 4310\n\nTP1 : 4294\nTP2 : 4291\nTP3 : 4284\nTP4 : Hold");
+    CHECK_EQ(std::string(toString(zone.status)), std::string("Valid"));
+    CHECK(!zone.marketIntent);
+    f.quote = {"XAUUSD", 4298.00, 4298.30, kNow, kNow};  // bid 2 below the zone, within the $3 deviation
+    auto d = f.eval(zone);
+    CHECK_EQ(std::string(toString(d.kind)), std::string("Planned"));
+    CHECK(d.plan && d.plan->kind == OrderKind::Market);
+    CHECK_NEAR(d.plan->referencePrice, 4298.00, 1e-9);
+
+    // further than the deviation: skipped, never chased or waited for
+    f.quote = {"XAUUSD", 4296.00, 4296.30, kNow, kNow};
+    CHECK_EQ(kindOf(zone), std::string("Rejected"));
+    // older than Max signal age: skipped
+    f.quote = {"XAUUSD", 4301.00, 4301.30, kNow, kNow};
+    CHECK_EQ(kindOf(zone), std::string("Planned"));
+    CHECK_EQ(kindOf(zone, zone.publishedAtMs + 31000), std::string("Rejected"));
+
+    // LIMIT at one price is still a pending order; a LIMIT zone still waits for the price
+    f.quote = {"XAUUSD", 4297.00, 4297.30, kNow, kNow};
+    d = f.eval(f.signal("XAUUSD BUY LIMIT 4290\nSL 4280\nTP 4310"));
+    CHECK(d.plan && d.plan->kind == OrderKind::Limit);
+    auto limitZone = f.signal("XAUUSD BUY LIMIT 4290 - 4285\nSL 4277\nTP 4310");
+    CHECK_EQ(kindOf(limitZone), std::string("Waiting"));
+
+    // the same zone on an Automatic channel waits for the price instead
+    f.binding.entryMode = EntryMode::Automatic;
+    f.quote = {"XAUUSD", 4298.00, 4298.30, kNow, kNow};
+    CHECK_EQ(kindOf(zone), std::string("Waiting"));
+
+    auto saved = SourceBinding::fromJson(nlohmann::json{{"chatId", "-5"}, {"entryMode", "market_orders"}});
+    CHECK(saved && saved.value().entryMode == EntryMode::MarketOrders);
 }
 
 TEST(planner_rejects_a_pending_price_far_from_the_market) {
@@ -593,7 +684,7 @@ TEST(planner_never_enters_without_an_entry_price) {
     Signal stripped = priced;
     stripped.entry.reset();
     f.quote = {"XAUUSD", 4297.00, 4297.30, kNow, kNow};
-    for (EntryMode mode : {EntryMode::WaitForRange, EntryMode::ImmediateWithinTolerance, EntryMode::ExplicitPendingOnly}) {
+    for (EntryMode mode : {EntryMode::WaitForRange, EntryMode::ImmediateWithinTolerance, EntryMode::ExplicitPendingOnly, EntryMode::Automatic, EntryMode::MarketOrders}) {
         f.binding.entryMode = mode;
         auto d = f.eval(stripped);
         CHECK_EQ(std::string(toString(d.kind)), std::string("Rejected"));
