@@ -80,7 +80,6 @@ export const fr: Dict = {
     guide: 'Copier les signaux Telegram vers MT5',
     faq: 'FAQ',
     privacy: 'Confidentialité',
-    source: 'Code source (GitHub)',
     riskTitle: 'Avertissement sur les risques.',
     risk: 'Le trading de produits à effet de levier comme le forex et les CFD comporte un risque élevé de perte. Pipkite copie des signaux ; il ne peut garantir ni exécution ni profit, et la revue IA est une première version qui peut se tromper. Testez d’abord sur un compte démo.',
     legal: (year: number) =>
@@ -332,7 +331,8 @@ export const fr: Dict = {
   donate: {
     title: 'Soutenir Pipkite',
     nav: 'Faire un don',
-    lead: 'Aidez à financer le développement et la maintenance de Pipkite. Les dons sont facultatifs.',
+    lead: 'Aidez-nous à garder Pipkite gratuit, à améliorer l’expérience et à construire la suite.',
+    optional: ['100 % facultatif', 'Chaque contribution compte'],
     coins: {
       btc: { name: 'Bitcoin', network: 'Réseau principal Bitcoin' },
       sol: { name: 'Solana', network: 'Réseau principal Solana' },
@@ -346,7 +346,16 @@ export const fr: Dict = {
     qr: (coin: string) => `Code QR de l’adresse ${coin} de Pipkite`,
     scan: 'Afficher le code QR',
     public: 'Les transferts sont inscrits sur une blockchain publique.',
-    unavailable: 'Adresse de réception pas encore disponible.',
+    comingSoon: 'Adresse du portefeuille bientôt disponible',
+    notYet: 'Pas encore disponible',
+    banner: {
+      before: 'Chaque soutien fait la ',
+      accent: 'différence',
+      after: '',
+      text: 'Votre soutien aide à maintenir le service et à financer les prochaines améliorations.',
+      button: 'Soutenir Pipkite',
+      note: ['Don facultatif', 'Merci de soutenir un logiciel indépendant'],
+    },
   },
 
   download: {

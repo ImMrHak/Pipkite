@@ -81,7 +81,6 @@ export const en = {
     guide: 'How to copy Telegram signals to MT5',
     faq: 'FAQ',
     privacy: 'Privacy',
-    source: 'Source code (GitHub)',
     riskTitle: 'Risk notice.',
     risk: 'Trading leveraged products such as forex and CFDs carries a high risk of loss. Pipkite copies signals; it cannot guarantee fills or profits, and AI reviews are an early version that can be wrong. Test on a demo account first.',
     legal: (year: number) =>
@@ -333,7 +332,8 @@ export const en = {
   donate: {
     title: 'Support Pipkite',
     nav: 'Donate',
-    lead: 'An optional donation helps develop and maintain Pipkite.',
+    lead: 'Help us keep Pipkite free, improve the experience, and build what comes next.',
+    optional: ['100% optional', 'Every contribution helps'],
     coins: {
       btc: { name: 'Bitcoin', network: 'Bitcoin mainnet' },
       sol: { name: 'Solana', network: 'Solana mainnet' },
@@ -347,7 +347,16 @@ export const en = {
     qr: (coin: string) => `QR code for Pipkite’s ${coin} address`,
     scan: 'Show QR code',
     public: 'Transfers are recorded on a public blockchain.',
-    unavailable: 'Receiving address not available yet.',
+    comingSoon: 'Wallet address coming soon',
+    notYet: 'Not available yet',
+    banner: {
+      before: 'Every bit of support makes a ',
+      accent: 'difference',
+      after: '',
+      text: 'Your support helps maintain the service and fund future improvements.',
+      button: 'Support Pipkite',
+      note: ['Optional donation', 'Thank you for supporting independent software'],
+    },
   },
 
   download: {

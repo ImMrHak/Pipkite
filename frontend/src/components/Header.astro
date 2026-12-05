@@ -91,8 +91,12 @@ const activeLink = 'aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg
         {d.common.download}
       </a>
       <a href={L('/donate')} aria-current={path === '/donate' ? 'page' : undefined}
-        class:list={['btn-ghost hidden min-h-11 !px-3 !py-2 whitespace-nowrap md:inline-flex', activeLink]}>
+        class="btn-primary relative hidden min-h-11 !px-4 !py-2 whitespace-nowrap shadow-none md:inline-flex">
+        <Icon name="heart" size={16} class="fill-current" />
         {d.donate.nav}
+        <svg class="pointer-events-none absolute -end-3 -top-1.5 size-4 text-accent rtl:-scale-x-100" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5 5 7 1M9 8l5-2M10 12l5 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
       </a>
       <button
         id="menu-toggle"
@@ -122,8 +126,9 @@ const activeLink = 'aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg
         <a href={L('/download')} aria-current={path === '/download' ? 'page' : undefined} class="btn-primary min-h-11 !px-2.5 shadow-none">
           <Icon name="download" size={16} /> {d.common.download}
         </a>
-        <a href={L('/donate')} aria-current={path === '/donate' ? 'page' : undefined}
-          class:list={['btn-ghost min-h-11 !px-2.5', activeLink]}>{d.donate.nav}</a>
+        <a href={L('/donate')} aria-current={path === '/donate' ? 'page' : undefined} class="btn-primary min-h-11 !px-2.5 shadow-none">
+          <Icon name="heart" size={16} class="fill-current" /> {d.donate.nav}
+        </a>
       </div>
     </nav>
   </div>
