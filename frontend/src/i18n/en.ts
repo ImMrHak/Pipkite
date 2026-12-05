@@ -11,7 +11,7 @@ export const en = {
   meta: {
     homeTitle: 'Free Telegram to MT5 Signal Copier | Pipkite',
     homeDesc:
-      'Copy Telegram trading signals to MetaTrader 5 automatically in about 4 ms. Free Windows app that reads most signal formats, with AI review and one-click pause.',
+      'Copy Telegram trading signals to MetaTrader 5 automatically in about 3 ms. Free Windows app that reads most signal formats, with AI review and one-click pause.',
     downloadTitle: `Download Pipkite ${VERSION} – Free Telegram MT5 Copier`,
     downloadDesc: `Download Pipkite ${VERSION} for Windows 10/11: a free Telegram to MetaTrader 5 signal copier. Installer or portable zip, with SHA-256 checksums.`,
     licenseTitle: 'Get a Free Pipkite License Key (No Card, Never Expires)',
@@ -21,7 +21,7 @@ export const en = {
     guideDesc:
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
-    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: Automatic entry from each message, and Market orders for channels that never write NOW.`,
+    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: an entry written in brackets after its label, like “Enter <3765-3755>”, is read.`,
     contactTitle: 'Contact Pipkite Support',
     contactDesc: 'Contact Pipkite support for help installing Pipkite, connecting Telegram or MetaTrader 5, or troubleshooting an issue.',
     privacyTitle: 'Privacy – What Pipkite Collects and Why',
@@ -31,7 +31,7 @@ export const en = {
     notFoundDesc: "This page doesn't exist. Head back to Pipkite, the free Telegram to MT5 signal copier.",
     ogAlt: `Pipkite: Telegram signals to MetaTrader 5 in ${ms} ms`,
     appDescription:
-      'Free Windows app that copies trading signals from Telegram channels and groups to MetaTrader 5. It reads most signal formats out of the box and learns new ones from one example; signals are checked against your risk rules and placed in about 4 ms.',
+      'Free Windows app that copies trading signals from Telegram channels and groups to MetaTrader 5. It reads most signal formats out of the box and learns new ones from one example; signals are checked against your risk rules and placed in about 3 ms.',
     featureList: [
       'Copies Telegram channel and group signals to MetaTrader 5 automatically',
       `About ${ms} ms from Telegram message to order sent (median, measured)`,
@@ -598,6 +598,20 @@ export const en = {
     downloadButton: (v: string) => `Download ${v}`,
     latest: "Latest",
     releases: {
+      '1.1.1': [
+        {
+          h: 'Read this after updating',
+          items: [
+            'The built-in formats now read one more layout, so each channel that uses one shows Not copying yet on Signal rules. Select it there to see its latest signals as Pipkite reads them, and if they’re right, press Start copying. Its settings are kept.',
+          ],
+        },
+        {
+          h: 'Fixed',
+          items: [
+            'An entry in brackets after its label is read: “Enter <3765-3755>” is an entry at 3755–3765.',
+          ],
+        },
+      ],
       '1.1.0': [
         {
           h: 'New',
@@ -841,7 +855,7 @@ export const en = {
         {
           h: 'Speed',
           items: [
-            `One disk flush per order instead of four: Telegram-to-MT5 overhead down from ${num(L, BENCH.ownOverheadBeforeP50Ms, 1)} ms to ${ms} ms (median).`,
+            `One disk flush per order instead of four: Telegram-to-MT5 overhead down from ${num(L, BENCH.ownOverheadBeforeP50Ms, 1)} ms to ${num(L, 4.3, 1)} ms (median).`,
             'Entry ranges react to every price quote; the EA picks up orders on ticks as well as its 10 ms timer.',
             'Keeps Windows awake while copying (optional).',
           ],

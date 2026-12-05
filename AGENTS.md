@@ -31,7 +31,7 @@ UI (WinForms, C++/CLI) <-> Engine over a local named pipe (JSON methods, 64 KiB 
 | `Pipkite.Plugin.Template`, `Pipkite.Plugin.GoldParser` | parser modules (C ABI in `include/PipkitePluginAbi.h`) |
 | `Pipkite.Tests` | all tests: unit, format corpus, end-to-end with a test terminal |
 | `Pipkite.FakeTerminal` | stand-in MetaTrader for tests and screenshots, never shipped |
-| `Pipkite.Benchmarks` | speed numbers (message to order is about 4 ms; keep it there) |
+| `Pipkite.Benchmarks` | speed numbers (message to order is about 3 ms; keep it there) |
 | `frontend/` | the website (Astro + Tailwind, English/French/Spanish/Arabic) |
 | `config/templates/`, `Pipkite.Tests/fixtures/` | **generated** JSON; never edit by hand (see the skill) |
 | `tools/`, `installer/` | build, sign, package scripts (maintainers) |

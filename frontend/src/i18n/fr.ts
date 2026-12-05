@@ -10,7 +10,7 @@ export const fr: Dict = {
   meta: {
     homeTitle: 'Copieur de signaux Telegram vers MT5 gratuit | Pipkite',
     homeDesc:
-      'Copiez automatiquement les signaux de trading Telegram vers MetaTrader 5 en 4 ms environ. Appli Windows gratuite qui lit la plupart des formats, avec revue IA.',
+      'Copiez automatiquement les signaux de trading Telegram vers MetaTrader 5 en 3 ms environ. Appli Windows gratuite qui lit la plupart des formats, avec revue IA.',
     downloadTitle: `Télécharger Pipkite ${VERSION} – Copieur Telegram MT5`,
     downloadDesc: `Téléchargez Pipkite ${VERSION} pour Windows 10/11 : un copieur gratuit de signaux Telegram vers MetaTrader 5. Installeur ou zip portable, avec SHA-256.`,
     licenseTitle: 'Clé de licence Pipkite gratuite (sans carte, à vie)',
@@ -20,7 +20,7 @@ export const fr: Dict = {
     guideDesc:
       'Guide pas à pas pour copier les signaux Telegram vers MetaTrader 5 : connecter Telegram et MT5, choisir le format de chaque canal, régler le risque, tester sans risque.',
     changelogTitle: `Journal des versions Pipkite – Nouveautés ${VERSION}`,
-    changelogDesc: `Notes de version de Pipkite, le copieur Telegram vers MT5 gratuit. Dernière version : ${VERSION} : l’entrée automatique selon chaque message, et Market orders pour les canaux qui n’écrivent jamais NOW.`,
+    changelogDesc: `Notes de version de Pipkite, le copieur Telegram vers MT5 gratuit. Dernière version : ${VERSION} : une entrée écrite entre crochets après son libellé, comme « Enter <3765-3755> », est lue.`,
     contactTitle: 'Contacter l’assistance Pipkite',
     contactDesc: 'Contactez l’assistance Pipkite pour une installation, une connexion à Telegram ou MetaTrader 5, ou un problème technique.',
     privacyTitle: 'Confidentialité – Ce que Pipkite collecte et pourquoi',
@@ -30,7 +30,7 @@ export const fr: Dict = {
     notFoundDesc: 'Cette page n’existe pas. Revenez à Pipkite, le copieur de signaux Telegram vers MT5 gratuit.',
     ogAlt: `Pipkite : signaux Telegram vers MetaTrader 5 en ${ms} ms`,
     appDescription:
-      'Application Windows gratuite qui copie les signaux de trading des canaux et groupes Telegram vers MetaTrader 5. Elle lit la plupart des formats de signaux et en apprend de nouveaux à partir d’un exemple ; les signaux sont vérifiés selon vos règles de risque et passés en 4 ms environ.',
+      'Application Windows gratuite qui copie les signaux de trading des canaux et groupes Telegram vers MetaTrader 5. Elle lit la plupart des formats de signaux et en apprend de nouveaux à partir d’un exemple ; les signaux sont vérifiés selon vos règles de risque et passés en 3 ms environ.',
     featureList: [
       'Copie automatique des signaux de canaux et groupes Telegram vers MetaTrader 5',
       `Environ ${ms} ms du message Telegram à l’ordre envoyé (médiane, mesurée)`,
@@ -597,6 +597,20 @@ export const fr: Dict = {
     downloadButton: (v: string) => `Télécharger la ${v}`,
     latest: "Dernière version",
     releases: {
+      '1.1.1': [
+        {
+          h: 'À lire après la mise à jour',
+          items: [
+            'Les formats intégrés lisent désormais une présentation de plus : chaque canal qui en utilise un affiche Not copying yet dans Signal rules. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Start copying. Ses réglages sont conservés.',
+          ],
+        },
+        {
+          h: 'Corrections',
+          items: [
+            'Une entrée entre crochets après son libellé est lue : « Enter <3765-3755> » est une entrée à 3755–3765.',
+          ],
+        },
+      ],
       '1.1.0': [
         {
           h: 'Nouveautés',
@@ -840,7 +854,7 @@ export const fr: Dict = {
         {
           h: 'Vitesse',
           items: [
-            `Une écriture disque par ordre au lieu de quatre : délai Telegram vers MT5 réduit de ${num(L, BENCH.ownOverheadBeforeP50Ms, 1)} ms à ${ms} ms (médiane).`,
+            `Une écriture disque par ordre au lieu de quatre : délai Telegram vers MT5 réduit de ${num(L, BENCH.ownOverheadBeforeP50Ms, 1)} ms à ${num(L, 4.3, 1)} ms (médiane).`,
             'Les zones d’entrée réagissent à chaque cotation ; l’EA récupère les ordres à chaque tick ainsi qu’avec son minuteur de 10 ms.',
             'Garde Windows éveillé pendant la copie (facultatif).',
           ],

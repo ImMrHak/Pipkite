@@ -47,10 +47,13 @@ const fieldClass = 'field mt-1.5 min-h-11 border-muted/75 py-2.5 text-base sm:py
 
             <div class="mt-4 sm:mt-5">
               <label class="block text-sm font-medium" for="contact-category">{contact.category}</label>
-              <select class={fieldClass} id="contact-category" name="category" required>
-                <option value="">{contact.select}</option>
-                {Object.entries(contact.categories).map(([value, label]) => <option value={value}>{label}</option>)}
-              </select>
+              <div class="relative">
+                <select class:list={[fieldClass, 'field-select cursor-pointer appearance-none pe-11 text-start hover:border-muted invalid:text-muted']} id="contact-category" name="category" required>
+                  <option value="" disabled selected>{contact.select}</option>
+                  {Object.entries(contact.categories).map(([value, label]) => <option class="text-fg" value={value}>{label}</option>)}
+                </select>
+                <svg class="pointer-events-none absolute end-4 top-1/2 mt-[3px] size-4 -translate-y-1/2 text-muted transition-transform duration-150" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+              </div>
             </div>
 
             <div class="mt-4 sm:mt-5">

@@ -32,7 +32,7 @@ TP1 4307  TP2 4320
 ```
 
 Pipkite reads it, checks it against your rules and places the order in your MetaTrader 5 terminal, in about
-**4 ms** on a normal PC. If anything in the message is missing or unclear, it doesn't guess: the signal goes to
+**3 ms** on a normal PC. If anything in the message is missing or unclear, it doesn't guess: the signal goes to
 History for you to check, and nothing is traded.
 
 ## Features
@@ -42,7 +42,7 @@ History for you to check, and nothing is traded.
 | 📡 **Reads your Telegram channels** | Signs in with your own Telegram account, so private channels and groups work too. Only new messages are copied. |
 | 🧠 **Understands most signal styles** | Built-in formats read many languages, emojis, entry ranges and several take-profits. If none fits, teach Pipkite with one signal or let the AI suggest a format. |
 | 🛡️ **Follows your rules** | Fixed lots or risk %, max spread and entry deviation per symbol, trading hours, daily loss limit, split take-profits. |
-| ⚡ **Fast and crash-safe** | About 4 ms from message to order. Every order is written to a journal first, so a crash or power cut never sends it twice. |
+| ⚡ **Fast and crash-safe** | About 3 ms from message to order. Every order is written to a journal first, so a crash or power cut never sends it twice. |
 | 🤖 **AI second opinion** | Each signal is rated Good, Uncertain or Bad, with reasons. It's advice only: the AI never places or blocks a trade. |
 | ⏸️ **Stop in one click** | Pause copying any time. Pausing never closes or changes your open trades. |
 | 🔒 **Signed and local** | Parsers, the MetaTrader bridge and updates are signature-checked. Your history, settings and Telegram session stay on your PC. |

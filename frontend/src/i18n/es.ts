@@ -10,7 +10,7 @@ export const es: Dict = {
   meta: {
     homeTitle: 'Copiador gratis de señales de Telegram a MT5 | Pipkite',
     homeDesc:
-      'Copia automáticamente señales de trading de Telegram a MetaTrader 5 en unos 4 ms. App gratis para Windows que lee la mayoría de formatos, con revisión con IA.',
+      'Copia automáticamente señales de trading de Telegram a MetaTrader 5 en unos 3 ms. App gratis para Windows que lee la mayoría de formatos, con revisión con IA.',
     downloadTitle: `Descargar Pipkite ${VERSION} – Copiador Telegram MT5 gratis`,
     downloadDesc: `Descarga Pipkite ${VERSION} para Windows 10/11: un copiador gratis de señales de Telegram a MetaTrader 5. Instalador o zip portátil, con SHA-256.`,
     licenseTitle: 'Licencia gratis de Pipkite (sin tarjeta, no caduca)',
@@ -20,7 +20,7 @@ export const es: Dict = {
     guideDesc:
       'Guía paso a paso para copiar señales de Telegram a MetaTrader 5: conecta Telegram y MT5, elige el formato de cada canal, fija tus reglas de riesgo y prueba seguro.',
     changelogTitle: `Novedades de Pipkite – Versión ${VERSION}`,
-    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: entrada automática según cada mensaje, y Market orders para canales que nunca escriben NOW.`,
+    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: se lee una entrada escrita entre corchetes después de su etiqueta, como «Enter <3765-3755>».`,
     contactTitle: 'Contactar con el soporte de Pipkite',
     contactDesc: 'Contacta con el soporte de Pipkite para obtener ayuda con la instalación, la conexión a Telegram o MetaTrader 5 y los problemas técnicos.',
     privacyTitle: 'Privacidad – Qué recoge Pipkite y por qué',
@@ -30,7 +30,7 @@ export const es: Dict = {
     notFoundDesc: 'Esta página no existe. Vuelve a Pipkite, el copiador gratis de señales de Telegram a MT5.',
     ogAlt: `Pipkite: señales de Telegram a MetaTrader 5 en ${ms} ms`,
     appDescription:
-      'App gratis para Windows que copia señales de trading de canales y grupos de Telegram a MetaTrader 5. Lee la mayoría de formatos de señales y aprende nuevos a partir de un ejemplo; las señales se comprueban con tus reglas de riesgo y se ejecutan en unos 4 ms.',
+      'App gratis para Windows que copia señales de trading de canales y grupos de Telegram a MetaTrader 5. Lee la mayoría de formatos de señales y aprende nuevos a partir de un ejemplo; las señales se comprueban con tus reglas de riesgo y se ejecutan en unos 3 ms.',
     featureList: [
       'Copia automática de señales de canales y grupos de Telegram a MetaTrader 5',
       `Unos ${ms} ms desde el mensaje de Telegram hasta la orden enviada (mediana, medida)`,
@@ -597,6 +597,20 @@ export const es: Dict = {
     downloadButton: (v: string) => `Descargar ${v}`,
     latest: "Última versión",
     releases: {
+      '1.1.1': [
+        {
+          h: 'Léelo después de actualizar',
+          items: [
+            'Los formatos integrados ahora leen una forma más de escribir una señal, así que cada canal que usa uno muestra Not copying yet en Signal rules. Selecciónalo allí para ver sus últimas señales tal como Pipkite las lee y, si están bien, pulsa Start copying. Se conservan sus ajustes.',
+          ],
+        },
+        {
+          h: 'Correcciones',
+          items: [
+            'Se lee una entrada entre corchetes después de su etiqueta: «Enter <3765-3755>» es una entrada en 3755–3765.',
+          ],
+        },
+      ],
       '1.1.0': [
         {
           h: 'Novedades',
@@ -840,7 +854,7 @@ export const es: Dict = {
         {
           h: 'Velocidad',
           items: [
-            `Una escritura en disco por orden en lugar de cuatro: el tiempo de Telegram a MT5 baja de ${num(L, BENCH.ownOverheadBeforeP50Ms, 1)} ms a ${ms} ms (mediana).`,
+            `Una escritura en disco por orden en lugar de cuatro: el tiempo de Telegram a MT5 baja de ${num(L, BENCH.ownOverheadBeforeP50Ms, 1)} ms a ${num(L, 4.3, 1)} ms (mediana).`,
             'Las zonas de entrada reaccionan a cada cotización; el EA recoge las órdenes en cada tick además de con su temporizador de 10 ms.',
             'Mantiene Windows despierto mientras copia (opcional).',
           ],

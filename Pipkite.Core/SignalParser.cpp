@@ -394,6 +394,8 @@ private:
                 continue;
             }
             if (isSeparator(t) || (t.type == TokenType::Word && (t.text == "TO" || t.text == "AT" || t.text == "AND" || t.text == "FROM"))) { ++j; continue; }
+            // a bracketed value: "Enter <3765-3755>", "Entry (4300)"
+            if (t.type == TokenType::Punct && (t.text == "<" || t.text == "(" || t.text == ")" || t.text == "[" || t.text == "]")) { ++j; continue; }
             if (std::size_t m = matchAny(L, j, t_.now)) {
                 if (!marketIntent) { nowNb = t.begin; nowNe = tk(L, j + m - 1).end; }
                 marketIntent = true;

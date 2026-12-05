@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- **After updating, press Start copying once per channel.** The built-in formats now read one more layout (see
+  below), so a channel that uses one shows **Not copying yet** on Signal rules. Select it there to see its latest
+  signals as Pipkite reads them. If they're right, press **Start copying**. Its settings are kept.
+- **An entry in brackets after its label is read.** "Enter <3765-3755>" is an entry at 3755-3765.
+
 ## 1.1.0
 
 - **Automatic entry: each message decides how it enters.** A message that says NOW enters right away, BUY LIMIT or

@@ -126,6 +126,55 @@
     placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/15;
 }
 
+/* A select whose open list matches the site: browsers with customizable select (Chromium 135+); the others keep
+   their own list */
+@supports (appearance: base-select) {
+  .field-select,
+  .field-select::picker(select) {
+    appearance: base-select;
+  }
+  .field-select::picker-icon {
+    display: none; /* the page draws its own chevron */
+  }
+  .field-select::picker(select) {
+    margin-block: 0.375rem;
+    padding: 0.375rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.35);
+  }
+  .field-select option {
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .field-select option:hover,
+  .field-select option:focus-visible {
+    background: var(--surface-2);
+    outline: none;
+  }
+  .field-select option:checked {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-weight: 500;
+  }
+  .field-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--accent);
+  }
+  .field-select option:disabled {
+    display: none; /* the "Select…" prompt isn't a choice */
+  }
+  .field-select:open + svg {
+    rotate: 180deg;
+  }
+}
+
 .bg-grid {
   background-image:
     linear-gradient(to right, var(--line) 1px, transparent 1px),

@@ -30,6 +30,7 @@ const std::vector<Case>& cases() {
         {"universal", "XAUUSD BUY NOW\nEntry: 4020/4026\nSL 4008\nTake Profit 👊\nTP 4025\nTP 4030\nTP 4035", "BUY", "XAUUSD", 4020, 4026, 4008, {4025, 4030, 4035}},
         {"universal", "XAUUSD BUY 3630/25\n\nSL 3619\n\nTP 3635\nTP 3640\nTP 3650\nTP Open", "BUY", "XAUUSD", 3625, 3630, 3619, {3635, 3640, 3650}},
         {"universal", "XAUUSD SELL 3630-34\n\nTP1: 3624\nTP2: 3600\n\nSL: 3643", "SELL", "XAUUSD", 3630, 3634, 3643, {3624, 3600}},
+        {"universal", "We are entering BUY GOLD\n\nEnter <3765-3755>\n\nStop Loss:3750\n\nTake profit 1:3769\nTake profit 2:3775\n\nEffective risk management is essential traders!\n\nNot financial advice. Trade and manage at your own risk", "BUY", "XAUUSD", 3755, 3765, 3750, {3769, 3775}},
         {"universal", "XAUUSD BUY (ZONE)\n➿➿3624-3614➿➿\n\n🚫SL:3610\n\n✅TP1:3628\n✅TP2:3633\n\nEnter with proper risk management\nTrade on own risk - I’m not responsible for any money loss - Not financial advice.", "BUY", "XAUUSD", 3614, 3624, 3610, {3628, 3633}},
         {"universal", "BUY LIMITS GOLD @ 3646/3640 AREA\n\nTP 3649\nTP 3653\nTP 3658\nTP OPEN\nSL 3639\n\nHIGH RISK TRADE", "BUY", "XAUUSD", 3640, 3646, 3639, {3649, 3653, 3658}, "LIMIT"},
         {"universal", "GOLD BUY NOW @2346\nTP1: 2350\nTP2: 2355\nTP3: OPEN\nSL: 2338", "BUY", "XAUUSD", 2346, 2346, 2338, {2350, 2355}},
@@ -99,6 +100,7 @@ const std::vector<Case>& cases() {
         {"universal", "GOLD BUY NOW\nSL 2340\nTP 2360", nullptr, nullptr, 0, 0, 0, {}},              // NOW without an entry price
         {"turkish_indonesian", "XAUUSD JUAL SEKARANG\nSL 2360\nTP 2340", nullptr, nullptr, 0, 0, 0, {}},
         {"universal", "GOLD BUY 2350\nSL: soon\nTP 2360", nullptr, nullptr, 0, 0, 0, {}},            // SL still to come
+        {"universal", "We are entering BUY GOLD\nEnter <3765-3755>\nTake profit 1:3769", nullptr, nullptr, 0, 0, 0, {}},  // a bracketed entry, no SL
         {"universal", "XAUUSD SELL 3481\nSL 3491\nTP 3476\nLong term target 3400", nullptr, nullptr, 0, 0, 0, {}},  // a line with a price still counts: conflict
         {"universal", "GOLD SELL 3481 SL 3491 TP 3476 or long gold 3470 SL 3460 TP 3490", nullptr, nullptr, 0, 0, 0, {}},  // a real conflict
         {"universal", "BUY 2350\nSL 2340\nTP 2360", nullptr, nullptr, 0, 0, 0, {}},                   // no symbol

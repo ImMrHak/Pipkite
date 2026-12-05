@@ -1,8 +1,8 @@
 // update on every release
 
 export const SITE_NAME = 'Pipkite';
-export const VERSION = '1.1.0';
-export const CONTENT_UPDATED = '2026-12-04';
+export const VERSION = '1.1.1';
+export const CONTENT_UPDATED = '2026-12-05';
 
 // empty = hidden
 export const CONTACT_EMAIL = 'support@pipkite.com';
@@ -11,9 +11,10 @@ export const GITHUB_URL = 'https://github.com/ImMrHak/Pipkite';
 export const IDEAS_URL = `${GITHUB_URL}/issues/new`;
 // official profiles for schema.org sameAs
 export const SAME_AS: string[] = [GITHUB_URL];
-export const RELEASE_DATE = '2026-12-04';
+export const RELEASE_DATE = '2026-12-05';
 // every release, newest first: the changelog page lists them with the notes in i18n changelog.releases
 export const RELEASES = [
+  { version: '1.1.1', date: '2026-12-05' },
   { version: '1.1.0', date: '2026-12-04' },
   { version: '1.0.9', date: '2026-12-02' },
   { version: '1.0.8', date: '2026-11-30' },
@@ -39,26 +40,26 @@ export const DOWNLOADS = {
     name: `Pipkite-${VERSION}-setup.exe`,
     url: `${downloadBase}/Pipkite-${VERSION}-setup.exe`,
     size: '29.3 MB',
-    sha256: '4ddb7c5b7713cfa3be1821787ba9ec55680e6c0d80404606ba3af928d1ee1c75',
+    sha256: '543a04e8495f3e831a6c7f8e236d9c4eac92d28a0f49a5995366a61b93c088c9',
   },
   portable: {
     name: `Pipkite-${VERSION}-win-x64.zip`,
     url: `${downloadBase}/Pipkite-${VERSION}-win-x64.zip`,
     size: '33.1 MB',
-    sha256: 'aeb9d6ec54b39153177b0244e299f51b06928af8503c1667c9b00498d51163f8',
+    sha256: 'c71dfdb12e1a6370653b0e73dd43d50120dc401334d056627197d53e7b3bdb79',
   },
 } as const;
 
 // Ryzen 5 7600X, Win 11, Release x64, journal on
 export const BENCH = {
-  ownOverheadP50Ms: 4.3,
-  ownOverheadP95Ms: 5.2,
+  ownOverheadP50Ms: 2.9,
+  ownOverheadP95Ms: 3.9,
   ownOverheadBeforeP50Ms: 15.5,
   parseP50Us: 1.6,
   parseP95Us: 5.5,
-  parseThroughput: 459_406,
-  decisionP95Ms: 1.04,
-  pipeRoundTripUs: 15.1,
+  parseThroughput: 445_702,
+  decisionP95Ms: 1.07,
+  pipeRoundTripUs: 18.8,
   flushesPerOrder: 1,
   flushesBefore: 4,
   machine: 'AMD Ryzen 5 7600X · Windows 11 · NVMe SSD',
