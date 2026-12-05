@@ -14,6 +14,8 @@ Free and open source. Runs on your own Windows PC.
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-2563eb)](LICENSE)
 [![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)](#requirements)
 [![MetaTrader 5](https://img.shields.io/badge/MetaTrader-5-0f766e)](#requirements)
+[![Telegram](https://img.shields.io/badge/Telegram-%40pipkite-26A5E4?logo=telegram&logoColor=white)](https://t.me/pipkite)
+[![YouTube](https://img.shields.io/badge/YouTube-Pipkite-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@Pipkite-Trade)
 
 **[Website](https://pipkite.com)** · **[Download](https://github.com/ImMrHak/Pipkite/releases/latest)** · **[Free license key](https://pipkite.com/license)** · **[User guide](docs/USER-GUIDE.md)** · **[Changelog](CHANGELOG.md)**
 
@@ -179,6 +181,13 @@ UI (WinForms, C++/CLI) <-> Engine over a local named pipe
 The backend (license keys, AI review, parser delivery) is private and not in this repository.
 
 </details>
+
+## Community
+
+Follow Pipkite for news and updates:
+
+- **Telegram:** [t.me/pipkite](https://t.me/pipkite)
+- **YouTube:** [@Pipkite-Trade](https://www.youtube.com/@Pipkite-Trade)
 
 ## Contributing
 
