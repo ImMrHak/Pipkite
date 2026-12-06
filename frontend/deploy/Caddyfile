@@ -90,6 +90,12 @@ www.{$SITE_DOMAIN:localhost} {
 	# search consoles try /sitemap.xml first, astro names it sitemap-index.xml
 	rewrite /sitemap.xml /sitemap-index.xml
 
+	# the one dot-path we serve: the file server below hides .* (RFC 9116 security contact)
+	handle /.well-known/security.txt {
+		header Content-Type "text/plain; charset=utf-8"
+		file_server
+	}
+
 	handle {
 		try_files {path} {path}.html
 		file_server {

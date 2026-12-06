@@ -1,0 +1,6 @@
+Contact: https://github.com/ImMrHak/Pipkite/security/advisories/new
+Contact: mailto:support@pipkite.com
+Expires: 2027-12-01T00:00:00.000Z
+Policy: https://github.com/ImMrHak/Pipkite/blob/main/SECURITY.md
+Preferred-Languages: en, fr, es, ar
+Canonical: https://pipkite.com/.well-known/security.txt
