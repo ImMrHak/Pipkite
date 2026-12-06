@@ -507,6 +507,14 @@ TEST(ai_response_validation_and_gates) {
     CHECK(evaluateGate(malformed, 0.6, "skip") == GateOutcome::Skip);
     auto outOfRange = parseAiResponse(R"({"requestId":"11111111-2222-4333-8444-555555555555","verdict":"Good","reasons":[],"modelVersion":"m","score":7})", id);
     CHECK(outOfRange.verdict == AiVerdict::Unavailable);
+    // wrong field types are a bad reply, never an exception (it ran on a thread with no handler and ended the engine)
+    CHECK(parseAiResponse(R"({"requestId":1})", id).verdict == AiVerdict::Unavailable);
+    CHECK(parseAiResponse(R"({"requestId":"11111111-2222-4333-8444-555555555555","verdict":"Good","reasons":[],"modelVersion":7})", id).verdict == AiVerdict::Unavailable);
+    // a long reason is cut between characters, so it stays valid UTF-8
+    const std::string longReason(299, 'a');
+    auto cut = parseAiResponse(R"({"requestId":"11111111-2222-4333-8444-555555555555","verdict":"Good","reasons":[")" + longReason + "\xC3\xA9\xC3\xA9" +
+                                   R"("],"modelVersion":"m"})", id);
+    CHECK(cut.verdict == AiVerdict::Good && cut.reasons.size() == 1 && cut.reasons[0] == longReason);
 }
 
 TEST(local_model_requires_a_real_model_file) {

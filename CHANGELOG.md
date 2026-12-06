@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.2
+
+- **Security fixes from a reported audit.** Text from a channel, or a malformed reply from the AI review or the
+  update service, could stop the engine; it now keeps running and shows the problem. A crafted parser rule could
+  hang it while loading. Pipkite only starts MetaTrader 5 itself, never another program a setting names.
+- **Backups no longer contain your license key.** After restoring a full backup, enter it again, like your Telegram
+  login.
+- **CSV export:** a channel name or symbol starting with = + - or @ stays plain text in a spreadsheet.
+- **Your own AI provider's address** can no longer hide another server after an @, and e-mail addresses are now fully
+  removed from text sent for format help or support.
+- **Your license key, Telegram API ID and hash, and phone number are now stored encrypted** for your Windows account,
+  as Settings already said. Values saved by an older version are encrypted the first time Pipkite reads them.
+- **Pipkite talks to servers over https only** (plain http only to a server on this PC), and your license key is
+  never passed on when a server sends Pipkite to another address.
+
 ## 1.1.1
 
 - **After updating, press Start copying once per channel.** The built-in formats now read one more layout (see

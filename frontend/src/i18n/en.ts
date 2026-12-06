@@ -21,7 +21,7 @@ export const en = {
     guideDesc:
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
-    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: an entry written in brackets after its label, like “Enter <3765-3755>”, is read.`,
+    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: security fixes from a privately reported audit.`,
     securityThanksTitle: 'Security Thanks – People Who Made Pipkite Safer',
     securityThanksDesc:
       'The people who found and privately reported security problems in Pipkite, the free Telegram to MT5 copier, and how to report one yourself.',
@@ -612,6 +612,27 @@ export const en = {
     downloadButton: (v: string) => `Download ${v}`,
     latest: "Latest",
     releases: {
+      '1.1.2': [
+        {
+          h: 'Read this after updating',
+          items: [
+            'After restoring a full backup, enter your license key again in Settings: backups no longer contain it.',
+          ],
+        },
+        {
+          h: 'Security',
+          items: [
+            'Text from a channel, or a malformed reply from the AI review or the update service, can no longer stop the engine, and a crafted format rule can no longer freeze it while loading.',
+            'Your license key, Telegram API ID and hash, and phone number are now stored encrypted for your Windows account, as Settings already said.',
+            'Backups no longer contain your license key.',
+            'Pipkite talks to servers over https only (plain http only to a server on this PC), and never passes your license key on when a server sends it to another address.',
+            'Pipkite only starts MetaTrader 5 itself, never another program a setting names.',
+            'CSV export: a channel name or symbol starting with = + - or @ stays plain text in a spreadsheet.',
+            'E-mail addresses are fully removed from text sent for format help or support, and your own AI provider’s address can no longer hide another server after an @.',
+            'Found and reported privately by Amine Jeait. Thank you!',
+          ],
+        },
+      ],
       '1.1.1': [
         {
           h: 'Read this after updating',
@@ -912,6 +933,17 @@ export const en = {
     howTitle: 'Found something?',
     how: (policy: string, report: string) =>
       `<p>Read the <a href="${policy}">security policy</a>: it says what you may test and the rules. Then report the problem privately on <a href="${report}">GitHub</a>. With your OK, we add your name here once it’s fixed.</p>`,
+    fixedIn: (version: string) => `Found in a security audit, fixed in Pipkite ${version}.`,
+    showDetails: 'Show what was found',
+    findings: {
+      'audit-2026-12': [
+        'Text from a channel could stop the engine.',
+        'A malformed reply from the AI review or the update server could stop the engine.',
+        'A setting, for example from a shared backup, could make Pipkite start a program other than MetaTrader 5.',
+        'Full backups contained the license key.',
+        'The license key could follow a server redirect to another address, and plain http and file addresses were accepted.',
+      ],
+    },
   },
   privacy: {
     breadcrumb: 'Privacy',

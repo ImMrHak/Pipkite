@@ -151,6 +151,10 @@ bool canWrite(const fs::path& dir) {
 }
 
 void start(const fs::path& exe, std::wstring cmd) {
+    // the path comes from settings (a restored backup too): start only a MetaTrader 5 terminal on this PC
+    std::wstring name;
+    if (exe.wstring().rfind(L"\\\\", 0) == 0 || lower(exe.filename().wstring()) != L"terminal64.exe" || !isMt5Program(exe, name))
+        throw std::runtime_error("Pipkite starts only MetaTrader 5 (terminal64.exe) from a folder on this PC. Choose the terminal again.");
     STARTUPINFOW si{};
     si.cb = sizeof(si);
     PROCESS_INFORMATION pi{};

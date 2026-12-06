@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <fstream>
 #include <set>
+#include <string_view>
 #include <thread>
 
 #include "Schema.h"
@@ -92,11 +93,19 @@ Result<BackupResult> createBackup(Store& store, const std::wstring& archivePath,
     if (scope == ExportScope::FullHistory) {
         if (auto st = onlineSnapshot(store, snap); !st) return st.error();
         // Remove machine-bound data from the snapshot copy: account bindings are revalidated on restore.
+        Status scrubbed = okStatus();
         {
             Database d;
             if (auto st = d.open(platform::narrow(snap)); !st) return st.error();
-            d.exec("DELETE FROM account_bindings; DELETE FROM settings WHERE key LIKE 'secret.%' OR key LIKE 'telegram.%';");
+            // the license key too: a backup gets shared. secure_delete + VACUUM leave no copy in free pages
+            scrubbed = d.exec("PRAGMA secure_delete=ON; DELETE FROM account_bindings; DELETE FROM settings WHERE key LIKE 'secret.%' OR key LIKE 'telegram.%' OR key LIKE 'license.%';");
             d.exec("PRAGMA journal_mode=DELETE;");
+            if (scrubbed) scrubbed = d.exec("VACUUM;");
+        }
+        if (!scrubbed) {
+            std::error_code ec;
+            fs::remove(snap, ec);
+            return scrubbed.error();
         }
         auto data = platform::readFileUtf8(snap, kMaxEntry);
         std::error_code ec;
@@ -254,7 +263,8 @@ Status exportReport(Store& store, const std::wstring& path, bool csv) {
     std::string out;
     if (csv) {
         auto esc = [](std::string s) {
-            std::string r = "\"";
+            // a channel title like =HYPERLINK(...) must stay text when the file is opened in a spreadsheet
+            std::string r = !s.empty() && std::string_view("=+-@\t\r").find(s[0]) != std::string_view::npos ? "\"'" : "\"";
             for (char c : s) {
                 if (c == '"') r += "\"\"";
                 else if (c == '\n' || c == '\r') r += ' ';
@@ -265,14 +275,14 @@ Status exportReport(Store& store, const std::wstring& path, bool csv) {
         out = "time_ms,source,chat_id,message_id,revision,state,status,symbol,side,parser,reason\n";
         for (auto& r : rows) {
             out += std::to_string(r.value("at", static_cast<std::int64_t>(0))) + "," + esc(r.value("source", "")) + "," + r.value("chatId", "") + "," + r.value("messageId", "") + "," +
-                   std::to_string(r.value("revision", 0)) + "," + r.value("state", "") + "," + r.value("status", "") + "," + r.value("symbol", "") + "," + r.value("side", "") + "," +
+                   std::to_string(r.value("revision", 0)) + "," + r.value("state", "") + "," + r.value("status", "") + "," + esc(r.value("symbol", "")) + "," + r.value("side", "") + "," +
                    esc(r.value("parser", "")) + "," + esc(r.value("reason", "")) + "\n";
         }
         out += "\ndeal_ticket,time_ms,symbol,type,entry,volume,price,profit,commission,swap,fee,magic,command_id\n";
         for (auto& d : deals) {
-            out += std::to_string(d.ticket) + "," + std::to_string(d.timeMs) + "," + d.symbol + "," + std::to_string(d.type) + "," + std::to_string(d.entry) + "," +
+            out += std::to_string(d.ticket) + "," + std::to_string(d.timeMs) + "," + esc(d.symbol) + "," + std::to_string(d.type) + "," + std::to_string(d.entry) + "," +
                    std::to_string(d.volume) + "," + std::to_string(d.price) + "," + std::to_string(d.profit) + "," + std::to_string(d.commission) + "," + std::to_string(d.swap) + "," +
-                   std::to_string(d.fee) + "," + std::to_string(d.magic) + "," + d.commandId + "\n";
+                   std::to_string(d.fee) + "," + std::to_string(d.magic) + "," + esc(d.commandId) + "\n";
         }
     } else {
         json j;

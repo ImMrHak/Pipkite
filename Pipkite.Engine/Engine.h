@@ -302,8 +302,13 @@ auto Engine::callSync(F&& f, unsigned timeoutMs) -> decltype(f()) {
     using R = decltype(f());
     if (std::this_thread::get_id() == decisionThreadId_) return f();
     auto p = std::make_shared<std::promise<R>>();
+    // f may hold references to the caller's locals: a task the caller gave up on must never start, and one that
+    // already started is waited for. 0 queued, 1 running, 2 abandoned
+    auto state = std::make_shared<std::atomic<int>>(0);
     auto fut = p->get_future();
-    bool queued = post([p, fn = std::forward<F>(f)]() mutable {
+    bool queued = post([p, state, fn = std::forward<F>(f)]() mutable {
+        int queuedState = 0;
+        if (!state->compare_exchange_strong(queuedState, 1)) return;
         try {
             p->set_value(fn());
         } catch (...) {
@@ -311,7 +316,10 @@ auto Engine::callSync(F&& f, unsigned timeoutMs) -> decltype(f()) {
         }
     });
     if (!queued) throw std::runtime_error("engine is busy");
-    if (fut.wait_for(std::chrono::milliseconds(timeoutMs)) != std::future_status::ready) throw std::runtime_error("engine did not respond in time");
+    if (fut.wait_for(std::chrono::milliseconds(timeoutMs)) != std::future_status::ready) {
+        int queuedState = 0;
+        if (state->compare_exchange_strong(queuedState, 2)) throw std::runtime_error("engine did not respond in time");
+    }
     return fut.get();
 }
 

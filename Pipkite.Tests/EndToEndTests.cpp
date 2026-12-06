@@ -21,6 +21,7 @@
 
 #include "Pipkite.Core/ParserTemplate.h"
 #include "Pipkite.Core/Uuid.h"
+#include "Pipkite.Engine/Http.h"
 #include "Pipkite.Protocol/Crypto.h"
 #include "Pipkite.Protocol/Envelope.h"
 #include "Pipkite.Protocol/NamedPipe.h"
@@ -60,6 +61,7 @@ struct FakeAiProvider {
     int port = 0;
     std::string chatAnswer;  // the model's answer text
     std::map<std::string, std::string> files;  // other paths served as-is, e.g. a fake GitHub release
+    std::map<std::string, std::string> redirects;  // path -> Location of a 302
     std::mutex mu;
     std::vector<std::string> requests;  // request line, headers and body of each
     std::thread worker;
@@ -104,6 +106,16 @@ struct FakeAiProvider {
             }
             const auto sp = req.find(' ');
             const std::string path = sp == std::string::npos ? "" : req.substr(sp + 1, req.find(' ', sp + 1) - sp - 1);
+            if (redirects.count(path)) {
+                const std::string head = "HTTP/1.1 302 Found\r\nLocation: " + redirects[path] + "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+                {
+                    std::lock_guard lock(mu);
+                    requests.push_back(req);
+                }
+                send(c, head.data(), static_cast<int>(head.size()), 0);
+                closesocket(c);
+                continue;
+            }
             if (files.count(path)) {
                 const std::string& f = files[path];
                 const std::string head = "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: " + std::to_string(f.size()) +
@@ -141,6 +153,28 @@ struct FakeAiProvider {
     }
     ~FakeAiProvider() { stop(); }
 };
+
+}  // namespace
+
+TEST(http_https_only_and_keys_stay_with_their_server) {
+    using engine::httpRequest;
+    CHECK(httpRequest("GET", "file:///C:/Windows/win.ini", "", "", 2000).status == 0);
+    CHECK(httpRequest("GET", "http://example.com/", "", "", 2000).error.find("https") != std::string::npos);
+    FakeAiProvider s;
+    CHECK(s.start());
+    const std::string port = std::to_string(s.port);
+    s.redirects["/same"] = "/v1/models";
+    s.redirects["/away"] = "http://localhost:" + port + "/v1/models";  // another host name: the key must not follow
+    CHECK(httpRequest("GET", "http://127.0.0.1:" + port + "/same", "", "", 5000, 1 << 20, {{"X-License-Key", "KEY-SAME-111"}}).status == 200);
+    CHECK(httpRequest("GET", "http://127.0.0.1:" + port + "/away", "", "", 5000, 1 << 20, {{"X-License-Key", "KEY-AWAY-222"}}).status == 200);
+    std::lock_guard lock(s.mu);
+    auto count = [&](const char* key) { return std::count_if(s.requests.begin(), s.requests.end(), [&](const std::string& r) { return r.find(key) != std::string::npos; }); };
+    CHECK_EQ(s.requests.size(), std::size_t(4));
+    CHECK_EQ(count("KEY-SAME-111"), std::ptrdiff_t(2));
+    CHECK_EQ(count("KEY-AWAY-222"), std::ptrdiff_t(1));
+}
+
+namespace {
 
 class UiClient {
 public:

@@ -154,6 +154,7 @@ TEST(backup_roundtrip_plain_and_encrypted_with_tamper_detection) {
         m.text = "hello";
         store->insertRawMessage(m);
         store->saveAccountBinding({"T", 1, "S"});
+        store->putSetting("license.key", "PK-SECRET-LICENSE");
         nlohmann::json cfg = {{"schemaVersion", 1}};
         // Export while writes continue on another thread (WAL active).
         std::atomic<bool> stop{false};
@@ -184,6 +185,21 @@ TEST(backup_roundtrip_plain_and_encrypted_with_tamper_detection) {
         CHECK(staged.open(platform::narrow(pv2.value().stagedDbPath), true).ok());
         auto q = staged.prepare("SELECT COUNT(*) FROM account_bindings");
         CHECK(q.ok() && q.value().step() && q.value().i64(0) == 0);
+        // the license key stays out of a backup, also from the file's free pages
+        auto lic = staged.prepare("SELECT COUNT(*) FROM settings WHERE key LIKE 'license.%'");
+        CHECK(lic.ok() && lic.value().step() && lic.value().i64(0) == 0);
+        CHECK(store->getSetting("license.key") == std::optional<std::string>("PK-SECRET-LICENSE"));  // the live profile keeps it
+        CHECK(platform::readFileUtf8(pv.value().stagedDbPath).value().find("PK-SECRET-LICENSE") == std::string::npos);
+        // CSV: text that a spreadsheet would run as a formula stays text
+        Deal deal;
+        deal.ticket = 7;
+        deal.timeMs = 1;
+        deal.symbol = "=HYPERLINK(\"http://x\")";
+        CHECK(store->upsertDeal(deal, "T|1|S").ok());
+        CHECK(db::exportReport(*store, dir + L"\\r.csv", true).ok());
+        const std::string csv = platform::readFileUtf8(dir + L"\\r.csv").value();
+        CHECK(csv.find(",\"'=HYPERLINK(\"\"http://x\"\")\",") != std::string::npos);
+        CHECK(csv.find(",=") == std::string::npos);
         // Tamper: flip a byte near the end.
         auto bytes = platform::readFileUtf8(dir + L"\\a.srbackup").value();
         bytes[bytes.size() - 10] ^= 0x5A;
@@ -193,6 +209,42 @@ TEST(backup_roundtrip_plain_and_encrypted_with_tamper_detection) {
         CHECK(!db::stageImport(dir + L"\\d.srbackup", "", dir + L"\\stage5").ok());
     }
     SetEnvironmentVariableW(L"PIPKITE_DATA_DIR", nullptr);
+    fs::remove_all(dir);
+}
+
+TEST(store_keeps_license_and_telegram_settings_encrypted) {
+    FakeClock clock;
+    auto dir = tempDir(L"secretsettings");
+    const std::string file = platform::narrow(dir + L"\\test.sqlite");
+    auto raw = [&](const char* key) {
+        db::Database d;
+        CHECK(d.open(file, true).ok());
+        auto q = d.prepare("SELECT value FROM settings WHERE key=?");
+        CHECK(q.ok());
+        q.value().bind(1, std::string(key));
+        return q.value().step() ? q.value().text(0) : std::string("<none>");
+    };
+    {
+        auto store = openStore(dir, clock);
+        CHECK(store->putSetting("license.key", "PK-PLAIN-LICENSE").ok());
+        CHECK(store->putSetting("telegram.phone", "+33600000000").ok());
+        CHECK(store->putSetting("ui.theme", "dark").ok());
+        CHECK(store->getSetting("license.key") == std::optional<std::string>("PK-PLAIN-LICENSE"));
+        CHECK(store->getSetting("telegram.phone") == std::optional<std::string>("+33600000000"));
+    }
+    CHECK(raw("license.key").rfind("dpapi:", 0) == 0);
+    CHECK(raw("telegram.phone").rfind("dpapi:", 0) == 0);
+    CHECK_EQ(raw("ui.theme"), std::string("dark"));  // ordinary settings stay as they are
+    {
+        db::Database d;  // a value an older version saved in plain text
+        CHECK(d.open(file).ok());
+        CHECK(d.exec("UPDATE settings SET value='PK-OLD-PLAIN' WHERE key='license.key'").ok());
+    }
+    {
+        auto store = openStore(dir, clock);
+        CHECK(store->getSetting("license.key") == std::optional<std::string>("PK-OLD-PLAIN"));
+    }
+    CHECK(raw("license.key").rfind("dpapi:", 0) == 0);  // encrypted once read
     fs::remove_all(dir);
 }
 

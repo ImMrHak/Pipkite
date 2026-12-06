@@ -5,6 +5,8 @@
 #include <cmath>
 #include <cstdlib>
 
+#include "Text.h"
+
 namespace sr {
 
 using nlohmann::json;
@@ -97,28 +99,30 @@ AiAssessment parseAiResponse(const std::string& body, const std::string& expecte
     if (body.size() > 32 * 1024) return fail("AI response too large");
     json j = json::parse(body, nullptr, false);
     if (j.is_discarded() || !j.is_object()) return fail("AI response is not a JSON object");
-    if (j.value("requestId", "") != expectedRequestId) return fail("AI response requestId mismatch");
-    const std::string v = j.value("verdict", "");
-    if (v == "Good") a.verdict = AiVerdict::Good;
-    else if (v == "Bad") a.verdict = AiVerdict::Bad;
-    else if (v == "Uncertain") a.verdict = AiVerdict::Uncertain;
-    else return fail("AI response has an invalid verdict");
-    if (!j.contains("reasons") || !j["reasons"].is_array() || j["reasons"].size() > 10) return fail("AI response reasons are malformed");
-    for (auto& r : j["reasons"]) {
-        if (!r.is_string()) return fail("AI response reasons are malformed");
-        std::string text = r.get<std::string>();
-        if (text.size() > 300) text = text.substr(0, 300);
-        a.reasons.push_back(text);
+    try {  // value() throws when a field has another type ({"requestId":1})
+        if (j.value("requestId", "") != expectedRequestId) return fail("AI response requestId mismatch");
+        const std::string v = j.value("verdict", "");
+        if (v == "Good") a.verdict = AiVerdict::Good;
+        else if (v == "Bad") a.verdict = AiVerdict::Bad;
+        else if (v == "Uncertain") a.verdict = AiVerdict::Uncertain;
+        else return fail("AI response has an invalid verdict");
+        if (!j.contains("reasons") || !j["reasons"].is_array() || j["reasons"].size() > 10) return fail("AI response reasons are malformed");
+        for (auto& r : j["reasons"]) {
+            if (!r.is_string()) return fail("AI response reasons are malformed");
+            a.reasons.push_back(utf8Prefix(r.get<std::string>(), 300));
+        }
+        a.modelVersion = j.value("modelVersion", "");
+        if (a.modelVersion.empty() || a.modelVersion.size() > 100) return fail("AI response modelVersion is missing");
+        if (j.contains("score") && !j["score"].is_null()) {
+            if (!j["score"].is_number()) return fail("AI response score is not numeric");
+            double sc = j["score"].get<double>();
+            if (!std::isfinite(sc) || sc < 0 || sc > 1) return fail("AI response score out of range");
+            a.score = sc;
+        }
+        a.scoreCalibrated = j.value("scoreCalibrated", false);
+    } catch (const json::exception&) {
+        return fail("AI response has a field of the wrong type");
     }
-    a.modelVersion = j.value("modelVersion", "");
-    if (a.modelVersion.empty() || a.modelVersion.size() > 100) return fail("AI response modelVersion is missing");
-    if (j.contains("score") && !j["score"].is_null()) {
-        if (!j["score"].is_number()) return fail("AI response score is not numeric");
-        double sc = j["score"].get<double>();
-        if (!std::isfinite(sc) || sc < 0 || sc > 1) return fail("AI response score out of range");
-        a.score = sc;
-    }
-    a.scoreCalibrated = j.value("scoreCalibrated", false);
     return a;
 }
 

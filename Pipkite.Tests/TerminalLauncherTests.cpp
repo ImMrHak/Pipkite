@@ -163,4 +163,22 @@ TEST(launcher_installs_ea_and_bridge_and_rejects_non_mt5_folders) {
         threw = std::string(e.what()).find("terminal64.exe") != std::string::npos;
     }
     CHECK(threw);
+
+    // Any other program is never started, even when it is named terminal64.exe.
+    wchar_t sys[MAX_PATH];
+    GetSystemDirectoryW(sys, MAX_PATH);
+    const fs::path fake = tempDir(L"fakemt5") / L"terminal64.exe";
+    std::error_code ec;
+    fs::copy_file(fs::path(sys) / L"where.exe", fake, ec);
+    CHECK(fs::exists(fake));
+    for (const fs::path& exe : {fake, fs::path(sys) / L"where.exe"}) {
+        req.exePath = exe;
+        threw = false;
+        try {
+            mt5::launch(req);
+        } catch (const std::runtime_error& e) {
+            threw = std::string(e.what()).find("only MetaTrader 5") != std::string::npos;
+        }
+        CHECK(threw);
+    }
 }

@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -252,6 +253,15 @@ TEST(regex_bounded_basic) {
     auto alt = BoundedRegex::compile("^(BUY|SELL) (\\w+)$").value();
     auto m2 = alt->search("x\nsell gold");
     CHECK(m2.has_value());
+}
+
+TEST(regex_empty_repeats_fail_fast) {
+    // each level emits nothing, so only a work count stops 32^6 emits (a hang) at compile
+    const auto start = std::chrono::steady_clock::now();
+    CHECK(!BoundedRegex::compile("(?:(?:(?:(?:(?:(?:){32}){32}){32}){32}){32}){32}").ok());
+    CHECK(!BoundedRegex::compile("(?:(?:(?:(?:(?:a{0}){32}){32}){32}){32}){32}").ok());
+    CHECK(std::chrono::steady_clock::now() - start < std::chrono::seconds(2));
+    CHECK(BoundedRegex::compile("(?:\\d{1,3}(?:[ ,]\\d{3}){0,4})").ok());
 }
 
 TEST(regex_no_catastrophic_backtracking) {

@@ -21,6 +21,8 @@ bool isValidUtf8(std::string_view s);
 // Decodes one code point at s[i]; advances i. Assumes valid UTF-8.
 char32_t decodeUtf8(std::string_view s, std::size_t& i);
 void appendUtf8(std::string& out, char32_t cp);
+// At most maxBytes of s, never ending inside a multi-byte character.
+std::string utf8Prefix(std::string_view s, std::size_t maxBytes);
 
 struct NormalizedText {
     std::string text;                 // normalized UTF-8

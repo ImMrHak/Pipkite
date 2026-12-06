@@ -32,16 +32,31 @@ const schema = [webPage(site, lang, path, title, description), breadcrumbs(site,
       {SECURITY_THANKS.length ? (
         <ul class="card divide-y divide-line">
           {SECURITY_THANKS.map((p) => (
-            <li class="flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
-              <span class="flex min-w-0 items-center gap-3">
-                <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong"><Icon name="check" size={18} /></span>
-                {p.url ? (
-                  <a class="truncate font-medium text-accent-strong underline decoration-accent/50 underline-offset-4 hover:decoration-current" href={p.url} rel="noopener nofollow ugc"><bdi>{p.name}</bdi></a>
-                ) : (
-                  <bdi class="truncate font-medium">{p.name}</bdi>
-                )}
-              </span>
-              <time class="shrink-0 text-sm text-muted" datetime={p.date}>{date(lang, p.date)}</time>
+            <li class="px-5 py-4 sm:px-7">
+              <div class="flex items-center justify-between gap-4">
+                <span class="flex min-w-0 items-center gap-3">
+                  <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong"><Icon name="check" size={18} /></span>
+                  {p.url ? (
+                    <a class="truncate font-medium text-accent-strong underline decoration-accent/50 underline-offset-4 hover:decoration-current" href={p.url} rel="noopener nofollow ugc"><bdi>{p.name}</bdi></a>
+                  ) : (
+                    <bdi class="truncate font-medium">{p.name}</bdi>
+                  )}
+                </span>
+                <time class="shrink-0 text-sm text-muted" datetime={p.date}>{date(lang, p.date)}</time>
+              </div>
+              {p.findings && p.fixedIn && (
+                <div class="mt-2 ps-12 text-sm leading-relaxed text-muted">
+                  <p>{st.fixedIn(p.fixedIn)}</p>
+                  <details class="group mt-1">
+                    <summary class="-ms-2 inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-2 font-medium text-accent-strong hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+                      <Icon name="plus" size={16} class="shrink-0 transition group-open:rotate-45" /> {st.showDetails}
+                    </summary>
+                    <ul class="mt-1 list-disc space-y-1 ps-5">
+                      {st.findings[p.findings].map((f) => <li>{f}</li>)}
+                    </ul>
+                  </details>
+                </div>
+              )}
             </li>
           ))}
         </ul>

@@ -20,7 +20,7 @@ export const es: Dict = {
     guideDesc:
       'Guía paso a paso para copiar señales de Telegram a MetaTrader 5: conecta Telegram y MT5, elige el formato de cada canal, fija tus reglas de riesgo y prueba seguro.',
     changelogTitle: `Novedades de Pipkite – Versión ${VERSION}`,
-    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: se lee una entrada escrita entre corchetes después de su etiqueta, como «Enter <3765-3755>».`,
+    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: correcciones de seguridad de una auditoría comunicada en privado.`,
     securityThanksTitle: 'Agradecimientos de seguridad – Quienes hicieron Pipkite más seguro',
     securityThanksDesc:
       'Las personas que encontraron e informaron en privado problemas de seguridad en Pipkite, el copiador gratuito de Telegram a MT5, y cómo informar uno tú mismo.',
@@ -611,6 +611,27 @@ export const es: Dict = {
     downloadButton: (v: string) => `Descargar ${v}`,
     latest: "Última versión",
     releases: {
+      '1.1.2': [
+        {
+          h: 'Léelo después de actualizar',
+          items: [
+            'Después de restaurar una copia de seguridad completa, vuelve a introducir tu clave de licencia en Settings: las copias de seguridad ya no la contienen.',
+          ],
+        },
+        {
+          h: 'Seguridad',
+          items: [
+            'Un texto de un canal, o una respuesta mal formada de la revisión de IA o del servicio de actualizaciones, ya no puede detener el motor, y una regla de formato manipulada ya no puede bloquearlo al cargarla.',
+            'Tu clave de licencia, el API ID y el hash de Telegram y tu número de teléfono ahora se guardan cifrados para tu cuenta de Windows, como ya decía Settings.',
+            'Las copias de seguridad ya no contienen tu clave de licencia.',
+            'Pipkite se comunica con los servidores solo por https (http simple solo con un servidor en este PC) y nunca pasa tu clave de licencia cuando un servidor lo redirige a otra dirección.',
+            'Pipkite solo abre MetaTrader 5 por sí mismo, nunca otro programa que indique un ajuste.',
+            'Exportación CSV: un nombre de canal o un símbolo que empieza por = + - o @ queda como texto simple en una hoja de cálculo.',
+            'Las direcciones de correo se eliminan por completo del texto enviado para la ayuda de formato o el soporte, y la dirección de tu propio proveedor de IA ya no puede ocultar otro servidor después de una @.',
+            'Encontrado y comunicado en privado por Amine Jeait. ¡Gracias!',
+          ],
+        },
+      ],
       '1.1.1': [
         {
           h: 'Léelo después de actualizar',
@@ -911,6 +932,17 @@ export const es: Dict = {
     howTitle: '¿Encontraste algo?',
     how: (policy: string, report: string) =>
       `<p>Lee la <a href="${policy}">política de seguridad</a>: indica qué puedes probar y las reglas. Después informa del problema en privado en <a href="${report}">GitHub</a>. Con tu permiso, añadimos tu nombre aquí cuando esté corregido.</p>`,
+    fixedIn: (version: string) => `Encontrado en una auditoría de seguridad, corregido en Pipkite ${version}.`,
+    showDetails: 'Ver lo que se encontró',
+    findings: {
+      'audit-2026-12': [
+        'Un texto de un canal podía detener el motor.',
+        'Una respuesta mal formada de la revisión de IA o del servidor de actualizaciones podía detener el motor.',
+        'Un ajuste, por ejemplo de una copia de seguridad compartida, podía hacer que Pipkite abriera un programa distinto de MetaTrader 5.',
+        'Las copias de seguridad completas contenían la clave de licencia.',
+        'La clave de licencia podía seguir una redirección a otra dirección, y se aceptaban direcciones http simples y file.',
+      ],
+    },
   },
   privacy: {
     breadcrumb: 'Privacidad',

@@ -7,6 +7,7 @@
 #include "Pipkite.Core/JsonModels.h"
 #include "Pipkite.Core/ProfitLedger.h"
 #include "Pipkite.Core/StateMachine.h"
+#include "Pipkite.Protocol/Crypto.h"
 
 namespace sr::db {
 
@@ -524,24 +525,48 @@ json Store::equityCurve(std::int64_t fromMs, std::size_t maxPoints) {
 
 // configuration
 
+namespace {
+// kept encrypted for this Windows user (DPAPI) in the settings table; the rest of the app sees plain values
+constexpr std::string_view kDpapiPrefix = "dpapi:";
+using crypto::Bytes;
+bool isSecretSetting(const std::string& key) {
+    return key == "license.key" || key == "telegram.apiId" || key == "telegram.apiHash" || key == "telegram.phone";
+}
+}  // namespace
+
 Status Store::putSetting(const std::string& key, const std::string& value) {
     const std::int64_t now = clock_.nowMs();
+    std::string stored = value;
+    if (isSecretSetting(key) && !value.empty()) {
+        auto blob = crypto::dpapiProtect(Bytes(value.begin(), value.end()), L"Pipkite setting");
+        if (!blob) return failStatus("secret_protect", "Could not encrypt " + key);  // never falls back to plain text
+        stored = std::string(kDpapiPrefix) + crypto::toBase64(*blob);
+    }
     return writeSync([=](Database& db) -> Status {
         auto q = db.prepare("INSERT INTO settings(key,value,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at");
         if (!q) return q.error();
-        q.value().bind(1, key).bind(2, value).bind(3, now);
+        q.value().bind(1, key).bind(2, stored).bind(3, now);
         return q.value().run();
     });
 }
 
 std::optional<std::string> Store::getSetting(const std::string& key) {
-    return read([&](Database& db) -> std::optional<std::string> {
+    auto v = read([&](Database& db) -> std::optional<std::string> {
         auto q = db.prepare("SELECT value FROM settings WHERE key=?");
         if (!q) return std::nullopt;
         q.value().bind(1, key);
         if (!q.value().step()) return std::nullopt;
         return q.value().text(0);
     });
+    if (!v || !isSecretSetting(key) || v->empty()) return v;
+    if (v->rfind(kDpapiPrefix, 0) != 0) {
+        putSetting(key, *v);  // saved in plain text by an older version: encrypt it now
+        return v;
+    }
+    auto blob = crypto::fromBase64(std::string_view(*v).substr(kDpapiPrefix.size()));
+    auto plain = blob ? crypto::dpapiUnprotect(*blob) : std::nullopt;
+    if (!plain) return std::nullopt;  // another Windows user's or PC's value: entered again
+    return std::string(plain->begin(), plain->end());
 }
 
 Status Store::savePolicy(const json& policy, std::int64_t configVersion) {

@@ -21,28 +21,16 @@ struct Handle {
     }
 };
 
-}  // namespace
+bool thisPc(const wchar_t* host) { return _wcsicmp(host, L"localhost") == 0 || wcscmp(host, L"127.0.0.1") == 0; }
 
-HttpResponse httpRequest(const std::string& method, const std::string& url, const std::string& body, const std::string& contentType, unsigned timeoutMs, std::size_t maxBytes,
-                         const HttpHeaders& extraHeaders) {
+HttpResponse requestOnce(const std::string& method, const std::string& url, const std::string& body, const std::string& contentType, unsigned timeoutMs, std::size_t maxBytes,
+                         const HttpHeaders& extraHeaders, int redirectsLeft) {
     HttpResponse r;
     const auto t0 = std::chrono::steady_clock::now();
     auto done = [&]() -> HttpResponse {
         r.elapsedMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
         return r;
     };
-    if (url.rfind("file:", 0) == 0) {
-        std::string path = url.substr(5);
-        while (!path.empty() && path[0] == '/') path.erase(0, 1);
-        auto text = platform::readFileUtf8(platform::widen(path), maxBytes);
-        if (!text) {
-            r.error = "file not found";
-            return done();
-        }
-        r.status = 200;
-        r.body = std::move(*text);
-        return done();
-    }
     std::wstring wurl = platform::widen(url);
     URL_COMPONENTS uc{sizeof uc};
     wchar_t host[256] = {}, path[2048] = {};
@@ -54,7 +42,12 @@ HttpResponse httpRequest(const std::string& method, const std::string& url, cons
         r.error = "invalid URL";
         return done();
     }
-    Handle session(WinHttpOpen(L"Pipkite/1.1.1", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
+    // the license and AI keys travel in headers: https only, plain http only to a server on this PC
+    if (uc.nScheme != INTERNET_SCHEME_HTTPS && !(uc.nScheme == INTERNET_SCHEME_HTTP && thisPc(host))) {
+        r.error = "only https:// addresses are allowed";
+        return done();
+    }
+    Handle session(WinHttpOpen(L"Pipkite/1.1.2", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
     if (!session.h) {
         r.error = "WinHttpOpen failed";
         return done();
@@ -72,6 +65,10 @@ HttpResponse httpRequest(const std::string& method, const std::string& url, cons
         r.error = "request failed";
         return done();
     }
+    if (!extraHeaders.empty()) {  // WinHTTP would resend the headers to wherever a redirect points: followed below instead
+        DWORD never = WINHTTP_OPTION_REDIRECT_POLICY_NEVER;
+        WinHttpSetOption(req.h, WINHTTP_OPTION_REDIRECT_POLICY, &never, sizeof never);
+    }
     std::wstring headers;
     if (!contentType.empty()) headers = L"Content-Type: " + platform::widen(contentType) + L"\r\n";
     for (auto& [name, value] : extraHeaders)
@@ -86,6 +83,29 @@ HttpResponse httpRequest(const std::string& method, const std::string& url, cons
     DWORD status = 0, len = sizeof status;
     WinHttpQueryHeaders(req.h, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &status, &len, WINHTTP_NO_HEADER_INDEX);
     r.status = static_cast<int>(status);
+    if (!extraHeaders.empty() && (status == 301 || status == 302 || status == 303 || status == 307 || status == 308)) {
+        wchar_t loc[2048] = {};
+        DWORD locLen = sizeof loc;
+        if (redirectsLeft <= 0 || !WinHttpQueryHeaders(req.h, WINHTTP_QUERY_LOCATION, WINHTTP_HEADER_NAME_BY_INDEX, loc, &locLen, WINHTTP_NO_HEADER_INDEX)) {
+            r.error = "too many redirects";
+            return done();
+        }
+        std::string next = platform::narrow(loc);
+        const std::string origin = std::string(uc.nScheme == INTERNET_SCHEME_HTTPS ? "https://" : "http://") + platform::narrow(host) + ":" + std::to_string(uc.nPort);
+        if (next.rfind("/", 0) == 0) next = origin + next;
+        URL_COMPONENTS nc{sizeof nc};
+        wchar_t nextHost[256] = {};
+        nc.lpszHostName = nextHost;
+        nc.dwHostNameLength = 256;
+        nc.dwUrlPathLength = static_cast<DWORD>(-1);
+        const std::wstring wnext = platform::widen(next);
+        const bool sameServer = WinHttpCrackUrl(wnext.c_str(), 0, 0, &nc) && nc.nScheme == uc.nScheme && nc.nPort == uc.nPort && _wcsicmp(nextHost, host) == 0;
+        const bool keepMethod = status == 307 || status == 308;
+        HttpResponse n = requestOnce(keepMethod ? method : "GET", next, keepMethod ? body : "", keepMethod ? contentType : "", timeoutMs, maxBytes,
+                              sameServer ? extraHeaders : HttpHeaders{}, redirectsLeft - 1);
+        n.elapsedMs += done().elapsedMs;
+        return n;
+    }
     for (;;) {
         DWORD avail = 0;
         if (!WinHttpQueryDataAvailable(req.h, &avail) || avail == 0) break;
@@ -100,6 +120,13 @@ HttpResponse httpRequest(const std::string& method, const std::string& url, cons
         r.body.append(chunk.data(), read);
     }
     return done();
+}
+
+}  // namespace
+
+HttpResponse httpRequest(const std::string& method, const std::string& url, const std::string& body, const std::string& contentType, unsigned timeoutMs, std::size_t maxBytes,
+                         const HttpHeaders& extraHeaders) {
+    return requestOnce(method, url, body, contentType, timeoutMs, maxBytes, extraHeaders, 5);
 }
 
 }  // namespace sr::engine

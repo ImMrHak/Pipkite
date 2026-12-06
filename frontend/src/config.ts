@@ -1,8 +1,8 @@
 // update on every release
 
 export const SITE_NAME = 'Pipkite';
-export const VERSION = '1.1.1';
-export const CONTENT_UPDATED = '2026-12-05';
+export const VERSION = '1.1.2';
+export const CONTENT_UPDATED = '2026-12-06';
 
 // empty = hidden
 export const CONTACT_EMAIL = 'support@pipkite.com';
@@ -13,9 +13,10 @@ export const YOUTUBE_URL = 'https://www.youtube.com/@Pipkite-Trade';
 export const IDEAS_URL = `${GITHUB_URL}/issues/new`;
 // official profiles for schema.org sameAs
 export const SAME_AS: string[] = [GITHUB_URL, TELEGRAM_URL, YOUTUBE_URL];
-export const RELEASE_DATE = '2026-12-05';
+export const RELEASE_DATE = '2026-12-06';
 // every release, newest first: the changelog page lists them with the notes in i18n changelog.releases
 export const RELEASES = [
+  { version: '1.1.2', date: '2026-12-06' },
   { version: '1.1.1', date: '2026-12-05' },
   { version: '1.1.0', date: '2026-12-04' },
   { version: '1.0.9', date: '2026-12-02' },
@@ -42,13 +43,13 @@ export const DOWNLOADS = {
     name: `Pipkite-${VERSION}-setup.exe`,
     url: `${downloadBase}/Pipkite-${VERSION}-setup.exe`,
     size: '29.3 MB',
-    sha256: '543a04e8495f3e831a6c7f8e236d9c4eac92d28a0f49a5995366a61b93c088c9',
+    sha256: 'b6c2ac75fd66ca5179ad390b14b0e34ed9fefbefdd92675cf37ae60747e1ae2f',
   },
   portable: {
     name: `Pipkite-${VERSION}-win-x64.zip`,
     url: `${downloadBase}/Pipkite-${VERSION}-win-x64.zip`,
     size: '33.1 MB',
-    sha256: 'c71dfdb12e1a6370653b0e73dd43d50120dc401334d056627197d53e7b3bdb79',
+    sha256: '9ea2f7dcb9506dd8a974b8d363d089ac705be82b48a088753c71115e8bba094d',
   },
 } as const;
 
@@ -76,7 +77,8 @@ export const COMPARISON: { label: string; p50Ms: number }[] = [
 export const COMPARISON_METHOD = '';
 
 // /security-thanks: people who privately reported a real security problem, newest first, added with their OK
-// once it's fixed. url is optional (their site or GitHub profile).
-export const SECURITY_THANKS: { name: string; url?: string; date: string }[] = [
-  // { name: 'Jane Doe', url: 'https://github.com/janedoe', date: '2027-01-15' },
+// once it's fixed. url is optional (their site or GitHub profile). findings names a list in i18n
+// securityThanks.findings: only what was patched, shown with the version that fixed it.
+export const SECURITY_THANKS: { name: string; url?: string; date: string; fixedIn?: string; findings?: 'audit-2026-12' }[] = [
+  { name: 'Amine Jeait', url: 'https://github.com/AmineJeait', date: '2026-12-06', fixedIn: '1.1.2', findings: 'audit-2026-12' },
 ];

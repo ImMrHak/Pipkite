@@ -13,6 +13,7 @@
 #include "Http.h"
 #include "Pipkite.Core/JsonModels.h"
 #include "Pipkite.Core/StateMachine.h"
+#include "Pipkite.Core/Text.h"
 #include "Pipkite.Core/Uuid.h"
 #include "Pipkite.Protocol/Crypto.h"
 #include "Pipkite.Protocol/Platform.h"
@@ -265,31 +266,36 @@ void Engine::decisionLoop() {
                 addError(std::string("internal error: ") + e.what());
             }
         }
-        const std::int64_t now = clock_.nowMs();
-        if (!pendingRates_.empty()) flushPendingRates(now);  // every pass, not each 100 ms tick: a gate's wait is short
-        if (now - lastTick >= 100) {
-            lastTick = now;
-            reevaluateWaiting();
-            checkHealth();
-        }
-        if (now - lastPublish >= 150) {  // UI paint rate ~6-7 Hz; execution is never batched
-            lastPublish = now;
-            publishSnapshot();
-        }
-        if (account_ && now - lastEquitySnapshotMs_ >= 10000) {
-            lastEquitySnapshotMs_ = now;
-            store_->saveProfitSnapshot(now, account_->key.str(), account_->balance, account_->equity, account_->equity - account_->balance);
-        }
-        if (now - lastRetentionMs_ >= 6 * 3600 * 1000LL) {
-            lastRetentionMs_ = now;
-            const int rawDays = std::stoi(store_->getSetting("retention.rawTextDays").value_or("30"));
-            const int metaDays = std::stoi(store_->getSetting("retention.metadataDays").value_or("180"));
-            store_->purgeRetention(rawDays, metaDays);
-            diag::prune(dataDir_ + L"\\logs", logLimits(*store_));  // also when the log is off now
-        }
-        if (diag::on() && now - lastLogStatusMs_ >= 10 * 60 * 1000LL) {  // shows the engine was up, and its state, when nothing happens
-            lastLogStatusMs_ = now;
-            logStatus();
+        // the periodic work too: an exception escaping this thread ends the whole engine
+        try {
+            const std::int64_t now = clock_.nowMs();
+            if (!pendingRates_.empty()) flushPendingRates(now);  // every pass, not each 100 ms tick: a gate's wait is short
+            if (now - lastTick >= 100) {
+                lastTick = now;
+                reevaluateWaiting();
+                checkHealth();
+            }
+            if (now - lastPublish >= 150) {  // UI paint rate ~6-7 Hz; execution is never batched
+                lastPublish = now;
+                publishSnapshot();
+            }
+            if (account_ && now - lastEquitySnapshotMs_ >= 10000) {
+                lastEquitySnapshotMs_ = now;
+                store_->saveProfitSnapshot(now, account_->key.str(), account_->balance, account_->equity, account_->equity - account_->balance);
+            }
+            if (now - lastRetentionMs_ >= 6 * 3600 * 1000LL) {
+                lastRetentionMs_ = now;
+                const int rawDays = std::stoi(store_->getSetting("retention.rawTextDays").value_or("30"));
+                const int metaDays = std::stoi(store_->getSetting("retention.metadataDays").value_or("180"));
+                store_->purgeRetention(rawDays, metaDays);
+                diag::prune(dataDir_ + L"\\logs", logLimits(*store_));  // also when the log is off now
+            }
+            if (diag::on() && now - lastLogStatusMs_ >= 10 * 60 * 1000LL) {  // shows the engine was up, and its state, when nothing happens
+                lastLogStatusMs_ = now;
+                logStatus();
+            }
+        } catch (const std::exception& e) {
+            addError(std::string("internal error: ") + e.what());
         }
     }
 }
@@ -432,7 +438,7 @@ Status Engine::activateParserVersion(const std::string& id, const std::string& v
         for (auto& f : store_->loadFixtures(id)) samples.push_back(f.text);
         if (samples.size() > 40) samples.resize(40);
         for (auto& d : compareParsers(*previous->parser, *candidate->parser, samples))
-            if (!d.changedFields.empty()) diffs.push_back({{"sample", d.sample.substr(0, 200)}, {"before", d.before}, {"after", d.after}, {"changed", d.changedFields}});
+            if (!d.changedFields.empty()) diffs.push_back({{"sample", utf8Prefix(d.sample, 200)}, {"before", d.before}, {"after", d.after}, {"changed", d.changedFields}});
     }
     auto st = parsers_.activate(id, version, clock_.nowMs());
     if (!st) return st;
@@ -1163,7 +1169,7 @@ void Engine::aiLoop() {
         AiAssessment a;
         if (now >= job->deadlineMs) {
             a.unavailableReason = "expired before sending (discarded, never queued for later)";
-        } else {
+        } else try {  // a reply or signal text that doesn't fit must not end this thread, and with it the engine
             const std::string reqId = newUuid();
             auto send = [&](const json& market) {
                 const std::string body = buildAiRequest(job->signal, reqId, market).dump();  // signal + candles, nothing else
@@ -1185,6 +1191,9 @@ void Engine::aiLoop() {
                 a.unavailableReason = r.error.empty() ? "HTTP " + std::to_string(r.status) : r.error;
             }
             a.latencyMs = r.elapsedMs;
+        } catch (const std::exception& e) {
+            a = AiAssessment{};
+            a.unavailableReason = std::string("AI review failed: ") + e.what();
         }
         if (a.assessedAtMs == 0) a.assessedAtMs = clock_.nowMs();
         post([this, key = job->key, a] { onAiResult(key, a); });

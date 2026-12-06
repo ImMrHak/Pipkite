@@ -59,6 +59,9 @@ std::string backendUrl(const std::string& aiEndpoint, const std::string& path) {
 
 // the user's own AI provider: https, or plain http only to a model server on this PC
 bool allowedAiUrl(const std::string& u) {
+    // no user@ part: http://localhost:x@evil.example/ would send the key, in clear text, to evil.example
+    const std::size_t host = u.find("://") == std::string::npos ? 0 : u.find("://") + 3;
+    if (u.substr(host, u.find_first_of("/?#", host) - host).find('@') != std::string::npos) return false;
     if (u.rfind("https://", 0) == 0) return u.size() > 8;
     for (const char* local : {"http://localhost:", "http://localhost/", "http://127.0.0.1:", "http://127.0.0.1/"})
         if (u.rfind(local, 0) == 0) return true;
@@ -79,8 +82,9 @@ std::string shortNumber(double v) {
 std::string redactForSupport(std::string text) {
     // Keep format (labels, numbers, layout); remove identifying handles, links, phone numbers, e-mails.
     text = std::regex_replace(text, std::regex(R"((https?://|t\.me/|www\.)\S+)"), "<link>");
-    text = std::regex_replace(text, std::regex(R"(@[A-Za-z0-9_]{3,})"), "@<handle>");
+    // e-mails before handles: the handle rule would eat "@gmail" and leave the rest of the address
     text = std::regex_replace(text, std::regex(R"([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})"), "<email>");
+    text = std::regex_replace(text, std::regex(R"(@[A-Za-z0-9_]{3,})"), "@<handle>");
     text = std::regex_replace(text, std::regex(R"(\+?\d[\d\s\-()]{9,}\d)"), "<phone>");
     return text;
 }
@@ -185,10 +189,12 @@ void Engine::publishSnapshot() {
     }
     if (!any) return;
     json snap = snapshot();
-    std::string s = snap.dump();
+    // replace, not throw: the feed holds text from channels and templates, and one bad byte must not stop the engine
+    const auto dump = [&] { return snap.dump(-1, ' ', false, json::error_handler_t::replace); };
+    std::string s = dump();
     while (s.size() > ipc::kMaxFrame - 2048 && !snap["feed"].empty()) {  // stay inside one 64 KiB frame
         snap["feed"].erase(snap["feed"].size() - 1);
-        s = snap.dump();
+        s = dump();
     }
     if (s == lastSnapshot_) return;  // repaint only on change; UI never redraws the whole window per signal
     lastSnapshot_ = std::move(s);
@@ -256,7 +262,7 @@ json Engine::snapshot() {
         item.erase("timeline");  // detail views fetch the timeline on demand
         item.erase("aiDetail");
         item.erase("fills");
-        if (item.value("reason", "").size() > 200) item["reason"] = item.value("reason", "").substr(0, 200) + "...";
+        if (item.value("reason", "").size() > 200) item["reason"] = utf8Prefix(item.value("reason", ""), 200) + "...";
         feed.push_back(item);
     }
     while (feedOrder_.size() > 600) {
@@ -625,7 +631,7 @@ json Engine::handleUiRequest(const std::string& method, const json& params) {
             const json req = {{"app", kProductVersion}, {"messages", samples}, {"known", knownWords(base.value())}};
             auto r = httpRequest("POST", url, req.dump(), "application/json", 70000, 1024 * 1024, {{"X-License-Key", key}});
             const json body = json::parse(r.body, nullptr, false);
-            const std::string said = body.is_object() && body.contains("message") && body["message"].is_string() ? body["message"].get<std::string>().substr(0, 300) : "";
+            const std::string said = body.is_object() && body.contains("message") && body["message"].is_string() ? utf8Prefix(body["message"].get<std::string>(), 300) : "";
             if (r.status == 503) fail("AI format help isn't switched on on the Pipkite server yet. You can use your own AI key in Settings.");
             if (r.status == 429) fail("You reached today's limit for AI format help. Try again tomorrow, or use your own AI key in Settings.");
             if (r.status == 401) fail("Your license key was rejected.");

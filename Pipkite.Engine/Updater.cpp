@@ -205,9 +205,13 @@ void Updater::startBackgroundCheck() {
 
 void Updater::checkNowAsync() {
     std::thread([this] {
-        auto st = checkOnce();
-        if (!st) setStatus("failed", st.error().message);
-        checkAppRelease(0);
+        try {  // what a server sends must never end the engine
+            auto st = checkOnce();
+            if (!st) setStatus("failed", st.error().message);
+            checkAppRelease(0);
+        } catch (const std::exception& e) {
+            setStatus("failed", std::string("Update check failed: ") + e.what());
+        }
     }).detach();
 }
 
@@ -217,8 +221,13 @@ void Updater::run(bool once) {
     constexpr int kRecheckSec = 30 * 60;
     int backoffSec = 30;
     while (running_) {
-        auto st = checkOnce();
-        checkAppRelease(6LL * 3600 * 1000);
+        Status st = okStatus();
+        try {  // what a server sends must never end the engine (this thread has no other handler)
+            st = checkOnce();
+            checkAppRelease(6LL * 3600 * 1000);
+        } catch (const std::exception& e) {
+            st = failStatus("update_failed", std::string("Update check failed: ") + e.what());
+        }
         if (once) break;
         int waitSec = kRecheckSec;
         if (st) {

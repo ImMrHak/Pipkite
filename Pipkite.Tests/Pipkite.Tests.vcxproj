@@ -69,6 +69,7 @@
     <ClCompile Include="..\Pipkite.Engine\TerminalLauncher.cpp" />
     <ClCompile Include="DiagLogTests.cpp" />
     <ClCompile Include="..\Pipkite.Engine\DiagLog.cpp" />
+    <ClCompile Include="..\Pipkite.Engine\Http.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>

@@ -243,7 +243,8 @@ public:
     std::vector<Inst> prog;
 
     void emit(const Node& n) {
-        if (prog.size() > kMaxRegexProgram) throw ParseError{"pattern too complex"};
+        // the call count too: repeats of an empty body ((?:){32} nested) add no instruction but multiply the work
+        if (prog.size() > kMaxRegexProgram || ++calls_ > 16 * kMaxRegexProgram) throw ParseError{"pattern too complex"};
         switch (n.kind) {
             case Node::Empty: break;
             case Node::Lit: { Inst i; i.op = Inst::Char; i.c = n.c; prog.push_back(i); break; }
@@ -284,6 +285,8 @@ public:
     }
 
 private:
+    std::size_t calls_ = 0;
+
     void split(std::size_t at, int preferred, int other, bool greedy) {
         prog[at].op = Inst::Split;
         prog[at].x = greedy ? preferred : other;

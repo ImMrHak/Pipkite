@@ -56,6 +56,13 @@ void appendUtf8(std::string& out, char32_t cp) {
     }
 }
 
+std::string utf8Prefix(std::string_view s, std::size_t maxBytes) {
+    if (s.size() <= maxBytes) return std::string(s);
+    std::size_t n = maxBytes;
+    while (n > 0 && (static_cast<unsigned char>(s[n]) & 0xC0) == 0x80) --n;  // s[n] continues a character: cut before it
+    return std::string(s.substr(0, n));
+}
+
 Span NormalizedText::toOriginal(std::uint32_t begin, std::uint32_t end) const {
     if (text.empty() || begin >= end || begin >= origBegin.size()) return {};
     if (end > origEnd.size()) end = static_cast<std::uint32_t>(origEnd.size());
