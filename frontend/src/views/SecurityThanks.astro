@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { GITHUB_URL, SECURITY_THANKS } from '../config';
+import { t, type Lang } from '../i18n';
+import { date } from '../i18n/format';
+import { breadcrumbs, webPage } from '../seo/schema';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const st = d.securityThanks;
+const path = '/security-thanks';
+const { securityThanksTitle: title, securityThanksDesc: description } = d.meta;
+const trail = [{ name: st.h1, path }];
+const site = Astro.site!;
+const schema = [webPage(site, lang, path, title, description), breadcrumbs(site, lang, trail)];
+---
+
+<Layout lang={lang} path={path} title={title} description={description} schema={schema}>
+  <div class="container-page pt-12 sm:pt-16">
+    <header class="mx-auto max-w-3xl text-center">
+      <Breadcrumbs lang={lang} trail={trail} />
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">{st.h1}</h1>
+      <p class="mt-4 text-base leading-relaxed text-muted">{st.lead}</p>
+    </header>
+
+    <div class="mx-auto mt-10 max-w-3xl">
+      {SECURITY_THANKS.length ? (
+        <ul class="card divide-y divide-line">
+          {SECURITY_THANKS.map((p) => (
+            <li class="flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
+              <span class="flex min-w-0 items-center gap-3">
+                <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong"><Icon name="check" size={18} /></span>
+                {p.url ? (
+                  <a class="truncate font-medium text-accent-strong underline decoration-accent/50 underline-offset-4 hover:decoration-current" href={p.url} rel="noopener nofollow ugc"><bdi>{p.name}</bdi></a>
+                ) : (
+                  <bdi class="truncate font-medium">{p.name}</bdi>
+                )}
+              </span>
+              <time class="shrink-0 text-sm text-muted" datetime={p.date}>{date(lang, p.date)}</time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="card px-5 py-6 text-center text-muted sm:px-7">{st.empty}</p>
+      )}
+
+      <div class="guide mt-10">
+        <h2>{st.howTitle}</h2>
+        <Fragment set:html={st.how(`${GITHUB_URL}/security/policy`, `${GITHUB_URL}/security/advisories/new`)} />
+      </div>
+    </div>
+  </div>
+</Layout>

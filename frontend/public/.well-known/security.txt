@@ -1,6 +1,14 @@
+# AUTHORIZATION: Pipkite's owners authorize good-faith security testing of pipkite.com, pipkite.com/api/,
+# admin.pipkite.com (without logging in, no password guessing) and the Pipkite Windows app, by anyone who follows
+# the rules in the Policy below. Testing under those rules is authorized; we won't take legal action over it.
+# Main rules: only your own data and accounts; no denial of service, under 5 requests per second; no spam of the
+# license, contact or support forms; never send a modified update, parser or EA to real users; report privately.
+# Full scope and rules: https://github.com/ImMrHak/Pipkite/security/policy
+
 Contact: https://github.com/ImMrHak/Pipkite/security/advisories/new
 Contact: mailto:support@pipkite.com
 Expires: 2027-12-01T00:00:00.000Z
-Policy: https://github.com/ImMrHak/Pipkite/blob/main/SECURITY.md
+Policy: https://github.com/ImMrHak/Pipkite/security/policy
+Acknowledgments: https://pipkite.com/security-thanks
 Preferred-Languages: en, fr, es, ar
 Canonical: https://pipkite.com/.well-known/security.txt

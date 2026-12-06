@@ -22,6 +22,9 @@ export const en = {
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
     changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: an entry written in brackets after its label, like “Enter <3765-3755>”, is read.`,
+    securityThanksTitle: 'Security Thanks – People Who Made Pipkite Safer',
+    securityThanksDesc:
+      'The people who found and privately reported security problems in Pipkite, the free Telegram to MT5 copier, and how to report one yourself.',
     contactTitle: 'Contact Pipkite Support',
     contactDesc: 'Contact Pipkite support for help installing Pipkite, connecting Telegram or MetaTrader 5, or troubleshooting an issue.',
     privacyTitle: 'Privacy – What Pipkite Collects and Why',
@@ -81,6 +84,8 @@ export const en = {
     guide: 'How to copy Telegram signals to MT5',
     faq: 'FAQ',
     privacy: 'Privacy',
+    security: 'Security policy',
+    securityThanks: 'Security thanks',
     riskTitle: 'Risk notice.',
     risk: 'Trading leveraged products such as forex and CFDs carries a high risk of loss. Pipkite copies signals; it cannot guarantee fills or profits, and AI reviews are an early version that can be wrong. Test on a demo account first.',
     legal: (year: number) =>
@@ -898,6 +903,16 @@ export const en = {
     },
   },
 
+  securityThanks: {
+    h1: 'Security thanks',
+    lead:
+      'These people found a security problem in Pipkite and reported it to us privately. Thanks to them, everyone who uses it is safer.',
+    empty:
+      'No one yet. Find a real security problem, report it privately, and your name can be the first one here.',
+    howTitle: 'Found something?',
+    how: (policy: string, report: string) =>
+      `<p>Read the <a href="${policy}">security policy</a>: it says what you may test and the rules. Then report the problem privately on <a href="${report}">GitHub</a>. With your OK, we add your name here once it’s fixed.</p>`,
+  },
   privacy: {
     breadcrumb: 'Privacy',
     h1: 'Privacy',

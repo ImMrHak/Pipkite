@@ -21,6 +21,9 @@ export const fr: Dict = {
       'Guide pas à pas pour copier les signaux Telegram vers MetaTrader 5 : connecter Telegram et MT5, choisir le format de chaque canal, régler le risque, tester sans risque.',
     changelogTitle: `Journal des versions Pipkite – Nouveautés ${VERSION}`,
     changelogDesc: `Notes de version de Pipkite, le copieur Telegram vers MT5 gratuit. Dernière version : ${VERSION} : une entrée écrite entre crochets après son libellé, comme « Enter <3765-3755> », est lue.`,
+    securityThanksTitle: 'Remerciements sécurité – Ceux qui ont rendu Pipkite plus sûr',
+    securityThanksDesc:
+      'Les personnes qui ont trouvé et signalé en privé des problèmes de sécurité dans Pipkite, le copieur Telegram vers MT5 gratuit, et comment en signaler un vous-même.',
     contactTitle: 'Contacter l’assistance Pipkite',
     contactDesc: 'Contactez l’assistance Pipkite pour une installation, une connexion à Telegram ou MetaTrader 5, ou un problème technique.',
     privacyTitle: 'Confidentialité – Ce que Pipkite collecte et pourquoi',
@@ -80,6 +83,8 @@ export const fr: Dict = {
     guide: 'Copier les signaux Telegram vers MT5',
     faq: 'FAQ',
     privacy: 'Confidentialité',
+    security: 'Politique de sécurité',
+    securityThanks: 'Remerciements sécurité',
     riskTitle: 'Avertissement sur les risques.',
     risk: 'Le trading de produits à effet de levier comme le forex et les CFD comporte un risque élevé de perte. Pipkite copie des signaux ; il ne peut garantir ni exécution ni profit, et la revue IA est une première version qui peut se tromper. Testez d’abord sur un compte démo.',
     legal: (year: number) =>
@@ -897,6 +902,16 @@ export const fr: Dict = {
     },
   },
 
+  securityThanks: {
+    h1: 'Remerciements sécurité',
+    lead:
+      'Ces personnes ont trouvé un problème de sécurité dans Pipkite et nous l’ont signalé en privé. Grâce à elles, tous ceux qui l’utilisent sont mieux protégés.',
+    empty:
+      'Personne pour l’instant. Trouvez un vrai problème de sécurité, signalez-le en privé, et votre nom pourra être le premier ici.',
+    howTitle: 'Vous avez trouvé quelque chose ?',
+    how: (policy: string, report: string) =>
+      `<p>Lisez la <a href="${policy}">politique de sécurité</a> : elle indique ce que vous pouvez tester et les règles à suivre. Signalez ensuite le problème en privé sur <a href="${report}">GitHub</a>. Avec votre accord, nous ajoutons votre nom ici une fois le problème corrigé.</p>`,
+  },
   privacy: {
     breadcrumb: 'Confidentialité',
     h1: 'Confidentialité',

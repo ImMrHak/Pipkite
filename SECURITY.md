@@ -68,6 +68,6 @@ Tell us what's affected, the steps to reproduce it, and what an attacker could d
 
 - We reply within **3 working days**, and keep you updated at least every **10 days** until it's fixed.
 - We fix serious problems first and release the fix as soon as it's tested.
-- With your OK, we add your name to the security thank-you page on pipkite.com.
+- With your OK, we add your name to our [security thanks page](https://pipkite.com/security-thanks).
 
 Pipkite is free and has no paid bug bounty right now.

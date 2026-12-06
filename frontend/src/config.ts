@@ -74,3 +74,9 @@ export const COMPARISON: { label: string; p50Ms: number }[] = [
   // { label: 'Copier B', p50Ms: 0 },
 ];
 export const COMPARISON_METHOD = '';
+
+// /security-thanks: people who privately reported a real security problem, newest first, added with their OK
+// once it's fixed. url is optional (their site or GitHub profile).
+export const SECURITY_THANKS: { name: string; url?: string; date: string }[] = [
+  // { name: 'Jane Doe', url: 'https://github.com/janedoe', date: '2027-01-15' },
+];
