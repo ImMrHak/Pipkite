@@ -101,7 +101,7 @@ public:
         midGroup->Controls->Add(accountBadge_);
         midGroup->Controls->Add(connBadge_);
 
-        pauseBtn_ = L::Btn("Pause copying", "danger", "Stop copying new signals. Orders already sent can still fill; this never closes open trades.");
+        pauseBtn_ = L::Btn(Tr("Pause copying"), "danger", Tr("Stop copying new signals. Orders already sent can still fill; this never closes open trades."));
         pauseBtn_->Margin = Windows::Forms::Padding(0);
         pauseBtn_->Click += gcnew EventHandler(this, &MainForm::OnPause);
         FlowLayoutPanel^ rightGroup = gcnew FlowLayoutPanel();
@@ -113,9 +113,9 @@ public:
         rightGroup->Tag = "surface";
         rightGroup->Controls->Add(pauseBtn_);
 
-        L::Tip(modeBadge_, "Live: copying is active. Not ready: something still needs setting up (see the Dashboard). Paused: you paused copying.");
-        L::Tip(accountBadge_, "The MetaTrader account orders are sent to.");
-        L::Tip(connBadge_, "Connection status: your Telegram sign-in and the MetaTrader bridge.");
+        L::Tip(modeBadge_, Tr("Live: copying is active. Not ready: something still needs setting up (see the Dashboard). Paused: you paused copying."));
+        L::Tip(accountBadge_, Tr("The MetaTrader account orders are sent to."));
+        L::Tip(connBadge_, Tr("Connection status: your Telegram sign-in and the MetaTrader bridge."));
 
         bar->Controls->Add(leftGroup, 0, 0);
         bar->Controls->Add(midGroup, 1, 0);
@@ -129,7 +129,7 @@ public:
         nav_->Width = 220;
         nav_->Tag = "surface";
         nav_->Padding = Windows::Forms::Padding(0, 12, 0, 0);
-        Label^ navFooter = L::Text("Version 1.1.2", "muted");
+        Label^ navFooter = L::Text(I18n::F("Version {0}", "1.1.2"), "muted");
         navFooter->Dock = DockStyle::Bottom;
         navFooter->AutoSize = false;
         navFooter->Height = 34;
@@ -143,7 +143,7 @@ public:
 
         pages_ = gcnew array<PageBase^>{gcnew DashboardPage(), gcnew SourcesPage(), gcnew MetaTraderPage(), gcnew RulesPage(), gcnew PolicyPage(), gcnew HistoryPage(),
                                         gcnew SettingsPage()};
-        array<String^>^ names = {"Dashboard", "Telegram sources", "MetaTrader", "Signal rules", "Execution policy", "History", "Settings"};
+        array<String^>^ names = {Tr("Dashboard"), Tr("Telegram sources"), "MetaTrader", Tr("Signal rules"), Tr("Execution policy"), Tr("History"), Tr("Settings")};
         pageNames_ = names;
         toursSeen_ = "";
         tourTimer_ = gcnew Windows::Forms::Timer();
@@ -164,7 +164,7 @@ public:
         }
         status_ = gcnew StatusStrip();
         status_->SizingGrip = true;
-        statusText_ = gcnew ToolStripStatusLabel("Starting...");
+        statusText_ = gcnew ToolStripStatusLabel(Tr("Starting..."));
         statusText_->Spring = true;
         statusText_->TextAlign = ContentAlignment::MiddleLeft;
         statusRight_ = gcnew ToolStripStatusLabel("Pipkite 1.1.2");
@@ -177,11 +177,11 @@ public:
         // shown when a newer Pipkite is on GitHub
         updateText_ = L::Text("");
         updateText_->Margin = Windows::Forms::Padding(0, 8, 16, 0);
-        updateNow_ = L::Btn("Update now", "accent", "Download the new version, close Pipkite, install it and open it again. Open trades are not touched.");
+        updateNow_ = L::Btn(Tr("Update now"), "accent", Tr("Download the new version, close Pipkite, install it and open it again. Open trades are not touched."));
         updateNow_->Click += gcnew EventHandler(this, &MainForm::OnUpdateNow);
-        Button^ updateNotes = L::Btn("What's new", nullptr, "Open the release notes in your browser.");
+        Button^ updateNotes = L::Btn(Tr("What's new"), nullptr, Tr("Open the release notes in your browser."));
         updateNotes->Click += gcnew EventHandler(this, &MainForm::OnUpdateNotes);
-        Button^ updateLater = L::Btn("Later", nullptr, "Hide this until Pipkite starts again.");
+        Button^ updateLater = L::Btn(Tr("Later"), nullptr, Tr("Hide this until Pipkite starts again."));
         updateLater->Click += gcnew EventHandler(this, &MainForm::OnUpdateLater);
         FlowLayoutPanel^ updateRow = gcnew FlowLayoutPanel();
         updateRow_ = updateRow;
@@ -221,11 +221,11 @@ public:
         tray_->Visible = true;
         tray_->DoubleClick += gcnew EventHandler(this, &MainForm::OnTrayOpen);
         Windows::Forms::ContextMenuStrip^ menu = gcnew Windows::Forms::ContextMenuStrip();
-        menu->Items->Add("Open Pipkite", nullptr, gcnew EventHandler(this, &MainForm::OnTrayOpen));
-        trayPause_ = gcnew ToolStripMenuItem("Pause copying", nullptr, gcnew EventHandler(this, &MainForm::OnPause));
+        menu->Items->Add(Tr("Open Pipkite"), nullptr, gcnew EventHandler(this, &MainForm::OnTrayOpen));
+        trayPause_ = gcnew ToolStripMenuItem(Tr("Pause copying"), nullptr, gcnew EventHandler(this, &MainForm::OnPause));
         menu->Items->Add(trayPause_);
         menu->Items->Add(gcnew ToolStripSeparator());
-        menu->Items->Add("Exit (stop engine)", nullptr, gcnew EventHandler(this, &MainForm::OnExitMenu));
+        menu->Items->Add(Tr("Exit (stop engine)"), nullptr, gcnew EventHandler(this, &MainForm::OnExitMenu));
         menu->Renderer = gcnew ThemedMenuRenderer();
         menu->Font = Theme::Body;
         tray_->ContextMenuStrip = menu;
@@ -234,6 +234,7 @@ public:
         DashboardPage::Navigate = gcnew GoToPage(this, &MainForm::ShowPage);
         SettingsPage::ThemeChangeRequested = gcnew ThemeRequest(this, &MainForm::ApplyThemeName);
         SettingsPage::ExitRequested = gcnew MethodInvoker(this, &MainForm::ExitApplication);
+        SettingsPage::RestartRequested = gcnew MethodInvoker(this, &MainForm::RestartWindow);
         SettingsPage::ToursResetRequested = gcnew MethodInvoker(this, &MainForm::ResetTours);
         FirstRunWizard::Navigate = gcnew NavigateRequest(this, &MainForm::ShowPage);
         SourcesPage::EditRuleRequested = gcnew EditRuleRequest(this, &MainForm::OpenRuleForSource);
@@ -271,7 +272,7 @@ protected:
             Hide();
             if (!trayHintShown_) {
                 trayHintShown_ = true;
-                tray_->ShowBalloonTip(4000, "Pipkite is still running", "Copying continues in the background. Use Exit in the tray menu to stop the engine.", ToolTipIcon::Info);
+                tray_->ShowBalloonTip(4000, Tr("Pipkite is still running"), Tr("Copying continues in the background. Use Exit in the tray menu to stop the engine."), ToolTipIcon::Info);
             }
             return;
         }
@@ -363,7 +364,7 @@ private:
         List<TourStep^>^ steps = gcnew List<TourStep^>();
         if (current_ == 0) {  // the first tour also covers the window around the pages
             steps->AddRange(Tour::StepsFrom(top_));
-            steps->Add(gcnew TourStep(nav_, "Pages", "Move between Pipkite's pages here, or press Ctrl+1 to Ctrl+7. Each page shows a short tour like this the first time you open it."));
+            steps->Add(gcnew TourStep(nav_, Tr("Pages"), Tr("Move between Pipkite's pages here, or press Ctrl+1 to Ctrl+7. Each page shows a short tour like this the first time you open it.")));
         }
         steps->AddRange(Tour::StepsFrom(pages_[current_]));
         if (steps->Count == 0) return MarkTourSeen(current_);
@@ -403,8 +404,8 @@ private:
     void OnNav(Object^ sender, EventArgs^) { ShowPage(safe_cast<NavButton^>(sender)->TabIndex); }
 
     void OnConnection(bool connected, String^ detail) {
-        connBadge_->Set(connected ? "Engine connected" : "Engine offline", connected ? Theme::Success : Theme::Warning);
-        statusText_->Text = detail;
+        connBadge_->Set(connected ? Tr("Engine connected") : Tr("Engine offline"), connected ? Theme::Success : Theme::Warning);
+        statusText_->Text = I18n::Engine(detail);  // the client's own messages are in the engine table too
         if (connected) {
             if (!startupChecked_) {
                 startupChecked_ = true;
@@ -422,6 +423,9 @@ private:
         notifications_ = J::Str(s, "ui.notifications", "true") == "true";
         ApplyThemeName(J::Str(s, "ui.theme", "dark"));
         DashboardPage::SetupHidden = J::Str(s, "ui.setupHidden", "false") == "true";
+        // a language saved with the engine (e.g. from a restored backup) is used from the next start
+        String^ language = J::Str(s, "ui.language", "");
+        if (I18n::IsSupported(language) && language != I18n::SavedChoice(EngineClient::DataDir())) I18n::SaveChoice(EngineClient::DataDir(), language);
         if (!settingsLoaded_) {
             settingsLoaded_ = true;
             toursSeen_ = J::Str(s, "ui.toursSeen", "");
@@ -468,16 +472,16 @@ private:
             updateVersion_ = J::Str(app, "version");
             updatePage_ = J::Str(app, "page");
             updateInstallable_ = J::Bool(app, "installable");
-            updateText_->Text = "Pipkite " + updateVersion_ + " is available.";
-            updateNow_->Text = updateInstallable_ ? "Update now" : "Download";
-            if (!updateInstallable_) L::Tip(updateNow_, "Open the release page to download the new version (portable copies update by hand).");
+            updateText_->Text = I18n::F("Pipkite {0} is available.", updateVersion_);
+            updateNow_->Text = updateInstallable_ ? Tr("Update now") : Tr("Download");
+            if (!updateInstallable_) L::Tip(updateNow_, Tr("Open the release page to download the new version (portable copies update by hand)."));
             ShowUpdateBar(true);
         }
         mode_ = J::Str(s, "mode");
         paused_ = J::Bool(s, "paused");
         bool userPaused = J::Bool(s, "userPaused");
         const bool ready = J::Str(s, "dispatchBlockedReason") == "";
-        modeBadge_->Set(userPaused ? "Paused" : ready ? "Live" : "Not ready", userPaused || !ready ? Theme::Warning : Theme::Success);
+        modeBadge_->Set(userPaused ? Tr("Paused") : ready ? Tr("Live") : Tr("Not ready"), userPaused || !ready ? Theme::Warning : Theme::Success);
         JObj^ acc = J::Obj(s, "account");
         JObj^ bound = J::Obj(s, "boundAccount");
         JObj^ key = acc != nullptr ? J::Obj(acc, "account") : bound;
@@ -486,32 +490,34 @@ private:
             String^ suffix = login->Length > 4 ? "..." + login->Substring(login->Length - 4) : login;
             accountBadge_->Set("#" + suffix + "  ·  " + J::Str(key, "server"), J::Bool(J::Obj(s, "bridge"), "healthy") ? Theme::Success : Theme::Danger);
         } else {
-            accountBadge_->Set("No MT5 account", Theme::TextMuted);
+            accountBadge_->Set(Tr("No MT5 account"), Theme::TextMuted);
         }
         String^ tg = J::Str(J::Obj(s, "telegram"), "state");
         bool bridgeOk = J::Bool(J::Obj(s, "bridge"), "healthy");
-        connBadge_->Set(String::Format("Telegram {0}  ·  MT5 {1}", tg == "Ready" ? "online" : tg == "LibraryMissing" ? "not installed" : tg == "NotConfigured" ? "not set up" : "signing in", bridgeOk ? "online" : "offline"), tg == "Ready" && bridgeOk ? Theme::Success : Theme::Warning);
-        String^ pauseText = J::Bool(s, "userPaused") ? "Resume copying" : "Pause copying";
+        connBadge_->Set(String::Format(Tr("Telegram {0}  ·  MT5 {1}"), tg == "Ready" ? Tr("online") : tg == "LibraryMissing" ? Tr("not installed") : tg == "NotConfigured" ? Tr("not set up") : Tr("signing in"), bridgeOk ? Tr("online") : Tr("offline")), tg == "Ready" && bridgeOk ? Theme::Success : Theme::Warning);
+        String^ pauseText = J::Bool(s, "userPaused") ? Tr("Resume copying") : Tr("Pause copying");
         if (pauseBtn_->Text != pauseText) {
             pauseBtn_->Text = pauseText;
             pauseBtn_->Tag = J::Bool(s, "userPaused") ? "accent" : "danger";
-            L::Tip(pauseBtn_, J::Bool(s, "userPaused") ? "Resume copying new signals." : "Stop copying new signals. Orders already sent can still fill; this never closes open trades.");
+            L::Tip(pauseBtn_, J::Bool(s, "userPaused") ? Tr("Resume copying new signals.") : Tr("Stop copying new signals. Orders already sent can still fill; this never closes open trades."));
             Theme::Apply(pauseBtn_);
         }
         if (trayPause_->Text != pauseText) trayPause_->Text = pauseText;
         String^ blocked = J::Str(s, "dispatchBlockedReason");
-        String^ statusLine = (userPaused ? "Paused  ·  " : "") + (blocked == "" ? "Ready to send orders" : blocked) + "  ·  Configuration v" + J::Str(s, "configVersion");
+        String^ statusLine = (userPaused ? Tr("Paused") + "  ·  " : "") + (blocked == "" ? Tr("Ready to send orders") : I18n::Engine(blocked)) + "  ·  " +
+                             I18n::F("Configuration v{0}", J::Str(s, "configVersion"));
         if (statusText_->Text != statusLine) statusText_->Text = statusLine;
-        String^ trayText = String::Concat("Pipkite", userPaused ? " - paused" : " - live");
+        String^ trayText = userPaused ? Tr("Pipkite - paused") : Tr("Pipkite - live");
         if (tray_->Text != trayText) tray_->Text = trayText;  // Shell_NotifyIcon only on change
         pages_[current_]->OnSnapshot(s);
         // UI frame cost (snapshot handling incl. layout of changed controls), smoothed; shown so the cost stays visible.
         const double ms = frameWatch_->Elapsed.TotalMilliseconds;
         frameMs_ = frameMs_ <= 0 ? ms : frameMs_ * 0.9 + ms * 0.1;
-        statusRight_->Text = "Updated " + DateTime::Now.ToString("HH:mm:ss") + "  ·  UI " + frameMs_.ToString("0.0") + " ms  ·  " + J::Str(s, "version");
+        statusRight_->Text = I18n::F("Updated {0}  ·  UI {1} ms  ·  {2}", DateTime::Now.ToString("HH:mm:ss"), frameMs_.ToString("0.0"), J::Str(s, "version"));
     }
 
     void OnNotification(String^ level, String^ message) {
+        message = I18n::Engine(message);
         statusText_->Text = message;
         if (notifications_ && (level == "error" || level == "warning") && !Visible)
             tray_->ShowBalloonTip(5000, "Pipkite", message, level == "error" ? ToolTipIcon::Error : ToolTipIcon::Warning);
@@ -609,13 +615,14 @@ private:
 
     void OnUpdateNow(Object^, EventArgs^) {
         if (!updateInstallable_) return OnUpdateNotes(nullptr, nullptr);  // portable copy: download by hand
-        if (MessageBox::Show(this, "Pipkite will download version " + updateVersion_ + ", close, install it and open again.\n\n" +
-                                       "Copying stops for about a minute. Open trades stay at your broker and are not touched.\n\nUpdate now?",
-                             "Update Pipkite", MessageBoxButtons::YesNo, MessageBoxIcon::Question) != Windows::Forms::DialogResult::Yes)
+        if (MessageBox::Show(this, I18n::F("Pipkite will download version {0}, close, install it and open again.\n\n"
+                                           "Copying stops for about a minute. Open trades stay at your broker and are not touched.\n\nUpdate now?",
+                                           updateVersion_),
+                             Tr("Update Pipkite"), MessageBoxButtons::YesNo, MessageBoxIcon::Question) != Windows::Forms::DialogResult::Yes)
             return;
         updating_ = true;
         updateNow_->Enabled = false;
-        updateText_->Text = "Downloading Pipkite " + updateVersion_ + "...";
+        updateText_->Text = I18n::F("Downloading Pipkite {0}...", updateVersion_);
         updateSweep_->Busy = true;
         client_->Call("app.downloadUpdate", nullptr, gcnew ResponseHandler(this, &MainForm::OnUpdateDownloaded));
     }
@@ -625,7 +632,7 @@ private:
             updating_ = false;
             updateNow_->Enabled = true;
             updateSweep_->Busy = false;
-            updateText_->Text = "Pipkite " + updateVersion_ + " is available.";
+            updateText_->Text = I18n::F("Pipkite {0} is available.", updateVersion_);
             return Prompt::Error(this, error);
         }
         // The engine checked the installer is signed like this copy. It closes Pipkite, installs and opens it again.
@@ -639,9 +646,24 @@ private:
         Close();
     }
 
+    // A new language needs the window built again. Only the window restarts: the engine is not told to stop, so
+    // copying goes on. The new window waits for this one to close (see --restart in Main.cpp).
+    void RestartWindow() {
+        try {
+            Diagnostics::ProcessStartInfo^ start = gcnew Diagnostics::ProcessStartInfo(Application::ExecutablePath, "--restart");
+            start->WorkingDirectory = Application::StartupPath;  // like Pipkite.Launcher
+            start->UseShellExecute = false;
+            Diagnostics::Process::Start(start);
+        } catch (Exception^ ex) {
+            return Prompt::Error(this, ex->Message);
+        }
+        exiting_ = true;
+        Close();
+    }
+
     void ExitApplication() {
-        if (MessageBox::Show(this->Visible ? this : nullptr, "Exit Pipkite and stop the engine? New signals will not be copied until you start it again. Existing positions stay at the broker.",
-                             "Exit Pipkite", MessageBoxButtons::YesNo, MessageBoxIcon::Question) != Windows::Forms::DialogResult::Yes)
+        if (MessageBox::Show(this->Visible ? this : nullptr, Tr("Exit Pipkite and stop the engine? New signals will not be copied until you start it again. Existing positions stay at the broker."),
+                             Tr("Exit Pipkite"), MessageBoxButtons::YesNo, MessageBoxIcon::Question) != Windows::Forms::DialogResult::Yes)
             return;
         exiting_ = true;
         client_->Call("engine.shutdown", nullptr);  // orderly engine shutdown

@@ -202,11 +202,17 @@ message Pipkite couldn't read and click **Teach Pipkite from this message...** t
 
 ![History](images/history.png)
 
-**Settings.** Theme, start with Windows, how long data is kept, backups, license key, updates. Under **Signal
+**Settings.** Theme, language, start with Windows, how long data is kept, backups, license key, updates. Under **Signal
 formats and AI help**: whether to look up and share formats with other users of a channel, and which AI helps with
 formats (Pipkite's, or your own OpenAI, DeepSeek or other OpenAI-compatible key, stored encrypted on your PC). Under
 **Diagnostics and connection**: **Keep a detailed log for troubleshooting** and **Open log folder** (see
 [Something wrong?](#something-wrong)).
+
+**Language.** Pipkite's window comes in English, French, Spanish and German. The first time, it uses your Windows
+display language (English if Windows uses another one). To change it, pick one under **Settings > Appearance, startup
+and notifications > Language** and press **Apply**: Pipkite offers to reopen its window in the new language.
+Copying goes on while the window reopens. Messages from your channels are never translated, and numbers and dates
+keep your Windows format.
 
 ## Updating
 

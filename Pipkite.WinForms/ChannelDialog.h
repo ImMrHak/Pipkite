@@ -12,13 +12,13 @@ namespace PipkiteUI {
 // With allowAny, the first entry clears the choice (Selected = "": each message's own symbol).
 public ref class SymbolPickerDialog : public Form {
 public:
-    literal String^ AnySymbol = "(each message's own symbol)";
+    static property String^ AnySymbol { String^ get() { return Tr("(each message's own symbol)"); } }
     String^ Selected;
     SymbolPickerDialog(System::Collections::Generic::List<String^>^ symbols, String^ current, bool allowAny) {
         all_ = symbols;
         allowAny_ = allowAny;
         Selected = nullptr;
-        Text = "Choose symbol";
+        Text = Tr("Choose symbol");
         FormBorderStyle = Windows::Forms::FormBorderStyle::FixedDialog;
         StartPosition = FormStartPosition::CenterParent;
         MaximizeBox = false;
@@ -27,16 +27,16 @@ public:
         Font = Theme::Body;
         search_ = gcnew TextBox();
         search_->SetBounds(16, 16, 308, 26);
-        search_->AccessibleName = "Search symbols";
+        search_->AccessibleName = Tr("Search symbols");
         search_->TextChanged += gcnew EventHandler(this, &SymbolPickerDialog::OnSearch);
         list_ = gcnew ListBox();
         list_->SetBounds(16, 50, 308, 330);
-        list_->AccessibleName = "Broker symbols";
+        list_->AccessibleName = Tr("Broker symbols");
         list_->DoubleClick += gcnew EventHandler(this, &SymbolPickerDialog::OnPick);
-        Button^ ok = L::Btn("Select", "accent");
+        Button^ ok = L::Btn(Tr("Select"), "accent");
         ok->SetBounds(16, 392, 90, 32);
         ok->Click += gcnew EventHandler(this, &SymbolPickerDialog::OnPick);
-        Button^ cancel = L::Btn("Cancel");
+        Button^ cancel = L::Btn(Tr("Cancel"));
         cancel->SetBounds(234, 392, 90, 32);
         cancel->DialogResult = Windows::Forms::DialogResult::Cancel;
         Controls->Add(search_);
@@ -82,7 +82,7 @@ public:
         client_ = client;
         binding_ = binding;
         catalog_ = gcnew System::Collections::Generic::List<String^>();
-        Text = "Channel settings - " + J::Str(binding, "title");
+        Text = I18n::F("Channel settings - {0}", J::Str(binding, "title"));
         AutoScaleMode = Windows::Forms::AutoScaleMode::Dpi;
         StartPosition = FormStartPosition::CenterParent;
         Size = Drawing::Size(820, 760);
@@ -91,65 +91,65 @@ public:
         ShowInTaskbar = false;
         ShowIcon = false;
         FlowLayoutPanel^ s = L::Stack();
-        s->Controls->Add(L::Wrap("Settings for this channel only. Execution policy applies to every channel, and Symbol limits to each symbol.", "muted", 720));
+        s->Controls->Add(L::Wrap(Tr("Settings for this channel only. Execution policy applies to every channel, and Symbol limits to each symbol."), "muted", 720));
 
         TableLayoutPanel^ sym = L::Form2();
         symbol_ = L::Box(220);
         symbol_->ReadOnly = true;
         symbol_->TabStop = false;  // shows the choice; Choose... changes it
-        Button^ choose = L::Btn("Choose...", nullptr, "Pick the broker symbol this channel trades, or let it trade each message's own symbol.");
+        Button^ choose = L::Btn(Tr("Choose..."), nullptr, Tr("Pick the broker symbol this channel trades, or let it trade each message's own symbol."));
         choose->Click += gcnew EventHandler(this, &ChannelDialog::OnChooseSymbol);
-        L::AddField(sym, "Broker symbol", L::Row(symbol_, choose),
-                    "Only for a channel that posts one instrument, e.g. gold as XAUUSD.m: its messages trade that symbol, and a message for another "
-                    "symbol is skipped. Otherwise each message trades its own symbol, found in Symbol limits.");
-        s->Controls->Add(L::Group("Symbol", sym));
+        L::AddField(sym, Tr("Broker symbol"), L::Row(symbol_, choose),
+                    Tr("Only for a channel that posts one instrument, e.g. gold as XAUUSD.m: its messages trade that symbol, and a message for another "
+                    "symbol is skipped. Otherwise each message trades its own symbol, found in Symbol limits."));
+        s->Controls->Add(L::Group(Tr("Symbol"), sym));
 
         TableLayoutPanel^ en = L::Form2();
-        entry_ = L::Combo(320, gcnew array<String^>{"Automatic (from each message)", "Wait for the entry price", "Enter right away (NOW signals)",
-                                                    "Pending orders only (LIMIT / STOP)", "Market orders (every signal right away)"});
+        entry_ = L::Combo(320, gcnew array<String^>{Tr("Automatic (from each message)"), Tr("Wait for the entry price"), Tr("Enter right away (NOW signals)"),
+                                                    Tr("Pending orders only (LIMIT / STOP)"), Tr("Market orders (every signal right away)")});
         entry_->DropDownStyle = ComboBoxStyle::DropDownList;
         entry_->SelectedIndexChanged += gcnew EventHandler(this, &ChannelDialog::OnChoice);
-        L::AddField(en, "How it enters", entry_,
-                    "How a signal from this channel becomes an order. In every mode a signal needs an entry price, a stop loss and a take profit; "
-                    "BUY NOW without a price is never traded. Price distances come from the symbol's Entry deviation in Symbol limits.");
+        L::AddField(en, Tr("How it enters"), entry_,
+                    Tr("How a signal from this channel becomes an order. In every mode a signal needs an entry price, a stop loss and a take profit; "
+                    "BUY NOW without a price is never traded. Price distances come from the symbol's Entry deviation in Symbol limits."));
         entryHint_ = L::Wrap("", "muted", 520);
         L::AddField(en, "", entryHint_);
-        s->Controls->Add(L::Group("Entry", en));
+        s->Controls->Add(L::Group(Tr("Entry"), en));
 
         TableLayoutPanel^ sz = L::Form2();
-        globalSizing_ = L::Check("Use the sizing from Execution policy");
+        globalSizing_ = L::Check(Tr("Use the sizing from Execution policy"));
         globalSizing_->CheckedChanged += gcnew EventHandler(this, &ChannelDialog::OnChoice);
         L::AddField(sz, "", globalSizing_);
-        sizingMode_ = L::Combo(220, gcnew array<String^>{"Fixed lots", "Risk % of equity"});
+        sizingMode_ = L::Combo(220, gcnew array<String^>{Tr("Fixed lots"), Tr("Risk % of equity")});
         sizingMode_->DropDownStyle = ComboBoxStyle::DropDownList;
         sizingMode_->SelectedIndexChanged += gcnew EventHandler(this, &ChannelDialog::OnChoice);
-        L::AddField(sz, "Sizing mode", sizingMode_, "Fixed lots: the same lot size for every signal of this channel. Risk %: lots sized so the loss at the stop loss is about that % of your equity.");
+        L::AddField(sz, Tr("Sizing mode"), sizingMode_, Tr("Fixed lots: the same lot size for every signal of this channel. Risk %: lots sized so the loss at the stop loss is about that % of your equity."));
         lots_ = L::Num(0.01, 100, 0.01, 2, 0.01);
-        L::AddField(sz, "Fixed total lots", lots_);
+        L::AddField(sz, Tr("Fixed total lots"), lots_);
         risk_ = L::Num(0.01, 10, 0.5, 2, 0.05);
-        L::AddField(sz, "Risk % per trade", risk_);
-        s->Controls->Add(L::Group("Position sizing", sz));
+        L::AddField(sz, Tr("Risk % per trade"), risk_);
+        s->Controls->Add(L::Group(Tr("Position sizing"), sz));
 
         TableLayoutPanel^ tp = L::Form2();
-        globalTargets_ = L::Check("Use the take-profit setting from Execution policy");
+        globalTargets_ = L::Check(Tr("Use the take-profit setting from Execution policy"));
         globalTargets_->CheckedChanged += gcnew EventHandler(this, &ChannelDialog::OnChoice);
         L::AddField(tp, "", globalTargets_);
-        targetMode_ = L::Combo(220, gcnew array<String^>{"One take-profit", "Split across take-profits"});
+        targetMode_ = L::Combo(220, gcnew array<String^>{Tr("One take-profit"), Tr("Split across take-profits")});
         targetMode_->DropDownStyle = ComboBoxStyle::DropDownList;
         targetMode_->SelectedIndexChanged += gcnew EventHandler(this, &ChannelDialog::OnChoice);
-        L::AddField(tp, "Target mode", targetMode_, "One take-profit: the whole trade closes at one of the message's TPs. Split: the trade is divided into parts, each closing at its own TP.");
+        L::AddField(tp, Tr("Target mode"), targetMode_, Tr("One take-profit: the whole trade closes at one of the message's TPs. Split: the trade is divided into parts, each closing at its own TP."));
         tpIndex_ = L::Num(1, 20, 1, 0, 1);
-        L::AddField(tp, "Selected TP", tpIndex_, "Which take-profit to use, by its position in the message (1 = first). With split targets, the one used when the trade is too small to split.");
+        L::AddField(tp, Tr("Selected TP"), tpIndex_, Tr("Which take-profit to use, by its position in the message (1 = first). With split targets, the one used when the trade is too small to split."));
         allocations_ = L::Box(200);
-        L::AddField(tp, "Split allocations %", allocations_, "The percentage of the trade for each TP, e.g. 50,30,20. They must add up to 100.");
-        fallback_ = L::Check("If the trade is too small to split, use the selected TP instead of skipping it");
+        L::AddField(tp, Tr("Split allocations %"), allocations_, Tr("The percentage of the trade for each TP, e.g. 50,30,20. They must add up to 100."));
+        fallback_ = L::Check(Tr("If the trade is too small to split, use the selected TP instead of skipping it"));
         fallback_->CheckedChanged += gcnew EventHandler(this, &ChannelDialog::OnChoice);
         L::AddField(tp, "", fallback_);
-        s->Controls->Add(L::Group("Take profit", tp));
+        s->Controls->Add(L::Group(Tr("Take profit"), tp));
 
-        Button^ save = L::Btn("Save", "accent", "Save this channel's settings. Signals already waiting are checked again with them.");
+        Button^ save = L::Btn(Tr("Save"), "accent", Tr("Save this channel's settings. Signals already waiting are checked again with them."));
         save->Click += gcnew EventHandler(this, &ChannelDialog::OnSave);
-        Button^ cancel = L::Btn("Cancel");
+        Button^ cancel = L::Btn(Tr("Cancel"));
         cancel->DialogResult = Windows::Forms::DialogResult::Cancel;
         status_ = L::Wrap("", "muted", 520);
         s->Controls->Add(L::Row(save, cancel, status_));
@@ -200,24 +200,24 @@ private:
         ShowApplicableFields();
     }
 
-    void ShowSymbol() { symbol_->Text = String::IsNullOrEmpty(tradeSymbol_) ? "Each message's own symbol" : tradeSymbol_; }
+    void ShowSymbol() { symbol_->Text = String::IsNullOrEmpty(tradeSymbol_) ? Tr("Each message's own symbol") : tradeSymbol_; }
 
     void OnChoice(Object^, EventArgs^) { ShowApplicableFields(); }
 
     // only the fields that apply to the current choices are shown
     void ShowApplicableFields() {
         const int mode = entry_->SelectedIndex;
-        entryHint_->Text = mode == 0   ? "Each message decides: NOW enters right away, LIMIT or STOP at one price becomes a pending order, and "
-                                         "anything else (a price or a zone) waits until the price is inside it. The same limits apply as in the other modes."
-                           : mode == 2 ? "Only NOW / market messages that give an entry price. Entered at once if the price is within the symbol's Entry deviation "
-                                         "of it, and if the message is no older than Max signal age (Execution policy)."
-                           : mode == 4 ? "For channels whose signals are meant at market. Every signal is entered at once, with or without NOW, if the price is "
+        entryHint_->Text = mode == 0   ? Tr("Each message decides: NOW enters right away, LIMIT or STOP at one price becomes a pending order, and "
+                                         "anything else (a price or a zone) waits until the price is inside it. The same limits apply as in the other modes.")
+                           : mode == 2 ? Tr("Only NOW / market messages that give an entry price. Entered at once if the price is within the symbol's Entry deviation "
+                                         "of it, and if the message is no older than Max signal age (Execution policy).")
+                           : mode == 4 ? Tr("For channels whose signals are meant at market. Every signal is entered at once, with or without NOW, if the price is "
                                          "within the symbol's Entry deviation of its entry and the message is no older than Max signal age (Execution "
-                                         "policy). Further away, it is skipped. LIMIT or STOP at one price still becomes a pending order."
-                           : mode == 3 ? "Only messages that say LIMIT or STOP. Placed as a pending order at the message's price, cancelled after Pending expiry "
-                                         "(Execution policy). Your broker must support order expiry."
-                                       : "Waits until the price is inside the message's entry range (a single price: within the symbol's Entry deviation), for up "
-                                         "to Range expiry (Execution policy).";
+                                         "policy). Further away, it is skipped. LIMIT or STOP at one price still becomes a pending order.")
+                           : mode == 3 ? Tr("Only messages that say LIMIT or STOP. Placed as a pending order at the message's price, cancelled after Pending expiry "
+                                         "(Execution policy). Your broker must support order expiry.")
+                                       : Tr("Waits until the price is inside the message's entry range (a single price: within the symbol's Entry deviation), for up "
+                                         "to Range expiry (Execution policy).");
         const bool ownSizing = !globalSizing_->Checked;
         L::ShowField(sizingMode_, ownSizing);
         L::ShowField(lots_, ownSizing && sizingMode_->SelectedIndex != 1);
@@ -244,7 +244,7 @@ private:
 
     void OnChooseSymbol(Object^, EventArgs^) {
         if (catalog_->Count == 0) {
-            status_->Text = "Connect MetaTrader first (MetaTrader page): its symbols are listed here.";
+            status_->Text = Tr("Connect MetaTrader first (MetaTrader page): its symbols are listed here.");
             return;
         }
         SymbolPickerDialog^ d = gcnew SymbolPickerDialog(catalog_, tradeSymbol_, true);
@@ -261,14 +261,14 @@ private:
             double v;
             if (!J::TryNum(part, v) || v <= 0) {
                 if (!(ownTargets && split)) continue;  // the field is hidden and unused: a stray value doesn't block Save
-                status_->Text = "Split allocations must be positive numbers separated by commas, e.g. 50,30,20.";
+                status_->Text = Tr("Split allocations must be positive numbers separated by commas, e.g. 50,30,20.");
                 return;
             }
             allocs->Add(v);
             sum += v;
         }
         if (ownTargets && split && (allocs->Count < 2 || Math::Abs(sum - 100) > 1e-6)) {
-            status_->Text = "Split targets need at least two percentages that add up to 100.";
+            status_->Text = Tr("Split targets need at least two percentages that add up to 100.");
             return;
         }
         JObj^ p = J::New();
@@ -293,13 +293,13 @@ private:
         targets["allocations"] = allocs;
         targets["singleTargetFallback"] = fallback_->Checked;
         p["targets"] = targets;
-        status_->Text = "Saving...";
+        status_->Text = Tr("Saving...");
         client_->Call("source.update", p, gcnew ResponseHandler(this, &ChannelDialog::OnSaved));
     }
 
     void OnSaved(bool ok, Object^, String^ error) {
         if (!ok) {
-            status_->Text = "Not saved: " + error;
+            status_->Text = Tr("Not saved: ") + I18n::Engine(error);
             return;
         }
         DialogResult = System::Windows::Forms::DialogResult::OK;

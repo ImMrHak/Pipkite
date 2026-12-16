@@ -6,6 +6,7 @@
 
 #include "Json.h"
 #include "Theme.h"
+#include "I18n.h"
 
 using namespace System;
 using namespace System::Collections::Generic;
@@ -65,7 +66,7 @@ public:
         }
     }
     property String^ DefaultAction {
-        virtual String^ get() override { return role_ == Windows::Forms::AccessibleRole::CheckButton ? "Toggle" : "Press"; }
+        virtual String^ get() override { return role_ == Windows::Forms::AccessibleRole::CheckButton ? Tr("Toggle") : Tr("Press"); }
     }
     virtual void DoDefaultAction() override {
         ButtonBase^ b = dynamic_cast<ButtonBase^>(Owner);
@@ -565,7 +566,7 @@ protected:
         Windows::Forms::ContextMenuStrip^ menu = gcnew Windows::Forms::ContextMenuStrip();
         menu->Renderer = gcnew ThemedMenuRenderer();
         menu->Font = Theme::Body;
-        ToolStripLabel^ title = gcnew ToolStripLabel("Show columns");
+        ToolStripLabel^ title = gcnew ToolStripLabel(Tr("Show columns"));
         title->ForeColor = Theme::TextMuted;
         menu->Items->Add(title);
         for each (DataGridViewColumn^ c in Columns) {
@@ -783,9 +784,9 @@ public:
     String^ NameB;
     String^ EmptyText;
     LineChart() {
-        NameA = "Equity";
+        NameA = Tr("Equity");
         NameB = "";
-        EmptyText = "No data yet";
+        EmptyText = Tr("No data yet");
         SetStyle(ControlStyles::OptimizedDoubleBuffer | ControlStyles::AllPaintingInWmPaint | ControlStyles::UserPaint | ControlStyles::ResizeRedraw, true);
         SeriesA = gcnew List<PointF>();
         SeriesB = gcnew List<PointF>();
@@ -1184,9 +1185,9 @@ public:
         box->UseSystemPasswordChar = password;
         box->AccessibleName = message;
         s->Controls->Add(box);
-        Button^ ok = L::Btn("OK", "accent");
+        Button^ ok = L::Btn(Tr("OK"), "accent");
         ok->DialogResult = DialogResult::OK;
-        Button^ cancel = L::Btn("Cancel");
+        Button^ cancel = L::Btn(Tr("Cancel"));
         cancel->DialogResult = DialogResult::Cancel;
         FlowLayoutPanel^ buttons = L::Row(ok, cancel);
         buttons->Margin = Windows::Forms::Padding(0, 12, 0, 0);
@@ -1200,8 +1201,9 @@ public:
         return f->ShowDialog(owner) == DialogResult::OK ? box->Text : nullptr;
     }
 
-    static void Info(IWin32Window^ owner, String^ title, String^ text) { MessageBox::Show(owner, text, title, MessageBoxButtons::OK, MessageBoxIcon::Information); }
-    static void Error(IWin32Window^ owner, String^ text) { MessageBox::Show(owner, text, "Pipkite", MessageBoxButtons::OK, MessageBoxIcon::Warning); }
+    // text may come from the engine (errors, results): its known messages are shown translated
+    static void Info(IWin32Window^ owner, String^ title, String^ text) { MessageBox::Show(owner, I18n::Engine(text), title, MessageBoxButtons::OK, MessageBoxIcon::Information); }
+    static void Error(IWin32Window^ owner, String^ text) { MessageBox::Show(owner, I18n::Engine(text), "Pipkite", MessageBoxButtons::OK, MessageBoxIcon::Warning); }
 
     // Dialogs get the same title bar as the main window.
     static void OnDialogHandle(Object^ sender, EventArgs^) { Theme::TitleBar(safe_cast<Form^>(sender)); }

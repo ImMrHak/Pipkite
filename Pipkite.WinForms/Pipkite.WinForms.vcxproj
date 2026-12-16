@@ -87,6 +87,10 @@
     <ClInclude Include="EngineClient.h" />
     <ClInclude Include="Theme.h" />
     <ClInclude Include="Controls.h" />
+    <ClInclude Include="I18n.h" />
+    <ClInclude Include="Lang\de.h" />
+    <ClInclude Include="Lang\es.h" />
+    <ClInclude Include="Lang\fr.h" />
     <ClInclude Include="Pages.h" />
     <ClInclude Include="DashboardPage.h" />
     <ClInclude Include="SourcesPage.h" />

@@ -15,7 +15,7 @@ public:
     SignalDetailForm(EngineClient^ client, String^ chatId, String^ messageId, int revision) {
         client_ = client;
         chatId_ = chatId;
-        Text = "Signal detail";
+        Text = Tr("Signal detail");
         AutoScaleMode = Windows::Forms::AutoScaleMode::Dpi;
         StartPosition = FormStartPosition::CenterParent;
         Size = Drawing::Size(1100, 760);
@@ -23,49 +23,49 @@ public:
         Font = Theme::Body;
         KeyPreview = true;
         FlowLayoutPanel^ s = L::Stack();
-        header_ = L::Text("Loading...", "h2");
+        header_ = L::Text(Tr("Loading..."), "h2");
         s->Controls->Add(header_);
         flags_ = L::Text("", "muted");
         s->Controls->Add(flags_);
-        s->Controls->Add(L::Text("Original message (evidence highlighted)", "h2"));
+        s->Controls->Add(L::Text(Tr("Original message (evidence highlighted)"), "h2"));
         text_ = gcnew RichTextBox();
         text_->ReadOnly = true;
         text_->Width = 1020;
         text_->Height = 150;
         text_->Font = Theme::Mono;
-        text_->AccessibleName = "Original message";
+        text_->AccessibleName = Tr("Original message");
         s->Controls->Add(text_);
-        s->Controls->Add(L::Text("Interpretation and decision", "h2"));
+        s->Controls->Add(L::Text(Tr("Interpretation and decision"), "h2"));
         interp_ = L::Wrap("", nullptr, 1020);
         s->Controls->Add(interp_);
-        teach_ = L::Btn("Teach Pipkite from this message...", nullptr,
-                        "Open Detect format with this message as the example, to pick, teach or ask the AI for a format that reads it.");
+        teach_ = L::Btn(Tr("Teach Pipkite from this message..."), nullptr,
+                        Tr("Open Detect format with this message as the example, to pick, teach or ask the AI for a format that reads it."));
         teach_->Visible = false;
         teach_->Click += gcnew EventHandler(this, &SignalDetailForm::OnTeach);
         s->Controls->Add(teach_);
-        s->Controls->Add(L::Text("Processing timeline", "h2"));
+        s->Controls->Add(L::Text(Tr("Processing timeline"), "h2"));
         timeline_ = gcnew BufferedGrid();
         timeline_->Width = 1020;
         timeline_->Height = 190;
-        timeline_->AddCol("stage", "Stage", 170);
-        timeline_->AddCol("time", "Local time", 170);
-        timeline_->AddCol("delta", "+ms since receipt", 130);
-        DataGridViewTextBoxColumn^ d = timeline_->AddCol("detail", "Detail", 520);
+        timeline_->AddCol("stage", Tr("Stage"), 170);
+        timeline_->AddCol("time", Tr("Local time"), 170);
+        timeline_->AddCol("delta", Tr("+ms since receipt"), 130);
+        DataGridViewTextBoxColumn^ d = timeline_->AddCol("detail", Tr("Detail"), 520);
         d->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
         s->Controls->Add(timeline_);
-        s->Controls->Add(L::Text("Commands and broker transactions", "h2"));
+        s->Controls->Add(L::Text(Tr("Commands and broker transactions"), "h2"));
         commands_ = gcnew BufferedGrid();
         commands_->Width = 1020;
         commands_->Height = 170;
-        commands_->AddCol("child", "Child", 50);
-        commands_->AddCol("state", "State", 110);
-        commands_->AddCol("action", "Action", 90);
-        commands_->AddCol("volume", "Requested / filled", 130);
-        commands_->AddCol("ticket", "Ticket", 100);
-        DataGridViewTextBoxColumn^ ev = commands_->AddCol("events", "State history", 520);
+        commands_->AddCol("child", Tr("Child"), 50);
+        commands_->AddCol("state", Tr("State"), 110);
+        commands_->AddCol("action", Tr("Action"), 90);
+        commands_->AddCol("volume", Tr("Requested / filled"), 130);
+        commands_->AddCol("ticket", Tr("Ticket"), 100);
+        DataGridViewTextBoxColumn^ ev = commands_->AddCol("events", Tr("State history"), 520);
         ev->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
         s->Controls->Add(commands_);
-        s->Controls->Add(L::Wrap("OrderSendAsync acceptance means submission, not a fill.", "muted", 1020));
+        s->Controls->Add(L::Wrap(Tr("OrderSendAsync acceptance means submission, not a fill."), "muted", 1020));
         Controls->Add(s);
         Theme::Apply(this);
         BackColor = Theme::Bg;
@@ -95,7 +95,7 @@ private:
     void OnTeach(Object^, EventArgs^) {
         FormatDialog^ d = gcnew FormatDialog(client_, chatId_, source_, raw_);
         if (d->ShowDialog(this) == Windows::Forms::DialogResult::OK)
-            interp_->Text = "This channel now uses the format you picked. Its signals are shown, not copied, until you press Start copying in Signal rules.";
+            interp_->Text = Tr("This channel now uses the format you picked. Its signals are shown, not copied, until you press Start copying in Signal rules.");
     }
     BufferedGrid ^ timeline_, ^commands_;
 
@@ -112,20 +112,22 @@ private:
 
     void OnDetail(bool ok, Object^ result, String^ error) {
         if (!ok) {
-            header_->Text = "Could not load: " + error;
+            header_->Text = Tr("Could not load: ") + I18n::Engine(error);
             return;
         }
         JObj^ r = J::Obj(result);
         JObj^ s = J::Obj(r, "signal");
         JObj^ d = J::Obj(r, "decision");
-        header_->Text = J::Str(s, "action", "(no action)") + " " + J::Str(s, "symbol") + "  -  " + J::Str(r, "state") + "  -  parse " + J::Str(s, "status");
+        header_->Text = J::Str(s, "action", Tr("(no action)")) + " " + J::Str(s, "symbol") + "  -  " + I18n::Engine(J::Str(r, "state")) + "  -  " +
+                        I18n::F("parse {0}", I18n::Engine(J::Str(s, "status")));
         header_->ForeColor = Theme::StateColor(J::Str(r, "state"));
-        flags_->Text = "Published " + J::Time(J::Int(r, "publishedAtMs")) + "   received " + J::Time(J::Int(r, "receivedAtMs")) + "   parser " + J::Str(s, "parserId") + "@" +
-                       J::Str(s, "parserVersion") + (J::Bool(r, "historical") ? "   HISTORICAL (never executed)" : "");
+        flags_->Text = I18n::F("Published {0}   received {1}   parser {2}", J::Time(J::Int(r, "publishedAtMs")), J::Time(J::Int(r, "receivedAtMs")),
+                               J::Str(s, "parserId") + "@" + J::Str(s, "parserVersion")) +
+                       (J::Bool(r, "historical") ? Tr("   HISTORICAL (never executed)") : "");
         String^ raw = J::Str(r, "rawText")->Replace("\r\n", "\n");
         text_->Text = raw;
         raw_ = raw;
-        source_ = J::Str(r, "source", "this channel");
+        source_ = J::Str(r, "source", Tr("this channel"));
         // a message it couldn't read in full, or one held for a new format: teaching starts from it
         String^ status = J::Str(s, "status");
         teach_->Visible = raw != "" && (J::Str(r, "state") == "Review" || status != "Valid");
@@ -142,18 +144,19 @@ private:
         text_->Select(0, 0);
         StringBuilder^ sb = gcnew StringBuilder();
         JObj^ entry = J::Obj(s, "entry");
-        sb->Append("Entry: " + (entry == nullptr ? "-" : J::Fmt(J::Num(entry, "low")) + " - " + J::Fmt(J::Num(entry, "high"))) + "   SL: " + (J::Has(s, "stopLoss") ? J::Fmt(J::Num(s, "stopLoss")) : "-") + "   TPs: ");
+        sb->Append(Tr("Entry: ") + (entry == nullptr ? "-" : J::Fmt(J::Num(entry, "low")) + " - " + J::Fmt(J::Num(entry, "high"))) + "   SL: " + (J::Has(s, "stopLoss") ? J::Fmt(J::Num(s, "stopLoss")) : "-") + "   TPs: ");
         for each (Object^ t in J::Arr(s, "targets")) sb->Append(J::Fmt(J::Num(J::Obj(t), "price")) + " ");
         sb->AppendLine();
-        for each (Object^ g in J::Arr(s, "diagnostics")) sb->AppendLine("Parser: " + Convert::ToString(g));
-        sb->AppendLine("Decision: " + J::Str(d, "kind") + " - " + J::Str(d, "reason"));
+        for each (Object^ g in J::Arr(s, "diagnostics")) sb->AppendLine(Tr("Parser: ") + I18n::Engine(Convert::ToString(g)));
+        sb->AppendLine(Tr("Decision: ") + I18n::Engine(J::Str(d, "kind")) + " - " + I18n::Engine(J::Str(d, "reason")));
         String^ checks = "";
-        for each (Object^ c in J::Arr(d, "checks")) checks += Convert::ToString(c) + "; ";
-        if (checks != "") sb->AppendLine("Checks passed: " + checks);
+        for each (Object^ c in J::Arr(d, "checks")) checks += I18n::Engine(Convert::ToString(c)) + "; ";
+        if (checks != "") sb->AppendLine(Tr("Checks passed: ") + checks);
         JObj^ plan = J::Obj(d, "plan");
         if (plan != nullptr) {
-            sb->Append("Plan: " + J::Str(plan, "action") + " " + J::Str(plan, "symbol") + " total " + J::Fmt(J::Num(plan, "totalVolume"), 2) + " lots (" + J::Str(plan, "sizingMode") +
-                       "), SL " + J::Fmt(J::Num(plan, "stopLoss")) + ", planned risk " + J::Fmt(J::Num(plan, "plannedRiskMoney"), 2) + ", config v" + J::Str(plan, "configVersion") + ", children: ");
+            sb->Append(I18n::F("Plan: {0} {1} total {2} lots ({3}), SL {4}, planned risk {5}, config v{6}, children: ", J::Str(plan, "action"), J::Str(plan, "symbol"),
+                               J::Fmt(J::Num(plan, "totalVolume"), 2), J::Str(plan, "sizingMode"), J::Fmt(J::Num(plan, "stopLoss")), J::Fmt(J::Num(plan, "plannedRiskMoney"), 2),
+                               J::Str(plan, "configVersion")));
             for each (Object^ c in J::Arr(plan, "children")) {
                 JObj^ ch = J::Obj(c);
                 sb->Append(J::Fmt(J::Num(ch, "volume"), 2) + "@TP" + J::Str(ch, "tpIndex") + " ");
@@ -162,12 +165,12 @@ private:
         }
         JObj^ ai = J::Obj(r, "ai");
         if (ai != nullptr) {
-            sb->Append("AI (" + J::Str(ai, "provider") + " " + J::Str(ai, "modelVersion") + "): " + J::Str(ai, "verdict"));
-            if (J::Has(ai, "score")) sb->Append(" score " + J::Fmt(J::Num(ai, "score"), 2) + (J::Bool(ai, "scoreCalibrated") ? " (calibrated)" : ""));
+            sb->Append(I18n::F("AI ({0}): {1}", J::Str(ai, "provider") + " " + J::Str(ai, "modelVersion"), I18n::Engine(J::Str(ai, "verdict"))));
+            if (J::Has(ai, "score")) sb->Append(I18n::F(" score {0}", J::Fmt(J::Num(ai, "score"), 2)) + (J::Bool(ai, "scoreCalibrated") ? Tr(" (calibrated)") : ""));
             for each (Object^ x in J::Arr(ai, "reasons")) sb->Append(" | " + Convert::ToString(x));
-            if (J::Str(ai, "unavailableReason") != "") sb->Append(" | " + J::Str(ai, "unavailableReason"));
+            if (J::Str(ai, "unavailableReason") != "") sb->Append(" | " + I18n::Engine(J::Str(ai, "unavailableReason")));
             sb->AppendLine();
-            sb->AppendLine("AI assessments are estimates, not guaranteed predictions of profitable trades.");
+            sb->AppendLine(Tr("AI assessments are estimates, not guaranteed predictions of profitable trades."));
         }
         interp_->Text = sb->ToString();
         timeline_->Rows->Clear();
@@ -176,7 +179,8 @@ private:
             JObj^ t = J::Obj(o);
             Int64 mono = J::Int(t, "monoUs");
             if (t0 == 0 && mono > 0) t0 = mono;
-            timeline_->Rows->Add(gcnew array<Object^>{J::Str(t, "stage"), J::Time(J::Int(t, "atMs")), (mono > 0 && t0 > 0) ? J::Fmt((mono - t0) / 1000.0, 2) : "", J::Str(t, "detail")});
+            timeline_->Rows->Add(gcnew array<Object^>{I18n::Engine(J::Str(t, "stage")), J::Time(J::Int(t, "atMs")), (mono > 0 && t0 > 0) ? J::Fmt((mono - t0) / 1000.0, 2) : "",
+                                                       I18n::Engine(J::Str(t, "detail"))});
         }
         commands_->Rows->Clear();
         for each (Object^ o in J::Arr(r, "commands")) {
@@ -185,9 +189,9 @@ private:
             for each (Object^ e in J::Arr(c, "events")) {
                 JObj^ ev = J::Obj(e);
                 String^ reason = J::Str(J::Obj(ev, "detail"), "reason");
-                hist += J::Str(ev, "to") + (reason != "" ? " (" + reason + ")" : "") + " > ";
+                hist += I18n::Engine(J::Str(ev, "to")) + (reason != "" ? " (" + I18n::Engine(reason) + ")" : "") + " > ";
             }
-            commands_->Rows->Add(gcnew array<Object^>{(J::Int(c, "child") + 1).ToString(), J::Str(c, "state"), J::Str(c, "action"),
+            commands_->Rows->Add(gcnew array<Object^>{(J::Int(c, "child") + 1).ToString(), I18n::Engine(J::Str(c, "state")), J::Str(c, "action"),
                                                        J::Fmt(J::Num(c, "volume"), 2) + " / " + J::Fmt(J::Num(c, "filledVolume"), 2), J::Str(c, "orderTicket"), hist});
         }
     }
@@ -198,7 +202,7 @@ public:
     WhatsChangedForm(array<Object^>^ entries, EngineClient^ client, bool all) {
         entries_ = entries;
         client_ = client;
-        Text = "What's changed";
+        Text = Tr("What's changed");
         AutoScaleMode = Windows::Forms::AutoScaleMode::Dpi;
         StartPosition = FormStartPosition::CenterParent;
         Size = Drawing::Size(1000, 680);
@@ -209,13 +213,13 @@ public:
         split->SplitterDistance = 180;
         list_ = gcnew NeoListBox();
         list_->Dock = DockStyle::Fill;
-        list_->AccessibleName = "Update history";
+        list_->AccessibleName = Tr("Update history");
         for each (Object^ o in entries) {
             JObj^ e = J::Obj(o);
-            list_->Items->Add(J::Time(J::Int(e, "at")) + "   " + J::Str(e, "component") + "   " + J::Str(e, "from") + " -> " + J::Str(e, "to") + "   [" + J::Str(e, "state") + "]" +
-                              (J::Bool(e, "restartRequired") ? "   restart required" : ""));
+            list_->Items->Add(J::Time(J::Int(e, "at")) + "   " + J::Str(e, "component") + "   " + J::Str(e, "from") + " -> " + J::Str(e, "to") + "   [" + I18n::Engine(J::Str(e, "state")) + "]" +
+                              (J::Bool(e, "restartRequired") ? Tr("   restart required") : ""));
         }
-        if (entries->Length == 0) list_->Items->Add("No updates or parser activations recorded yet.");
+        if (entries->Length == 0) list_->Items->Add(Tr("No updates or parser activations recorded yet."));
         list_->SelectedIndexChanged += gcnew EventHandler(this, &WhatsChangedForm::OnSelect);
         split->Panel1->Controls->Add(list_);
         FlowLayoutPanel^ s = L::Stack();
@@ -224,25 +228,25 @@ public:
         changes_ = gcnew BufferedGrid();
         changes_->Width = 920;
         changes_->Height = 170;
-        changes_->AddCol("kind", "Type", 90);
-        changes_->AddCol("fix", "Fix / feature", 220);
-        changes_->AddCol("before", "Before", 200);
-        changes_->AddCol("after", "After", 200);
-        DataGridViewTextBoxColumn^ im = changes_->AddCol("impact", "Impact", 200);
+        changes_->AddCol("kind", Tr("Type"), 90);
+        changes_->AddCol("fix", Tr("Fix / feature"), 220);
+        changes_->AddCol("before", Tr("Before"), 200);
+        changes_->AddCol("after", Tr("After"), 200);
+        DataGridViewTextBoxColumn^ im = changes_->AddCol("impact", Tr("Impact"), 200);
         im->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
         s->Controls->Add(changes_);
-        s->Controls->Add(L::Text("Actual parser output on saved samples (before -> after)", "h2"));
+        s->Controls->Add(L::Text(Tr("Actual parser output on saved samples (before -> after)"), "h2"));
         diffs_ = gcnew BufferedGrid();
         diffs_->Width = 920;
         diffs_->Height = 170;
-        diffs_->AddCol("sample", "Sample", 260);
-        diffs_->AddCol("changed", "Changed fields", 150);
-        diffs_->AddCol("before", "Before", 250);
-        DataGridViewTextBoxColumn^ af = diffs_->AddCol("after", "After", 250);
+        diffs_->AddCol("sample", Tr("Sample"), 260);
+        diffs_->AddCol("changed", Tr("Changed fields"), 150);
+        diffs_->AddCol("before", Tr("Before"), 250);
+        DataGridViewTextBoxColumn^ af = diffs_->AddCol("after", Tr("After"), 250);
         af->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
         s->Controls->Add(diffs_);
-        s->Controls->Add(L::Wrap("Descriptions come from signed release metadata only; nothing is inferred from binary hashes. A failed update is labeled failed and "
-                                 "its fixes are never shown as installed.",
+        s->Controls->Add(L::Wrap(Tr("Descriptions come from signed release metadata only; nothing is inferred from binary hashes. A failed update is labeled failed and "
+                                 "its fixes are never shown as installed."),
                                  "muted", 920));
         split->Panel2->Controls->Add(s);
         Controls->Add(split);
@@ -266,12 +270,13 @@ private:
         JObj^ n = J::Obj(e, "notes");
         String^ state = J::Str(e, "state");
         JObj^ fx = J::Obj(n, "fixtures");
-        summary_->Text = "Component: " + J::Str(e, "component") + "\nInstalled version -> Active version: " + (J::Str(e, "from") == "" ? "(none)" : J::Str(e, "from")) + " -> " +
-                         J::Str(e, "to") + "\nState: " + state + (state == "failed" ? "  -  the previous version remains active; these changes are NOT installed" : "") +
-                         "\nActivation time: " + J::Time(J::Int(e, "at")) + "   Restart needed: " + (J::Bool(e, "restartRequired") ? "yes" : "no") +
-                         "   Rollback available: " + (J::Bool(n, "rollbackAvailable", state == "activated") ? "yes" : "no") +
-                         (fx != nullptr ? "\nFixtures: " + J::Str(fx, "passed") + " passed, " + J::Str(fx, "failed") + " failed" : "") +
-                         (J::Str(n, "error") != "" ? "\nError: " + J::Str(n, "error") : "");
+        summary_->Text = I18n::F("Component: {0}\nInstalled version -> Active version: {1} -> {2}", J::Str(e, "component"), J::Str(e, "from") == "" ? Tr("(none)") : J::Str(e, "from"),
+                                 J::Str(e, "to")) +
+                         "\n" + I18n::F("State: {0}", I18n::Engine(state)) + (state == "failed" ? Tr("  -  the previous version remains active; these changes are NOT installed") : "") + "\n" +
+                         I18n::F("Activation time: {0}   Restart needed: {1}   Rollback available: {2}", J::Time(J::Int(e, "at")), J::Bool(e, "restartRequired") ? Tr("yes") : Tr("no"),
+                                 J::Bool(n, "rollbackAvailable", state == "activated") ? Tr("yes") : Tr("no")) +
+                         (fx != nullptr ? "\n" + I18n::F("Fixtures: {0} passed, {1} failed", J::Str(fx, "passed"), J::Str(fx, "failed")) : "") +
+                         (J::Str(n, "error") != "" ? "\n" + Tr("Error: ") + I18n::Engine(J::Str(n, "error")) : "");
         changes_->Rows->Clear();
         if (state != "failed") {
             for each (Object^ o in J::Arr(n, "changelog")) {
