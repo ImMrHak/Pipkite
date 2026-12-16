@@ -20,7 +20,7 @@ public:
         client_ = client;
         chatId_ = chatId;
         labels_ = gcnew List<Object^>();
-        Text = "Find the signal format";
+        Text = Tr("Find the signal format");
         AutoScaleMode = Windows::Forms::AutoScaleMode::Dpi;
         StartPosition = FormStartPosition::CenterParent;
         Size = Drawing::Size(1060, 860);
@@ -28,14 +28,14 @@ public:
         Font = Theme::Body;
         ShowInTaskbar = false;
         FlowLayoutPanel^ s = L::Stack();
-        s->Controls->Add(L::Text("How Pipkite reads " + title, "h2"));
-        status_ = L::Wrap("Reading the channel's recent messages...", "muted", 980);
+        s->Controls->Add(L::Text(I18n::F("How Pipkite reads {0}", title), "h2"));
+        status_ = L::Wrap(Tr("Reading the channel's recent messages..."), "muted", 980);
         s->Controls->Add(status_);
 
         // 1. the user's own example, read by every format
-        s->Controls->Add(L::Text("Your example", "h2"));
-        s->Controls->Add(L::Wrap("Paste a signal from this channel exactly as it was posted, then press Check example. Every format shows what it reads "
-                                 "from it. Only a row marked Signal can ever be copied.",
+        s->Controls->Add(L::Text(Tr("Your example"), "h2"));
+        s->Controls->Add(L::Wrap(Tr("Paste a signal from this channel exactly as it was posted, then press Check example. Every format shows what it reads "
+                                 "from it. Only a row marked Signal can ever be copied."),
                                  "muted", 980));
         example_ = gcnew TextBox();
         example_->Multiline = true;
@@ -43,73 +43,74 @@ public:
         example_->Width = 980;
         example_->Height = 120;
         example_->Font = Theme::Mono;
-        example_->AccessibleName = "Example message";
+        example_->AccessibleName = Tr("Example message");
         example_->TextChanged += gcnew EventHandler(this, &FormatDialog::OnExampleChanged);
         s->Controls->Add(example_);
-        Button^ check = L::Btn("Check example", "accent", "Show what every format reads from your example. Nothing is saved or traded.");
+        Button^ check = L::Btn(Tr("Check example"), "accent", Tr("Show what every format reads from your example. Nothing is saved or traded."));
         check->Click += gcnew EventHandler(this, &FormatDialog::OnCheck);
         s->Controls->Add(L::Row(check));
-        exampleGrid_ = NewGrid("format", "Format", 230, 170, "Paste an example and press Check example.", "What each format reads from your example");
+        exampleGrid_ = NewGrid("format", Tr("Format"), 230, 170, Tr("Paste an example and press Check example."), Tr("What each format reads from your example"));
         exampleGrid_->SelectionChanged += gcnew EventHandler(this, &FormatDialog::OnExampleRowSelected);
         s->Controls->Add(exampleGrid_);
         use_ = UseButton();
         s->Controls->Add(L::Row(use_));
 
         // 2. teach, on the same example
-        s->Controls->Add(L::Text("None reads it right? Teach Pipkite", "h2"));
-        s->Controls->Add(L::Wrap("In your example above, select each part and press its button: the symbol, the Buy or Sell word, the entry, the SL "
-                                 "and every TP. Then test it on the recent messages before using it.",
+        s->Controls->Add(L::Text(Tr("None reads it right? Teach Pipkite"), "h2"));
+        s->Controls->Add(L::Wrap(Tr("In your example above, select each part and press its button: the symbol, the Buy or Sell word, the entry, the SL "
+                                 "and every TP. Then test it on the recent messages before using it."),
                                  "muted", 980));
         FlowLayoutPanel^ fields = L::Row();
         for each (String^ f in gcnew array<String^>{"Symbol", "Buy", "Sell", "Entry", "SL", "TP"}) {
-            Button^ b = L::Btn(f, nullptr, "Mark the selected text as the " + f + (f == "TP" ? " (once per target)" : ""));
+            // the name is the field the engine learns; only the text is translated
+            Button^ b = L::Btn(Tr(f), nullptr, I18n::F("Mark the selected text as the {0}", Tr(f)) + (f == "TP" ? Tr(" (once per target)") : ""));
             b->Name = f->ToLowerInvariant();
             b->Click += gcnew EventHandler(this, &FormatDialog::OnMark);
             fields->Controls->Add(b);
         }
         canonical_ = L::Box(110);
-        canonical_->AccessibleName = "Symbol means";
-        L::Tip(canonical_, "The symbol name Pipkite uses for what you marked, e.g. XAUUSD for GOLD. Leave empty to use the marked text.");
-        fields->Controls->Add(L::Text("Symbol means:"));
+        canonical_->AccessibleName = Tr("Symbol means");
+        L::Tip(canonical_, Tr("The symbol name Pipkite uses for what you marked, e.g. XAUUSD for GOLD. Leave empty to use the marked text."));
+        fields->Controls->Add(L::Text(Tr("Symbol means:")));
         fields->Controls->Add(canonical_);
         s->Controls->Add(fields);
-        marks_ = L::Wrap("Nothing marked yet.", "muted", 980);
+        marks_ = L::Wrap(Tr("Nothing marked yet."), "muted", 980);
         s->Controls->Add(marks_);
-        Button^ test = L::Btn("Test on recent messages", nullptr, "Build a format from your marks and show what it reads. Nothing is saved yet.");
+        Button^ test = L::Btn(Tr("Test on recent messages"), nullptr, Tr("Build a format from your marks and show what it reads. Nothing is saved yet."));
         test->Click += gcnew EventHandler(this, &FormatDialog::OnTest);
-        Button^ clear = L::Btn("Clear marks");
+        Button^ clear = L::Btn(Tr("Clear marks"));
         clear->Click += gcnew EventHandler(this, &FormatDialog::OnClearMarks);
         s->Controls->Add(L::Row(test, clear));
-        s->Controls->Add(L::Wrap("Or let the AI suggest a format: it reads your example and the recent messages (links, @names, phone numbers and emails "
+        s->Controls->Add(L::Wrap(Tr("Or let the AI suggest a format: it reads your example and the recent messages (links, @names, phone numbers and emails "
                                  "removed) and suggests words to add. You then check what that format reads, like a taught one. The AI never places or "
-                                 "decides a trade.",
+                                 "decides a trade."),
                                  "muted", 980));
-        askAi_ = L::Btn("Ask AI for a format", nullptr,
-                        "Ask the AI chosen in Settings (Pipkite's, or your own key) to suggest a format for this channel. Nothing is saved yet.");
+        askAi_ = L::Btn(Tr("Ask AI for a format"), nullptr,
+                        Tr("Ask the AI chosen in Settings (Pipkite's, or your own key) to suggest a format for this channel. Nothing is saved yet."));
         askAi_->Click += gcnew EventHandler(this, &FormatDialog::OnAskAi);
         s->Controls->Add(L::Row(askAi_));
 
         // 3. the channel's recent messages, read by one format at a time
-        s->Controls->Add(L::Text("Recent messages in the channel", "h2"));
+        s->Controls->Add(L::Text(Tr("Recent messages in the channel"), "h2"));
         formats_ = L::Combo(660, gcnew array<String^>{});
         formats_->DropDownStyle = ComboBoxStyle::DropDownList;
-        formats_->AccessibleName = "Format";
+        formats_->AccessibleName = Tr("Format");
         formats_->SelectedIndexChanged += gcnew EventHandler(this, &FormatDialog::OnFormatChanged);
-        s->Controls->Add(L::Row(L::Text("Format:"), formats_));
-        recentGrid_ = NewGrid("message", "Message", 250, 250, "No recent text messages (Telegram not signed in, or nothing posted yet).",
-                              "What the format reads in each recent message");
+        s->Controls->Add(L::Row(L::Text(Tr("Format:")), formats_));
+        recentGrid_ = NewGrid("message", Tr("Message"), 250, 250, Tr("No recent text messages (Telegram not signed in, or nothing posted yet)."),
+                              Tr("What the format reads in each recent message"));
         recentGrid_->SelectionChanged += gcnew EventHandler(this, &FormatDialog::OnRecentRowSelected);
         s->Controls->Add(recentGrid_);
-        s->Controls->Add(L::Wrap("Click a message to copy it into Your example.", "muted", 980));
+        s->Controls->Add(L::Wrap(Tr("Click a message to copy it into Your example."), "muted", 980));
         use2_ = UseButton();
-        Button^ close = L::Btn("Close");
+        Button^ close = L::Btn(Tr("Close"));
         close->DialogResult = Windows::Forms::DialogResult::Cancel;
-        share_ = L::Check("Offer this format to other Pipkite users of this channel");
-        L::Tip(share_, "When you use a taught, AI or shared format, offer it to others who copy this channel: the format and examples with links, @names, "
-                       "phone numbers and emails removed. They still check it on their own messages before using it.");
+        share_ = L::Check(Tr("Offer this format to other Pipkite users of this channel"));
+        L::Tip(share_, Tr("When you use a taught, AI or shared format, offer it to others who copy this channel: the format and examples with links, @names, "
+                       "phone numbers and emails removed. They still check it on their own messages before using it."));
         s->Controls->Add(L::Row(use2_, close, share_));
-        s->Controls->Add(L::Wrap("After you pick a format, this channel's signals are shown in History but not copied until you press Start copying in "
-                                 "Signal rules.",
+        s->Controls->Add(L::Wrap(Tr("After you pick a format, this channel's signals are shown in History but not copied until you press Start copying in "
+                                 "Signal rules."),
                                  "muted", 980));
         Controls->Add(s);
         CancelButton = close;
@@ -150,13 +151,13 @@ private:
         g->Width = 980;
         g->Height = height;
         g->AddCol(firstName, firstHeader, firstWidth);
-        g->AddCol("read", "Read as", 80);
-        g->AddCol("symbol", "Symbol", 80);
-        g->AddCol("side", "Side", 55);
-        g->AddCol("entry", "Entry", 120);
+        g->AddCol("read", Tr("Read as"), 80);
+        g->AddCol("symbol", Tr("Symbol"), 80);
+        g->AddCol("side", Tr("Side"), 55);
+        g->AddCol("entry", Tr("Entry"), 120);
         g->AddCol("sl", "SL", 80);
         g->AddCol("tp", "TPs", 150);
-        DataGridViewTextBoxColumn^ note = g->AddCol("note", "Note", 200);
+        DataGridViewTextBoxColumn^ note = g->AddCol("note", Tr("Note"), 200);
         note->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
         g->EmptyText = empty;
         g->AccessibleName = accessible;
@@ -164,8 +165,8 @@ private:
     }
 
     Button^ UseButton() {
-        Button^ b = L::Btn("Use this format", "accent",
-                           "Read this channel with the selected format from now on. Only messages read as Signal are ever copied; Review and Ignored never trade.");
+        Button^ b = L::Btn(Tr("Use this format"), "accent",
+                           Tr("Read this channel with the selected format from now on. Only messages read as Signal are ever copied; Review and Ignored never trade."));
         b->Enabled = false;
         b->Click += gcnew EventHandler(this, &FormatDialog::OnUse);
         return b;
@@ -191,10 +192,10 @@ private:
 
     void OnCheck(Object^, EventArgs^) {
         if (example_->Text->Trim() == "") {
-            status_->Text = "Paste an example signal first.";
+            status_->Text = Tr("Paste an example signal first.");
             return;
         }
-        status_->Text = "Checking your example with every format...";
+        status_->Text = Tr("Checking your example with every format...");
         Detect(nullptr, nullptr);
     }
 
@@ -202,7 +203,7 @@ private:
 
     void OnDetected(bool ok, Object^ result, String^ error) {
         if (!ok) {
-            status_->Text = "Couldn't check the format: " + error;
+            status_->Text = Tr("Couldn't check the format: ") + I18n::Engine(error);
             return;
         }
         JObj^ r = J::Obj(result);
@@ -224,8 +225,8 @@ private:
             int signals = 0;
             for (int i = RecentStart(); i < rows->Length; ++i)
                 if (J::Str(J::Obj(rows[i]), "outcome") == "signal") ++signals;
-            String^ name = J::Str(c, "name") + (J::Str(c, "id") == current_ ? " (in use)" : "");
-            formats_->Items->Add(name + " - " + signals + " of " + recent + " recent messages read as signals");
+            String^ name = J::Str(c, "name") + (J::Str(c, "id") == current_ ? Tr(" (in use)") : "");
+            formats_->Items->Add(name + " - " + I18n::F("{0} of {1} recent messages read as signals", signals, recent));
             if (hasExample_ && rows->Length > 0) AddRow(exampleGrid_, name, J::Obj(rows[0]), nullptr);
         }
         exampleGrid_->ClearSelection();
@@ -234,18 +235,19 @@ private:
 
         if (taught_ != nullptr)
         {
-            String^ which = taughtLabels_ == nullptr ? "The AI's format" : "Your taught format";
-            status_->Text = which + ", on your example and " + recent + " recent messages. If every Signal row is right, press Use this format.";
+            status_->Text = taughtLabels_ == nullptr
+                                ? I18n::F("The AI's format, on your example and {0} recent messages. If every Signal row is right, press Use this format.", recent)
+                                : I18n::F("Your taught format, on your example and {0} recent messages. If every Signal row is right, press Use this format.", recent);
         }
         else if (hasExample_)
-            status_->Text = "Every format on your example (top) and on " + recent + " recent messages (bottom). Pick the one that reads them right.";
+            status_->Text = I18n::F("Every format on your example (top) and on {0} recent messages (bottom). Pick the one that reads them right.", recent);
         else if (pendingExample_ != nullptr)
-            status_->Text = "Your example is empty or too long to check (over 1200 bytes).";
+            status_->Text = Tr("Your example is empty or too long to check (over 1200 bytes).");
         else if (recent == 0)
-            status_->Text = "No recent text messages were found. Paste an example under Your example and press Check example.";
+            status_->Text = Tr("No recent text messages were found. Paste an example under Your example and press Check example.");
         else
-            status_->Text = "Tried every format on " + recent + " recent messages, best match first. Paste one of your signals under Your example to "
-                            "check it too.";
+            status_->Text = I18n::F("Tried every format on {0} recent messages, best match first. Paste one of your signals under Your example to "
+                                    "check it too.", recent);
         if (formats_->Items->Count > 0) formats_->SelectedIndex = 0;
         else OnFormatChanged(nullptr, nullptr);
     }
@@ -271,14 +273,14 @@ private:
             double lo = J::Num(row, "entryLow"), hi = J::Num(row, "entryHigh");
             entry = lo == hi ? J::Fmt(lo) : J::Fmt(lo) + " - " + J::Fmt(hi);
         } else if (signal) {
-            entry = "market";
+            entry = Tr("market");
         }
         StringBuilder^ tps = gcnew StringBuilder();
         for each (Object^ tp in J::Arr(row, "takeProfits")) tps->Append((tps->Length > 0 ? ", " : "") + J::Fmt(Convert::ToDouble(tp)));
         const bool priceWarning = signal && J::Bool(row, "priceWarning");
-        int idx = g->Rows->Add(gcnew array<Object^>{first, priceWarning ? "Check price" : signal ? "Signal" : outcome == "review" ? "Review" : "Ignored", signal ? J::Str(row, "symbol") : "",
+        int idx = g->Rows->Add(gcnew array<Object^>{first, priceWarning ? Tr("Check price") : signal ? Tr("Signal") : outcome == "review" ? Tr("Review") : Tr("Ignored"), signal ? J::Str(row, "symbol") : "",
                                                     signal ? J::Str(row, "side") : "", entry, J::Has(row, "stopLoss") && signal ? J::Fmt(J::Num(row, "stopLoss")) : "",
-                                                    signal ? tps->ToString() : "", J::Str(row, "reason")});
+                                                    signal ? tps->ToString() : "", I18n::Engine(J::Str(row, "reason"))});
         g->Rows[idx]->Tag = tag;
         g->Rows[idx]->DefaultCellStyle->ForeColor = priceWarning ? Theme::Warning : signal ? Theme::Success : outcome == "review" ? Theme::Warning : Theme::TextMuted;
     }
@@ -332,7 +334,7 @@ private:
             // saved as this channel's own parser; the tested example (taught) or a message it reads becomes its test message
             String^ sample = taught_ != nullptr && taughtLabels_ != nullptr ? taughtSample_ : SignalText(c);
             if (sample == nullptr) {
-                status_->Text = "This format reads none of the messages as a complete signal at a believable price, so it can't be used.";
+                status_->Text = Tr("This format reads none of the messages as a complete signal at a believable price, so it can't be used.");
                 return;
             }
             if (taught_ != nullptr) p["template"] = taught_;
@@ -357,7 +359,7 @@ private:
         if (!ok) {
             use_->Enabled = true;
             use2_->Enabled = true;
-            status_->Text = "Not saved: " + error;
+            status_->Text = Tr("Not saved: ") + I18n::Engine(error);
             return;
         }
         DialogResult = Windows::Forms::DialogResult::OK;
@@ -370,15 +372,16 @@ private:
 
     void OnClearMarks(Object^, EventArgs^) {
         labels_->Clear();
-        marks_->Text = "Nothing marked yet.";
+        marks_->Text = Tr("Nothing marked yet.");
     }
 
     void OnMark(Object^ sender, EventArgs^) {
         String^ field = safe_cast<Control^>(sender)->Name;
+        String^ label = safe_cast<Control^>(sender)->Text;
         String^ text = example_->Text;
         int start = example_->SelectionStart, length = example_->SelectionLength;
         if (length == 0) {
-            marks_->Text = "Select the " + field + " in Your example first, then press its button.";
+            marks_->Text = I18n::F("Select the {0} in Your example first, then press its button.", label);
             return;
         }
         JObj^ l = J::New();
@@ -391,14 +394,14 @@ private:
             shown += " = " + canonical_->Text->Trim()->ToUpperInvariant();
         }
         labels_->Add(l);
-        if (labels_->Count == 1) marks_->Text = "Marked: ";
+        if (labels_->Count == 1) marks_->Text = Tr("Marked: ");
         else marks_->Text += "  ·  ";
-        marks_->Text += field->ToUpperInvariant() + " " + shown;
+        marks_->Text += label->ToUpper() + " " + shown;
     }
 
     void OnTest(Object^, EventArgs^) {
         if (example_->Text->Trim() == "" || labels_->Count == 0) {
-            marks_->Text = "Put a signal in Your example and mark at least one part of it first.";
+            marks_->Text = Tr("Put a signal in Your example and mark at least one part of it first.");
             return;
         }
         JObj^ p = J::New();
@@ -407,7 +410,7 @@ private:
         p["labels"] = labels_->ToArray();
         pendingSample_ = example_->Text;
         pendingLabels_ = labels_->ToArray();
-        status_->Text = "Building a format from your marks...";
+        status_->Text = Tr("Building a format from your marks...");
         client_->Call("parser.learn", p, gcnew ResponseHandler(this, &FormatDialog::OnLearned));
     }
 
@@ -416,25 +419,25 @@ private:
         p["chatId"] = chatId_;
         if (example_->Text->Trim() != "") p["example"] = example_->Text;
         askAi_->Enabled = false;
-        status_->Text = "Asking the AI for a format. This can take up to a minute...";
+        status_->Text = Tr("Asking the AI for a format. This can take up to a minute...");
         client_->Call("ai.suggestFormat", p, gcnew ResponseHandler(this, &FormatDialog::OnAiSuggested));
     }
 
     void OnAiSuggested(bool ok, Object^ result, String^ error) {
         askAi_->Enabled = true;
         if (!ok) {
-            status_->Text = "The AI couldn't help: " + error;
+            status_->Text = Tr("The AI couldn't help: ") + I18n::Engine(error);
             return;
         }
         JObj^ r = J::Obj(result);
         StringBuilder^ notes = gcnew StringBuilder();
-        if (J::Str(r, "explanation") != "") notes->Append("The AI (" + J::Str(r, "via") + ") says: " + J::Str(r, "explanation") + " ");
+        if (J::Str(r, "explanation") != "") notes->Append(I18n::F("The AI ({0}) says: {1}", J::Str(r, "via"), J::Str(r, "explanation")) + " ");
         for each (Object^ o in J::Arr(r, "added")) notes->Append(o->ToString() + ". ");
-        marks_->Text = notes->Length > 0 ? notes->ToString() : "The AI suggested no changes: the shipped formats already know this channel's words.";
+        marks_->Text = notes->Length > 0 ? notes->ToString() : Tr("The AI suggested no changes: the shipped formats already know this channel's words.");
         pendingLabels_ = nullptr;
         pendingSample_ = nullptr;
-        status_->Text = "Testing the AI's format...";
-        Detect(J::Obj(r, "template"), "AI suggestion");
+        status_->Text = Tr("Testing the AI's format...");
+        Detect(J::Obj(r, "template"), Tr("AI suggestion"));
     }
 
     void OnSettings(bool ok, Object^ result, String^) {
@@ -451,7 +454,7 @@ private:
 
     void OnLearned(bool ok, Object^ result, String^ error) {
         if (!ok) {
-            status_->Text = "Couldn't learn from the marks: " + error;
+            status_->Text = Tr("Couldn't learn from the marks: ") + I18n::Engine(error);
             return;
         }
         JObj^ r = J::Obj(result);
@@ -459,8 +462,8 @@ private:
         for each (Object^ o in J::Arr(r, "learned")) notes->Append(o->ToString() + ". ");
         for each (Object^ o in J::Arr(r, "warnings")) notes->Append(o->ToString() + ". ");
         if (notes->Length > 0) marks_->Text = notes->ToString();
-        status_->Text = "Testing your format...";
-        Detect(J::Obj(r, "template"), "Your taught format");
+        status_->Text = Tr("Testing your format...");
+        Detect(J::Obj(r, "template"), Tr("Your taught format"));
     }
 };
 

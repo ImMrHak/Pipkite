@@ -47,6 +47,18 @@
     <ClInclude Include="HistoryPage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="I18n.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Lang\de.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Lang\es.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Lang\fr.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Json.h">
       <Filter>Header Files</Filter>
     </ClInclude>

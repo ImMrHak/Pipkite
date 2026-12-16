@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Pipkite's window now speaks French, Spanish and German.** It follows your Windows language; change it in
+  Settings > Language.
+
 ## 1.1.2
 
 - **Security fixes from a reported audit.** Text from a channel, or a malformed reply from the AI review or the

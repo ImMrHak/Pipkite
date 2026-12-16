@@ -20,41 +20,41 @@ public:
         // Telegram authentication
         TableLayoutPanel^ auth = L::Form2();
         authState_ = gcnew Badge();
-        L::AddField(auth, "Status", authState_);
+        L::AddField(auth, Tr("Status"), authState_);
         apiId_ = L::Box(160);
-        L::AddField(auth, "API ID", apiId_, "Your Telegram api_id from my.telegram.org. Stored encrypted (DPAPI) and never logged.");
+        L::AddField(auth, Tr("API ID"), apiId_, Tr("Your Telegram api_id from my.telegram.org. Stored encrypted (DPAPI) and never logged."));
         apiHash_ = L::Box(300);
         apiHash_->UseSystemPasswordChar = true;
-        L::AddField(auth, "API hash", apiHash_, "Your Telegram api_hash from my.telegram.org. Stored encrypted (DPAPI) and never logged.");
-        saveCred_ = L::Btn("Save credentials", "accent", "Store your Telegram api_id and api_hash (from my.telegram.org). They are DPAPI-encrypted and never logged.");
+        L::AddField(auth, Tr("API hash"), apiHash_, Tr("Your Telegram api_hash from my.telegram.org. Stored encrypted (DPAPI) and never logged."));
+        saveCred_ = L::Btn(Tr("Save credentials"), "accent", Tr("Store your Telegram api_id and api_hash (from my.telegram.org). They are DPAPI-encrypted and never logged."));
         saveCred_->Click += gcnew EventHandler(this, &SourcesPage::OnSaveCredentials);
         L::AddField(auth, "", saveCred_);
         phone_ = L::Box(200);
-        Button^ sendPhone = L::Btn("Send code", nullptr, "Ask Telegram to send a login code to this phone number.");
+        Button^ sendPhone = L::Btn(Tr("Send code"), nullptr, Tr("Ask Telegram to send a login code to this phone number."));
         sendPhone->Click += gcnew EventHandler(this, &SourcesPage::OnPhone);
         phoneRow_ = L::Row(phone_, sendPhone);
-        L::AddField(auth, "Phone number", phoneRow_);
+        L::AddField(auth, Tr("Phone number"), phoneRow_);
         code_ = L::Box(120);
-        Button^ sendCode = L::Btn("Submit code", nullptr, "Send the login code you received in Telegram.");
+        Button^ sendCode = L::Btn(Tr("Submit code"), nullptr, Tr("Send the login code you received in Telegram."));
         sendCode->Click += gcnew EventHandler(this, &SourcesPage::OnCode);
         codeRow_ = L::Row(code_, sendCode);
-        L::AddField(auth, "Login code", codeRow_);
+        L::AddField(auth, Tr("Login code"), codeRow_);
         password_ = L::Box(200);
         password_->UseSystemPasswordChar = true;
-        Button^ sendPwd = L::Btn("Submit password", nullptr, "Send your Telegram two-step verification password, if you have one.");
+        Button^ sendPwd = L::Btn(Tr("Submit password"), nullptr, Tr("Send your Telegram two-step verification password, if you have one."));
         sendPwd->Click += gcnew EventHandler(this, &SourcesPage::OnPassword);
         passwordRow_ = L::Row(password_, sendPwd);
-        L::AddField(auth, "Two-step verification", passwordRow_);
-        logout_ = L::Btn("Log out", nullptr, "Sign out of Telegram in Pipkite. Your chats and sources are kept.");
+        L::AddField(auth, Tr("Two-step verification"), passwordRow_);
+        logout_ = L::Btn(Tr("Log out"), nullptr, Tr("Sign out of Telegram in Pipkite. Your chats and sources are kept."));
         logout_->Click += gcnew EventHandler(this, &SourcesPage::OnLogout);
-        Button^ del = L::Btn("Delete local Telegram data", "danger", "Remove the local Telegram session and cache. You will sign in again next time. Trade history is not touched.");
+        Button^ del = L::Btn(Tr("Delete local Telegram data"), "danger", Tr("Remove the local Telegram session and cache. You will sign in again next time. Trade history is not touched."));
         del->Click += gcnew EventHandler(this, &SourcesPage::OnDeleteSession);
         auth->Controls->Add(gcnew Label());
         auth->Controls->Add(L::Row(logout_, del));
         authHint_ = L::Wrap("", "muted", 760);
         auth->Controls->Add(gcnew Label());
         auth->Controls->Add(authHint_);
-        stack->Controls->Add(L::Group("Telegram account", auth));
+        stack->Controls->Add(L::Group(Tr("Telegram account"), auth));
 
         // chats: tick to copy (added as a source immediately; untick to stop)
         FlowLayoutPanel^ chatsPanel = gcnew FlowLayoutPanel();
@@ -62,21 +62,21 @@ public:
         chatsPanel->AutoSize = true;
         search_ = L::Box(300);
         search_->TextChanged += gcnew EventHandler(this, &SourcesPage::OnSearch);
-        Button^ refresh = L::Btn("Refresh chats", nullptr, "Reload the list of Telegram chats your account can read.");
+        Button^ refresh = L::Btn(Tr("Refresh chats"), nullptr, Tr("Reload the list of Telegram chats your account can read."));
         refresh->Click += gcnew EventHandler(this, &SourcesPage::OnRefreshChats);
-        chatsPanel->Controls->Add(L::Row(L::Text("Search"), search_, refresh));
+        chatsPanel->Controls->Add(L::Row(L::Text(Tr("Search")), search_, refresh));
         chats_ = gcnew BufferedGrid();
         chats_->ReadOnly = false;
         chats_->AllowUserToAddRows = false;
         chats_->Width = 900;
         chats_->Height = 320;
-        chats_->AddCheckCol("pick", "Copy", 60);
-        chats_->AddCol("title", "Chat", 500)->ReadOnly = true;
-        chats_->AddCol("type", "Type", 160)->ReadOnly = true;
-        DataGridViewTextBoxColumn^ chatIdCol = chats_->AddCol("chatId", "Chat ID", 170);
+        chats_->AddCheckCol("pick", Tr("Copy"), 60);
+        chats_->AddCol("title", Tr("Chat"), 500)->ReadOnly = true;
+        chats_->AddCol("type", Tr("Type"), 160)->ReadOnly = true;
+        DataGridViewTextBoxColumn^ chatIdCol = chats_->AddCol("chatId", Tr("Chat ID"), 170);
         chatIdCol->ReadOnly = true;
         chatIdCol->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
-        chats_->AccessibleName = "Telegram chats";
+        chats_->AccessibleName = Tr("Telegram chats");
         chats_->CurrentCellDirtyStateChanged += gcnew EventHandler(this, &SourcesPage::OnChatDirty);  // commit the tick immediately
         chats_->CellValueChanged += gcnew DataGridViewCellEventHandler(this, &SourcesPage::OnChatPickChanged);
         chatsPanel->Controls->Add(chats_);
@@ -85,9 +85,9 @@ public:
         check_ = gcnew ChannelCheck(900);  // what Pipkite reads in the chat just ticked
         check_->Changed += gcnew EventHandler(this, &SourcesPage::OnCheckChanged);
         chatsPanel->Controls->Add(check_);
-        stack->Controls->Add(L::Group("Chats to copy", chatsPanel));
+        stack->Controls->Add(L::Group(Tr("Chats to copy"), chatsPanel));
         Controls->Add(stack);
-        Header("Telegram sources", "Sign in and tick the chats you want to copy.", this);
+        Header(Tr("Telegram sources"), Tr("Sign in and tick the chats you want to copy."), this);
     }
 
     virtual void OnActivated() override {
@@ -111,21 +111,21 @@ public:
         if (!Visible) return;
         JObj^ tg = J::Obj(s, "telegram");
         String^ st = J::Str(tg, "state");
-        String^ stText = st == "Ready" ? "Signed in as " + J::Str(tg, "user")
-                         : st == "LibraryMissing" ? "TDLib not installed"
-                         : st == "NotConfigured" ? "Not set up"
-                         : st == "WaitPhone" ? "Enter phone number"
-                         : st == "WaitCode" ? "Enter login code"
-                         : st == "WaitPassword" ? "Enter two-step password"
-                         : st;
+        String^ stText = st == "Ready" ? I18n::F("Signed in as {0}", J::Str(tg, "user"))
+                         : st == "LibraryMissing" ? Tr("TDLib not installed")
+                         : st == "NotConfigured" ? Tr("Not set up")
+                         : st == "WaitPhone" ? Tr("Enter phone number")
+                         : st == "WaitCode" ? Tr("Enter login code")
+                         : st == "WaitPassword" ? Tr("Enter two-step password")
+                         : I18n::Engine(st);
         authState_->Set(stText, st == "Ready" ? Theme::Success : (st == "LibraryMissing" || st == "Error") ? Theme::Danger : Theme::Warning);
         String^ hint;
-        if (st == "LibraryMissing") hint = "Telegram support (tdjson.dll) is missing from the Pipkite folder. Reinstall Pipkite to restore it.";
-        else if (st == "NotConfigured") hint = "Enter your API ID and API hash, then your phone number.";
-        else if (st == "WaitPhone") hint = "Enter your phone number in international format (+...).";
-        else if (st == "WaitCode") hint = "Enter the login code Telegram sent to your app or SMS.";
-        else if (st == "WaitPassword") hint = "Your account has two-step verification: enter your cloud password.";
-        else hint = J::Str(tg, "error");
+        if (st == "LibraryMissing") hint = Tr("Telegram support (tdjson.dll) is missing from the Pipkite folder. Reinstall Pipkite to restore it.");
+        else if (st == "NotConfigured") hint = Tr("Enter your API ID and API hash, then your phone number.");
+        else if (st == "WaitPhone") hint = Tr("Enter your phone number in international format (+...).");
+        else if (st == "WaitCode") hint = Tr("Enter the login code Telegram sent to your app or SMS.");
+        else if (st == "WaitPassword") hint = Tr("Your account has two-step verification: enter your cloud password.");
+        else hint = I18n::Engine(J::Str(tg, "error"));
         if (authHint_->Text != hint) authHint_->Text = hint;
         // only the sign-in step Telegram is waiting for is shown
         const bool ready = st == "Ready";
@@ -180,11 +180,11 @@ private:
         password_->Clear();
     }
     void OnLogout(Object^, EventArgs^) {
-        if (MessageBox::Show(FindForm(), "Log out of Telegram? Trade history is kept.", "Pipkite", MessageBoxButtons::YesNo) == DialogResult::Yes)
+        if (MessageBox::Show(FindForm(), Tr("Log out of Telegram? Trade history is kept."), "Pipkite", MessageBoxButtons::YesNo) == DialogResult::Yes)
             Client->Call("telegram.logout", nullptr, SimpleHandler());
     }
     void OnDeleteSession(Object^, EventArgs^) {
-        if (MessageBox::Show(FindForm(), "Delete the local Telegram session data? You will need to sign in again. Trade history is not affected.", "Pipkite",
+        if (MessageBox::Show(FindForm(), Tr("Delete the local Telegram session data? You will need to sign in again. Trade history is not affected."), "Pipkite",
                              MessageBoxButtons::YesNo, MessageBoxIcon::Warning) == DialogResult::Yes)
             Client->Call("telegram.deleteSession", nullptr, SimpleHandler());
     }
@@ -192,7 +192,7 @@ private:
     void OnSources(bool ok, Object^ result, String^ error) {
         if (!ok) {
             saveState_->ForeColor = Theme::Danger;
-            saveState_->Text = "Could not load your channels: " + error;
+            saveState_->Text = Tr("Could not load your channels: ") + I18n::Engine(error);
             return;
         }
         sources_ = gcnew System::Collections::Generic::List<JObj^>();
@@ -229,10 +229,10 @@ private:
             String^ type = J::Str(c, "type");
             bool picked = HasSource(J::Str(c, "chatId")) || J::Bool(c, "selected");
             int idx = chats_->Rows->Add(gcnew array<Object^>{picked, title,
-                                                             type == "channel" ? "Channel (broadcast)" : type == "supergroup" ? "Group (supergroup)" : "Group", J::Str(c, "chatId")});
+                                                             type == "channel" ? Tr("Channel (broadcast)") : type == "supergroup" ? Tr("Group (supergroup)") : Tr("Group"), J::Str(c, "chatId")});
             chats_->Rows[idx]->Tag = c;
         }
-        chats_->EmptyText = allChats_->Length == 0 ? "No chats yet. Sign in to Telegram above, then refresh." : "No chats match the search.";
+        chats_->EmptyText = allChats_->Length == 0 ? Tr("No chats yet. Sign in to Telegram above, then refresh.") : Tr("No chats match the search.");
         if (chats_->Rows->Count == count && row >= 0 && row < count) {
             chats_->CurrentCell = chats_->Rows[row]->Cells[col];
             if (top >= 0) chats_->FirstDisplayedScrollingRowIndex = top;
@@ -270,7 +270,7 @@ private:
             chats_->Rows[e->RowIndex]->Cells["pick"]->Value = !on;
             loadingChats_ = false;
             saveState_->ForeColor = Theme::Warning;
-            saveState_->Text = "Still loading your channels - tick it again in a moment.";
+            saveState_->Text = Tr("Still loading your channels - tick it again in a moment.");
             return;
         }
         JObj^ p = J::New();
@@ -282,15 +282,15 @@ private:
             p["enabled"] = false;
         }
         if (on) checkChat_ = J::Str(c, "chatId");
-        pendingNote_ = on ? "Added " + J::Str(c, "title") + ". Below: what Pipkite reads in it."
-                          : "Paused " + J::Str(c, "title") + " (its settings are kept; tick it to copy again)";
+        pendingNote_ = on ? I18n::F("Added {0}. Below: what Pipkite reads in it.", J::Str(c, "title"))
+                          : I18n::F("Paused {0} (its settings are kept; tick it to copy again)", J::Str(c, "title"));
         Client->Call(on ? "sources.add" : "source.update", p, gcnew ResponseHandler(this, &SourcesPage::OnSaved));
     }
 
     void OnSaved(bool ok, Object^, String^ error) {
         if (!ok) {
             saveState_->ForeColor = Theme::Danger;
-            saveState_->Text = "Could not save: " + error;
+            saveState_->Text = Tr("Could not save: ") + I18n::Engine(error);
         } else {
             saveState_->ForeColor = Theme::Success;
             saveState_->Text = pendingNote_;
