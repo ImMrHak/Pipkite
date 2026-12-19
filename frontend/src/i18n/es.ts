@@ -8,9 +8,9 @@ const p95 = num(L, BENCH.ownOverheadP95Ms, 1);
 
 export const es: Dict = {
   meta: {
-    homeTitle: 'Copiador gratis de señales de Telegram a MT5 | Pipkite',
+    homeTitle: 'Pipkite: copiador gratis de señales de Telegram a MT5',
     homeDesc:
-      'Copia automáticamente señales de trading de Telegram a MetaTrader 5 en unos 3 ms. App gratis para Windows que lee la mayoría de formatos, con revisión con IA.',
+      'Pipkite es una app gratis para Windows que copia señales de trading de Telegram a MetaTrader 5 en unos 3 ms. Lee la mayoría de formatos, con revisión con IA.',
     downloadTitle: `Descargar Pipkite ${VERSION} – Copiador Telegram MT5 gratis`,
     downloadDesc: `Descarga Pipkite ${VERSION} para Windows 10/11: un copiador gratis de señales de Telegram a MetaTrader 5. Instalador o zip portátil, con SHA-256.`,
     licenseTitle: 'Licencia gratis de Pipkite (sin tarjeta, no caduca)',
@@ -18,7 +18,7 @@ export const es: Dict = {
       'Genera en segundos una clave de licencia gratis de Pipkite. Nunca caduca y desbloquea la revisión con IA, los formatos compartidos, los parsers a medida y las actualizaciones firmadas.',
     guideTitle: 'Cómo copiar señales de Telegram a MT5 automáticamente (2026)',
     guideDesc:
-      'Guía paso a paso para copiar señales de Telegram a MetaTrader 5: conecta Telegram y MT5, elige el formato de cada canal, fija tus reglas de riesgo y prueba seguro.',
+      'Guía paso a paso para copiar señales de Telegram a MetaTrader 5: conecta Telegram y MT5, elige el formato de cada canal, fija tu riesgo y prueba.',
     changelogTitle: `Novedades de Pipkite – Versión ${VERSION}`,
     changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: correcciones de seguridad de una auditoría comunicada en privado.`,
     securityThanksTitle: 'Agradecimientos de seguridad – Quienes hicieron Pipkite más seguro',
@@ -94,7 +94,7 @@ export const es: Dict = {
   hero: {
     badgeNew: 'Nuevo',
     badge: (v: string) => `Ya está aquí la versión ${v}. Gratis para Windows`,
-    title: 'Señales de Telegram en MetaTrader 5 en',
+    title: 'Pipkite copia señales de Telegram a MetaTrader 5 en',
     unit: 'ms',
     lead: 'Pipkite lee los canales que eliges, entiende cada señal, la comprueba con tus reglas y coloca la orden en MT5 antes de que puedas desbloquear el móvil.',
     leadStrong: '100 % gratis.',
@@ -447,7 +447,8 @@ export const es: Dict = {
         id: 'what-is',
         title: '¿Qué es un copiador de Telegram a MT5?',
         html: `<p>Un copiador de Telegram a MT5 es un programa que vigila canales o grupos de Telegram y convierte cada señal de trading en una orden en MetaTrader 5. Una señal como «GOLD BUY 4299–4295, SL 4282, TP 4307» se lee, se extraen el símbolo, la dirección, la entrada, el stop-loss y los take-profits, tus propias reglas deciden el tamaño y la orden se envía a tu bróker a través de MT5.</p>
-<p>Copiar a mano es lento y propenso a errores: para cuando desbloqueas el móvil, lees el mensaje y escribes la orden, el precio ya se ha movido. Un copiador elimina ese retraso y los errores de tecleo, y sigue trabajando mientras duermes.</p>`,
+<p>Copiar a mano es lento y propenso a errores: para cuando desbloqueas el móvil, lees el mensaje y escribes la orden, el precio ya se ha movido. Un copiador elimina ese retraso y los errores de tecleo, y sigue trabajando mientras duermes.</p>
+<p>Pipkite es un copiador de Telegram a MT5 gratis para Windows 10 y 11. Esta guía lo instala y configura de principio a fin.</p>`,
       },
       {
         id: 'need',

@@ -12,6 +12,7 @@ export function organization(site: URL): Thing {
     '@type': 'Organization',
     '@id': id(site, 'organization'),
     name: SITE_NAME,
+    description: 'Makers of Pipkite, a free Windows app that copies Telegram trading signals to MetaTrader 5.',
     url: abs(site, '/'),
     logo: { '@type': 'ImageObject', url: abs(site, '/icon-512.png'), width: 512, height: 512 },
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
@@ -26,6 +27,8 @@ export function website(site: URL, lang: Lang): Thing {
     '@type': 'WebSite',
     '@id': id(site, 'website'),
     name: SITE_NAME,
+    // Google picks the site name shown in results from these (developers.google.com/search/docs/appearance/site-names)
+    alternateName: [site.hostname],
     url: abs(site, localize(lang, '/')),
     inLanguage: [...LOCALES],
     publisher: { '@id': id(site, 'organization') },
