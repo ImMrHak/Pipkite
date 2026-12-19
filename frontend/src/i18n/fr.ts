@@ -8,9 +8,9 @@ const p95 = num(L, BENCH.ownOverheadP95Ms, 1);
 
 export const fr: Dict = {
   meta: {
-    homeTitle: 'Copieur de signaux Telegram vers MT5 gratuit | Pipkite',
+    homeTitle: 'Pipkite : copieur de signaux Telegram vers MT5 gratuit',
     homeDesc:
-      'Copiez automatiquement les signaux de trading Telegram vers MetaTrader 5 en 3 ms environ. Appli Windows gratuite qui lit la plupart des formats, avec revue IA.',
+      'Pipkite est une appli Windows gratuite qui copie les signaux de trading Telegram vers MetaTrader 5 en 3 ms environ. Lit la plupart des formats, avec revue IA.',
     downloadTitle: `Télécharger Pipkite ${VERSION} – Copieur Telegram MT5`,
     downloadDesc: `Téléchargez Pipkite ${VERSION} pour Windows 10/11 : un copieur gratuit de signaux Telegram vers MetaTrader 5. Installeur ou zip portable, avec SHA-256.`,
     licenseTitle: 'Clé de licence Pipkite gratuite (sans carte, à vie)',
@@ -94,7 +94,7 @@ export const fr: Dict = {
   hero: {
     badgeNew: 'Nouveau',
     badge: (v: string) => `La version ${v} est sortie. Gratuite pour Windows`,
-    title: 'Les signaux Telegram dans MetaTrader 5 en',
+    title: 'Pipkite copie les signaux Telegram dans MetaTrader 5 en',
     unit: 'ms',
     lead: 'Pipkite lit les canaux que vous choisissez, comprend chaque signal, le vérifie selon vos règles et passe l’ordre dans MT5 avant même que vous ayez déverrouillé votre téléphone.',
     leadStrong: '100 % gratuit.',
@@ -447,7 +447,8 @@ export const fr: Dict = {
         id: 'what-is',
         title: 'Qu’est-ce qu’un copieur Telegram vers MT5 ?',
         html: `<p>Un copieur Telegram vers MT5 est un logiciel qui surveille des canaux ou groupes Telegram et transforme chaque signal de trading en ordre dans MetaTrader 5. Un signal comme « GOLD BUY 4299–4295, SL 4282, TP 4307 » est lu, le symbole, le sens, l’entrée, le stop-loss et les take-profits sont extraits, vos propres règles fixent la taille, et l’ordre part chez votre courtier via MT5.</p>
-<p>Copier à la main est lent et source d’erreurs : le temps de déverrouiller votre téléphone, de lire le message et de saisir l’ordre, le prix a souvent bougé. Un copieur supprime ce délai et les fautes de frappe, et continue de travailler pendant que vous dormez.</p>`,
+<p>Copier à la main est lent et source d’erreurs : le temps de déverrouiller votre téléphone, de lire le message et de saisir l’ordre, le prix a souvent bougé. Un copieur supprime ce délai et les fautes de frappe, et continue de travailler pendant que vous dormez.</p>
+<p>Pipkite est un copieur Telegram vers MT5 gratuit pour Windows 10 et 11. Ce guide l’installe et le configure de bout en bout.</p>`,
       },
       {
         id: 'need',

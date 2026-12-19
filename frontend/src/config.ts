@@ -12,7 +12,7 @@ export const YOUTUBE_URL = 'https://www.youtube.com/@Pipkite-Trade';
 // ideas and improvement requests arrive as GitHub issues
 export const IDEAS_URL = `${GITHUB_URL}/issues/new`;
 // official profiles for schema.org sameAs
-export const SAME_AS: string[] = [GITHUB_URL, TELEGRAM_URL, YOUTUBE_URL];
+export const SAME_AS: string[] = [GITHUB_URL, TELEGRAM_URL, YOUTUBE_URL, 'https://www.wikidata.org/wiki/Q142830925'];
 export const RELEASE_DATE = '2026-12-06';
 // every release, newest first: the changelog page lists them with the notes in i18n changelog.releases
 export const RELEASES = [
