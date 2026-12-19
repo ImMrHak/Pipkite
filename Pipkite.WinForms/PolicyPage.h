@@ -11,8 +11,8 @@ public ref class PolicyPage : public PageBase {
 public:
     PolicyPage() {
         FlowLayoutPanel^ stack = L::Stack();
-        stack->Controls->Add(L::Wrap("These settings apply to every channel. A channel can have its own symbol, entry and sizing in Signal rules > Channel "
-                                     "settings; Symbol limits apply to each symbol.",
+        stack->Controls->Add(L::Wrap(Tr("These settings apply to every channel. A channel can have its own symbol, entry and sizing in Signal rules > Channel "
+                                     "settings; Symbol limits apply to each symbol."),
                                      "muted", 900));
         limitMap_ = gcnew Dictionary<String^, array<double>^>();
         catalog_ = gcnew List<String^>();
@@ -22,134 +22,134 @@ public:
         FlowLayoutPanel^ sl = gcnew FlowLayoutPanel();
         sl->FlowDirection = FlowDirection::TopDown;
         sl->AutoSize = true;
-        sl->Controls->Add(L::Wrap("Pipkite only trades a symbol that has a max spread. Pick a symbol, set its limits, then click Save policy.", nullptr, 680));
+        sl->Controls->Add(L::Wrap(Tr("Pipkite only trades a symbol that has a max spread. Pick a symbol, set its limits, then click Save policy."), nullptr, 680));
         TableLayoutPanel^ lf = L::Form2();
         symbol_ = L::Combo(200, gcnew array<String^>{});
         symbol_->MaxDropDownItems = 18;
-        symbol_->AccessibleName = "Broker symbol";
+        symbol_->AccessibleName = Tr("Broker symbol");
         symbol_->SelectedIndexChanged += gcnew EventHandler(this, &PolicyPage::OnSymbolPicked);
-        L::AddField(lf, "Broker symbol", symbol_, "Symbols from your MetaTrader. The ones you already set are listed first.");
+        L::AddField(lf, Tr("Broker symbol"), symbol_, Tr("Symbols from your MetaTrader. The ones you already set are listed first."));
         spread_ = L::Num(0, 100000, 0, 5, 0.01);
-        L::AddField(lf, "Max spread (price units)", spread_, "Skip the trade if the spread is wider than this. For gold, 0.40 means 40 cents. 0 = this symbol is not traded.");
+        L::AddField(lf, Tr("Max spread (price units)"), spread_, Tr("Skip the trade if the spread is wider than this. For gold, 0.40 means 40 cents. 0 = this symbol is not traded."));
         deviation_ = L::Num(0, 100000, 0, 5, 0.01);
-        L::AddField(lf, "Entry deviation (price units)", deviation_,
-                    "How far the price may be from the signal's entry price and still be taken, in every entry mode, and the most the order may slip. "
-                    "For gold, 1.00 means $1.");
+        L::AddField(lf, Tr("Entry deviation (price units)"), deviation_,
+                    Tr("How far the price may be from the signal's entry price and still be taken, in every entry mode, and the most the order may slip. "
+                    "For gold, 1.00 means $1."));
         symLots_ = L::Num(0, 1000, 0, 2, 0.01);
-        L::AddField(lf, "Max lots (0 = none)", symLots_, "The biggest trade size on this symbol. 0 = no cap.");
+        L::AddField(lf, Tr("Max lots (0 = none)"), symLots_, Tr("The biggest trade size on this symbol. 0 = no cap."));
         maxStop_ = L::Num(0, 100000, 0, 5, 0.01);
-        L::AddField(lf, "Max stop distance (0 = off)", maxStop_,
-                    "The stop loss is never further than this from the entry price, in price units. If the message's stop is further, this one is used; a "
-                    "closer stop in the message is always kept, never widened. For gold, 20.00 means $20.");
+        L::AddField(lf, Tr("Max stop distance (0 = off)"), maxStop_,
+                    Tr("The stop loss is never further than this from the entry price, in price units. If the message's stop is further, this one is used; a "
+                    "closer stop in the message is always kept, never widened. For gold, 20.00 means $20."));
         stopHint_ = L::Wrap("", "muted", 440);
         L::AddField(lf, "", stopHint_);
         for each (NumericUpDown^ n in gcnew array<NumericUpDown^>{spread_, deviation_, symLots_, maxStop_}) n->ValueChanged += gcnew EventHandler(this, &PolicyPage::OnLimitEdited);
         sl->Controls->Add(lf);
         suggest_ = L::Wrap("", "muted", 500);
-        useSuggest_ = L::Btn("Use suggested limits", nullptr, "Fill in the suggested limits for this symbol. Nothing is traded until you click Save policy.");
+        useSuggest_ = L::Btn(Tr("Use suggested limits"), nullptr, Tr("Fill in the suggested limits for this symbol. Nothing is traded until you click Save policy."));
         useSuggest_->Click += gcnew EventHandler(this, &PolicyPage::OnUseSuggested);
         suggestRow_ = L::Row(suggest_, useSuggest_);
         suggestRow_->Visible = false;
         sl->Controls->Add(suggestRow_);
         symStatus_ = L::Text("", "muted");
         sl->Controls->Add(symStatus_);
-        noStopLoss_ = L::Check("Trade signals without a stop loss, using the symbol's max stop distance");
-        L::Tip(noStopLoss_, "Off by default: a signal without a stop loss is never traded. On: if everything else is clear, the stop is placed at the "
+        noStopLoss_ = L::Check(Tr("Trade signals without a stop loss, using the symbol's max stop distance"));
+        L::Tip(noStopLoss_, Tr("Off by default: a signal without a stop loss is never traded. On: if everything else is clear, the stop is placed at the "
                             "symbol's max stop distance from the entry. Symbols without a max stop distance still skip it. Some channels send the stop "
-                            "a moment later; a trade already sent keeps the stop it was placed with.");
+                            "a moment later; a trade already sent keeps the stop it was placed with."));
         sl->Controls->Add(noStopLoss_);
-        stack->Controls->Add(L::Group("Symbol limits", sl));
+        stack->Controls->Add(L::Group(Tr("Symbol limits"), sl));
 
         TableLayoutPanel^ sz = L::Form2();
-        sizingMode_ = L::Combo(220, gcnew array<String^>{"Fixed lots", "Risk % of equity"});
+        sizingMode_ = L::Combo(220, gcnew array<String^>{Tr("Fixed lots"), Tr("Risk % of equity")});
         sizingMode_->DropDownStyle = ComboBoxStyle::DropDownList;
-        L::AddField(sz, "Sizing mode", sizingMode_, "Fixed lots: the same total lot size for every signal. Risk % of equity: lots sized so the estimated loss at the stop loss is about that % of your equity (rounded down to the lot step; skipped if the broker minimum is above the budget).");
+        L::AddField(sz, Tr("Sizing mode"), sizingMode_, Tr("Fixed lots: the same total lot size for every signal. Risk % of equity: lots sized so the estimated loss at the stop loss is about that % of your equity (rounded down to the lot step; skipped if the broker minimum is above the budget)."));
         lots_ = L::Num(0.01, 100, 0.01, 2, 0.01);
-        L::AddField(sz, "Fixed total lots", lots_, "Total lot size sent per signal when sizing mode is fixed_total_lots.");
+        L::AddField(sz, Tr("Fixed total lots"), lots_, Tr("Total lot size sent per signal when sizing mode is fixed_total_lots."));
         risk_ = L::Num(0.01, 10, 0.5, 2, 0.05);
-        L::AddField(sz, "Risk % per trade", risk_, "Approximate % of equity lost if the stop loss is hit (risk_percent mode). Gaps, slippage and fees can exceed the estimate.");
-        messageLot_ = L::Check("Use the lot size written in the message");
+        L::AddField(sz, Tr("Risk % per trade"), risk_, Tr("Approximate % of equity lost if the stop loss is hit (risk_percent mode). Gaps, slippage and fees can exceed the estimate."));
+        messageLot_ = L::Check(Tr("Use the lot size written in the message"));
         L::AddField(sz, "", messageLot_);
-        stack->Controls->Add(L::Group("Position sizing", sz));
+        stack->Controls->Add(L::Group(Tr("Position sizing"), sz));
 
         TableLayoutPanel^ tp = L::Form2();
-        targetMode_ = L::Combo(220, gcnew array<String^>{"One take-profit", "Split across take-profits"});
+        targetMode_ = L::Combo(220, gcnew array<String^>{Tr("One take-profit"), Tr("Split across take-profits")});
         targetMode_->DropDownStyle = ComboBoxStyle::DropDownList;
-        L::AddField(tp, "Target mode", targetMode_, "One take-profit: the whole trade closes at one of the message's TPs. Split: the trade is divided into parts, each closing at its own TP.");
+        L::AddField(tp, Tr("Target mode"), targetMode_, Tr("One take-profit: the whole trade closes at one of the message's TPs. Split: the trade is divided into parts, each closing at its own TP."));
         tpIndex_ = L::Num(1, 20, 1, 0, 1);
-        L::AddField(tp, "Selected TP", tpIndex_, "Which take-profit to use, by its position in the message's TP list (1 = first). With split targets, the one used when the trade is too small to split.");
+        L::AddField(tp, Tr("Selected TP"), tpIndex_, Tr("Which take-profit to use, by its position in the message's TP list (1 = first). With split targets, the one used when the trade is too small to split."));
         allocations_ = L::Box(200);
-        L::AddField(tp, "Split allocations %", allocations_, "When target mode is split: the percentage sent to each TP, e.g. 50,30,20.");
-        fallback_ = L::Check("If the trade is too small to split, use the selected TP");
-        L::Tip(fallback_, "Off: a trade too small to split across the TPs (because of the broker's minimum lot) is skipped. On: it is placed whole, at the selected TP.");
+        L::AddField(tp, Tr("Split allocations %"), allocations_, Tr("When target mode is split: the percentage sent to each TP, e.g. 50,30,20."));
+        fallback_ = L::Check(Tr("If the trade is too small to split, use the selected TP"));
+        L::Tip(fallback_, Tr("Off: a trade too small to split across the TPs (because of the broker's minimum lot) is skipped. On: it is placed whole, at the selected TP."));
         L::AddField(tp, "", fallback_);
-        stack->Controls->Add(L::Group("Take profit", tp));
+        stack->Controls->Add(L::Group(Tr("Take profit"), tp));
 
         TableLayoutPanel^ tm = L::Form2();
         maxAge_ = L::Num(1, 3600, 30, 0, 1);
-        L::AddField(tm, "Max signal age (s)", maxAge_, "For signals entered right away (NOW signals, and every signal of a Market orders channel): older than this, they are skipped.");
+        L::AddField(tm, Tr("Max signal age (s)"), maxAge_, Tr("For signals entered right away (NOW signals, and every signal of a Market orders channel): older than this, they are skipped."));
         rangeExpiry_ = L::Num(1, 86400, 120, 0, 10);
-        L::AddField(tm, "Range expiry (s)", rangeExpiry_, "For channels that wait for the entry price: stop waiting this long after the message was posted.");
+        L::AddField(tm, Tr("Range expiry (s)"), rangeExpiry_, Tr("For channels that wait for the entry price: stop waiting this long after the message was posted."));
         pendingExpiry_ = L::Num(60, 604800, 3600, 0, 60);
-        L::AddField(tm, "Pending expiry (s)", pendingExpiry_,
-                    "For channels set to Pending orders only: the order is cancelled this long after it was placed. Your broker must support order expiry.");
+        L::AddField(tm, Tr("Pending expiry (s)"), pendingExpiry_,
+                    Tr("For channels set to Pending orders only: the order is cancelled this long after it was placed. Your broker must support order expiry."));
         future_ = L::Num(0, 60, 5, 0, 1);
-        L::AddField(tm, "Future time tolerance (s)", future_, "Allow message timestamps up to this far in the future (clock skew).");
+        L::AddField(tm, Tr("Future time tolerance (s)"), future_, Tr("Allow message timestamps up to this far in the future (clock skew)."));
         quoteAge_ = L::Num(100, 60000, 3000, 0, 100);
-        L::AddField(tm, "Quote freshness (ms)", quoteAge_, "Reject a trade if the latest quote is older than this.");
-        catchUp_ = L::Check("Catch up recent messages after a disconnect");
+        L::AddField(tm, Tr("Quote freshness (ms)"), quoteAge_, Tr("Reject a trade if the latest quote is older than this."));
+        catchUp_ = L::Check(Tr("Catch up recent messages after a disconnect"));
         L::AddField(tm, "", catchUp_);
         catchUpAge_ = L::Num(1, 3600, 60, 0, 5);
-        L::AddField(tm, "Catch-up age limit (s)", catchUpAge_, "When catch-up is on, only replay messages newer than this.");
-        semantic_ = L::Check("Send identical setups from different sources to review");
+        L::AddField(tm, Tr("Catch-up age limit (s)"), catchUpAge_, Tr("When catch-up is on, only replay messages newer than this."));
+        semantic_ = L::Check(Tr("Send identical setups from different sources to review"));
         L::AddField(tm, "", semantic_);
         semanticWindow_ = L::Num(5, 3600, 60, 0, 5);
-        L::AddField(tm, "Duplicate window (s)", semanticWindow_, "Identical setups seen within this window are treated as duplicates and sent to review.");
-        forceEnter_ = L::Check("Force enter when the price just missed the entry");
-        L::Tip(forceEnter_, "For wait-for-range sources: still enter at market if the price slipped only a little past the entry. Off by default.");
+        L::AddField(tm, Tr("Duplicate window (s)"), semanticWindow_, Tr("Identical setups seen within this window are treated as duplicates and sent to review."));
+        forceEnter_ = L::Check(Tr("Force enter when the price just missed the entry"));
+        L::Tip(forceEnter_, Tr("For wait-for-range sources: still enter at market if the price slipped only a little past the entry. Off by default."));
         L::AddField(tm, "", forceEnter_);
         forceEnterPips_ = L::Num(0, 50, 2, 1, 0.5);
-        L::AddField(tm, "Force-enter tolerance (pips)", forceEnterPips_, "How many pips past the entry still count as 'just missed'. 1 pip = 10 points on 5/3-digit FX, 1 point otherwise. Keep it small.");
-        stack->Controls->Add(L::Group("Timing, expiry and duplicates", tm));
+        L::AddField(tm, Tr("Force-enter tolerance (pips)"), forceEnterPips_, Tr("How many pips past the entry still count as 'just missed'. 1 pip = 10 points on 5/3-digit FX, 1 point otherwise. Keep it small."));
+        stack->Controls->Add(L::Group(Tr("Timing, expiry and duplicates"), tm));
 
         TableLayoutPanel^ ac = L::Form2();
         maxPositions_ = L::Num(1, 500, 5, 0, 1);
-        L::AddField(ac, "Max open positions", maxPositions_, "The most positions Pipkite may have open at once.");
+        L::AddField(ac, Tr("Max open positions"), maxPositions_, Tr("The most positions Pipkite may have open at once."));
         maxPending_ = L::Num(0, 500, 5, 0, 1);
-        L::AddField(ac, "Max pending orders", maxPending_, "The most pending orders Pipkite may have waiting at once (channels set to Pending orders only).");
+        L::AddField(ac, Tr("Max pending orders"), maxPending_, Tr("The most pending orders Pipkite may have waiting at once (channels set to Pending orders only)."));
         maxLots_ = L::Num(0.01, 1000, 1, 2, 0.1);
-        L::AddField(ac, "Max total lots", maxLots_, "Cap on the combined lot size of all copier trades.");
+        L::AddField(ac, Tr("Max total lots"), maxLots_, Tr("Cap on the combined lot size of all copier trades."));
         maxDailyLoss_ = L::Num(0, 10000000, 0, 2, 10);
-        L::AddField(ac, "Max daily loss (0 = off)", maxDailyLoss_, "Stop copying for the day once realized losses (including fees) reach this. 0 disables it.");
+        L::AddField(ac, Tr("Max daily loss (0 = off)"), maxDailyLoss_, Tr("Stop copying for the day once realized losses (including fees) reach this. 0 disables it."));
         resetOffset_ = L::Num(-720, 840, 0, 0, 30);
-        L::AddField(ac, "Daily reset UTC offset (min)", resetOffset_, "When the daily-loss counter resets, as minutes offset from UTC (0 = midnight UTC).");
+        L::AddField(ac, Tr("Daily reset UTC offset (min)"), resetOffset_, Tr("When the daily-loss counter resets, as minutes offset from UTC (0 = midnight UTC)."));
         maxRisk_ = L::Num(0.01, 20, 2, 2, 0.1);
-        L::AddField(ac, "Max risk per signal (%)", maxRisk_, "Reject a signal whose planned risk is more than this % of equity.");
+        L::AddField(ac, Tr("Max risk per signal (%)"), maxRisk_, Tr("Reject a signal whose planned risk is more than this % of equity."));
         startMin_ = L::Box(80);
         endMin_ = L::Box(80);
-        L::AddField(ac, "Trading hours (HH:MM - HH:MM)", L::Row(startMin_, L::Text("to"), endMin_),
-                    "Only copy during these local hours. 00:00 to 24:00 is all day; a start after the end runs overnight, e.g. 22:00 to 06:00.");
-        stack->Controls->Add(L::Group("Account limits", ac));
+        L::AddField(ac, Tr("Trading hours (HH:MM - HH:MM)"), L::Row(startMin_, L::Text("to"), endMin_),
+                    Tr("Only copy during these local hours. 00:00 to 24:00 is all day; a start after the end runs overnight, e.g. 22:00 to 06:00."));
+        stack->Controls->Add(L::Group(Tr("Account limits"), ac));
 
         TableLayoutPanel^ ai = L::Form2();
-        alwaysAssess_ = L::Check("Review every signal with AI (shows Good / Uncertain / Bad in the feed)");
-        L::Tip(alwaysAssess_, "On: the fields of every valid signal (never your account or messages) are sent to the Pipkite AI and kept to help it learn. Its verdict shows in the Live feed's AI column. It's advice: it never blocks a trade.");
+        alwaysAssess_ = L::Check(Tr("Review every signal with AI (shows Good / Uncertain / Bad in the feed)"));
+        L::Tip(alwaysAssess_, Tr("On: the fields of every valid signal (never your account or messages) are sent to the Pipkite AI and kept to help it learn. Its verdict shows in the Live feed's AI column. It's advice: it never blocks a trade."));
         L::AddField(ai, "", alwaysAssess_);
         deadline_ = L::Num(50, 10000, 250, 0, 50);
-        L::AddField(ai, "Gate deadline (ms)", deadline_, "If a source uses a backend gate: how long to wait for a verdict before the timeout action.");
+        L::AddField(ai, Tr("Gate deadline (ms)"), deadline_, Tr("If a source uses a backend gate: how long to wait for a verdict before the timeout action."));
         threshold_ = L::Num(0, 1, 0.6, 2, 0.05);
-        L::AddField(ai, "Gate acceptance score", threshold_, "A gated signal must score at least this (0-1) to be allowed. AI can never override the deterministic safety checks.");
-        timeoutAction_ = L::Combo(140, gcnew array<String^>{"review", "skip"});
-        L::AddField(ai, "On gate timeout", timeoutAction_, "What to do if the backend doesn't answer within the deadline: send to review, or skip the signal.");
-        Button^ test = L::Btn("Test backend connection", nullptr, "Send a synthetic signal to your backend to check it responds. No real order is placed.");
+        L::AddField(ai, Tr("Gate acceptance score"), threshold_, Tr("A gated signal must score at least this (0-1) to be allowed. AI can never override the deterministic safety checks."));
+        timeoutAction_ = L::Combo(140, gcnew array<String^>{Tr("review"), Tr("skip")});  // saved as "review" / "skip" by position
+        L::AddField(ai, Tr("On gate timeout"), timeoutAction_, Tr("What to do if the backend doesn't answer within the deadline: send to review, or skip the signal."));
+        Button^ test = L::Btn(Tr("Test backend connection"), nullptr, Tr("Send a synthetic signal to your backend to check it responds. No real order is placed."));
         test->Click += gcnew EventHandler(this, &PolicyPage::OnTestAi);
         ai->Controls->Add(gcnew Label());
         ai->Controls->Add(test);
-        stack->Controls->Add(L::Group("AI signal review", ai));
+        stack->Controls->Add(L::Group(Tr("AI signal review"), ai));
 
-        Button^ save = L::Btn("Save policy", "accent", "Save execution settings. Creates a new configuration version and re-checks waiting signals.");
+        Button^ save = L::Btn(Tr("Save policy"), "accent", Tr("Save execution settings. Creates a new configuration version and re-checks waiting signals."));
         save->Click += gcnew EventHandler(this, &PolicyPage::OnSave);
-        Button^ reload = L::Btn("Reload", nullptr, "Discard unsaved changes and reload the saved policy.");
+        Button^ reload = L::Btn(Tr("Reload"), nullptr, Tr("Discard unsaved changes and reload the saved policy."));
         reload->Click += gcnew EventHandler(this, &PolicyPage::OnReload);
         status_ = L::Text("", "muted");
         status_->AutoSize = false;
@@ -164,7 +164,7 @@ public:
         for each (CheckBox^ c in gcnew array<CheckBox^>{fallback_, catchUp_, semantic_, forceEnter_}) c->CheckedChanged += relayout;
         maxDailyLoss_->ValueChanged += relayout;
         ShowApplicableFields();
-        Header("Execution policy", "How trades are sized, timed and limited. Hover any ? for details.", this);
+        Header(Tr("Execution policy"), Tr("How trades are sized, timed and limited. Hover any ? for details."), this);
     }
 
     virtual void OnActivated() override {
@@ -261,8 +261,9 @@ private:
         array<double>^ s = limitMap_->ContainsKey(symbol_->Text) ? nullptr : Suggested(symbol_->Text);
         suggestRow_->Visible = s != nullptr;
         if (s != nullptr)
-            suggest_->Text = "Suggested: max spread " + J::Fmt(s[0]) + ", entry deviation " + J::Fmt(s[1]) + ", max lots " + J::Fmt(s[2]) +
-                             (s[3] > 0 ? ", max stop distance " + J::Fmt(s[3]) : "") + ". Check the spread against your broker's in MetaTrader before you save.";
+            suggest_->Text = (s[3] > 0 ? I18n::F("Suggested: max spread {0}, entry deviation {1}, max lots {2}, max stop distance {3}.", J::Fmt(s[0]), J::Fmt(s[1]), J::Fmt(s[2]), J::Fmt(s[3]))
+                                       : I18n::F("Suggested: max spread {0}, entry deviation {1}, max lots {2}.", J::Fmt(s[0]), J::Fmt(s[1]), J::Fmt(s[2]))) +
+                             " " + Tr("Check the spread against your broker's in MetaTrader before you save.");
         UpdateStopHint();
         UpdateSymStatus();
     }
@@ -275,24 +276,23 @@ private:
         if (d <= 0) {
             array<double>^ s = Suggested(symbol_->Text);
             stopHint_->ForeColor = Theme::TextMuted;
-            stopHint_->Text = "Off: the message's stop loss is used as it is." + (s != nullptr && s[3] > 0 ? " For gold, 20.00 is a common choice." : "");
+            stopHint_->Text = Tr("Off: the message's stop loss is used as it is.") + (s != nullptr && s[3] > 0 ? Tr(" For gold, 20.00 is a common choice.") : "");
             return;
         }
         const int digits = sp != nullptr ? (int)J::Num(sp, "digits", 2) : 2;
         const double minStop = sp != nullptr ? J::Num(sp, "stopsLevel") * J::Num(sp, "point") : 0;
         if (minStop > 0 && d < minStop) {
             stopHint_->ForeColor = Theme::Warning;
-            stopHint_->Text = "Your broker needs stops at least " + J::Fmt(minStop, digits) + " from the price, so every trade would be rejected.";
+            stopHint_->Text = I18n::F("Your broker needs stops at least {0} from the price, so every trade would be rejected.", J::Fmt(minStop, digits));
             return;
         }
         stopHint_->ForeColor = Theme::TextMuted;
         const double ask = J::Num(J::Obj(sp, "quote"), "ask"), bid = J::Num(J::Obj(sp, "quote"), "bid");
         if (ask > 0 && bid > 0)
-            stopHint_->Text = "BUY at " + J::Fmt(ask, digits) + ": stop no lower than " + J::Fmt(ask - d, digits) + ". SELL at " + J::Fmt(bid, digits) +
-                              ": stop no higher than " + J::Fmt(bid + d, digits) + ". A closer stop in the message is kept.";
+            stopHint_->Text = I18n::F("BUY at {0}: stop no lower than {1}. SELL at {2}: stop no higher than {3}. A closer stop in the message is kept.", J::Fmt(ask, digits),
+                                      J::Fmt(ask - d, digits), J::Fmt(bid, digits), J::Fmt(bid + d, digits));
         else
-            stopHint_->Text = "A BUY's stop is never more than " + J::Fmt(d) + " below the entry, a SELL's never more than " + J::Fmt(d) +
-                              " above. A closer stop in the message is kept.";
+            stopHint_->Text = I18n::F("A BUY's stop is never more than {0} below the entry, a SELL's never more than {0} above. A closer stop in the message is kept.", J::Fmt(d));
     }
 
     // Starting values shipped with the app. Only a suggestion: the user applies them and saves, never automatic.
@@ -334,13 +334,13 @@ private:
         for each (KeyValuePair<String^, array<double>^> kv in limitMap_)
             if (kv.Value[0] > 0) on->Add(kv.Key);
         on->Sort();
-        String^ hint = catalog_->Count == 0 ? " Connect MetaTrader to list all your broker's symbols." : "";
-        symStatus_->Text = (on->Count == 0 ? "No symbol is set yet, so nothing is traded." : "Traded: " + String::Join(", ", on) + ".") + hint;
+        String^ hint = catalog_->Count == 0 ? " " + Tr("Connect MetaTrader to list all your broker's symbols.") : "";
+        symStatus_->Text = (on->Count == 0 ? Tr("No symbol is set yet, so nothing is traded.") : I18n::F("Traded: {0}.", String::Join(", ", on))) + hint;
     }
     void SetStatus(bool dirty) {
         dirty_ = dirty;
         String^ ver = policy_ != nullptr ? J::Str(policy_, "configVersion") : "";
-        status_->Text = dirty ? "Unsaved changes — click Save policy" : (ver == "" ? "" : "Saved · configuration v" + ver);
+        status_->Text = dirty ? Tr("Unsaved changes — click Save policy") : (ver == "" ? "" : I18n::F("Saved · configuration v{0}", ver));
         status_->ForeColor = dirty ? Theme::Warning : Theme::TextMuted;
     }
 
@@ -406,7 +406,7 @@ private:
         alwaysAssess_->Checked = J::Bool(ai, "alwaysAssess", true);
         SetNum(deadline_, J::Num(ai, "backendGateDeadlineMs", 250));
         SetNum(threshold_, J::Num(ai, "gateAcceptThreshold", 0.6));
-        timeoutAction_->SelectedItem = J::Str(ai, "gateTimeoutAction", "review");
+        timeoutAction_->SelectedIndex = J::Str(ai, "gateTimeoutAction", "review") == "skip" ? 1 : 0;
         loading_ = false;
         ShowApplicableFields();
         SetStatus(false);
@@ -428,7 +428,7 @@ private:
             double v;
             if (!J::TryNum(p, v)) {
                 if (targetMode_->SelectedIndex != 1) continue;  // the field is hidden and unused: a stray value doesn't block Save
-                return ShowError("Allocations must be numbers separated by commas");
+                return ShowError(Tr("Allocations must be numbers separated by commas"));
             }
             allocs->Add(v);
         }
@@ -457,8 +457,8 @@ private:
         a["lossResetUtcOffsetMinutes"] = (int)Val(resetOffset_);
         a["maxRiskPercentPerSignal"] = Val(maxRisk_);
         const int from = ParseHm(startMin_->Text, -1), to = ParseHm(endMin_->Text, -1);
-        if (from < 0 || to < 0 || from >= 1440) return ShowError("Trading hours must be times like 08:00 to 17:00 (24:00 is allowed as the end).");
-        if (from == to) return ShowError("Trading hours can't start and end at the same time. 00:00 to 24:00 is all day.");
+        if (from < 0 || to < 0 || from >= 1440) return ShowError(Tr("Trading hours must be times like 08:00 to 17:00 (24:00 is allowed as the end)."));
+        if (from == to) return ShowError(Tr("Trading hours can't start and end at the same time. 00:00 to 24:00 is all day."));
         a["tradingStartMinute"] = from;
         a["tradingEndMinute"] = to;
         policy_["accountLimits"] = a;
@@ -477,7 +477,7 @@ private:
         // endpoint and localModelPath are preserved as-is (backend is shipped with the app; not user-editable here).
         ai["backendGateDeadlineMs"] = (int)Val(deadline_);
         ai["gateAcceptThreshold"] = Val(threshold_);
-        ai["gateTimeoutAction"] = timeoutAction_->Text;
+        ai["gateTimeoutAction"] = timeoutAction_->SelectedIndex == 1 ? "skip" : "review";
         ai["alwaysAssess"] = alwaysAssess_->Checked;
         policy_["ai"] = ai;
         JObj^ p = J::New();
@@ -486,7 +486,7 @@ private:
     }
 
     void OnSaved(bool ok, Object^ result, String^ error) {
-        if (!ok) return ShowError("Not saved: " + error);
+        if (!ok) return ShowError(Tr("Not saved: ") + I18n::Engine(error));
         OnReload(nullptr, nullptr);  // reloads saved values and clears the unsaved-changes flag
     }
 
@@ -497,8 +497,8 @@ private:
         JObj^ r = J::Obj(result);
         String^ reasons = "";
         for each (Object^ o in J::Arr(r, "reasons")) reasons += "- " + Convert::ToString(o) + "\n";
-        ShowInfo("AI endpoint test", "Verdict: " + J::Str(r, "verdict") + "\nModel: " + J::Str(r, "modelVersion") + "\nLatency: " + J::Fmt(J::Num(r, "latencyMs"), 0) + " ms\n" +
-                                         (J::Str(r, "error") != "" ? "Error: " + J::Str(r, "error") + "\n" : "") + reasons);
+        ShowInfo(Tr("AI endpoint test"), I18n::F("Verdict: {0}\nModel: {1}\nLatency: {2} ms", I18n::Engine(J::Str(r, "verdict")), J::Str(r, "modelVersion"), J::Fmt(J::Num(r, "latencyMs"), 0)) + "\n" +
+                                         (J::Str(r, "error") != "" ? Tr("Error: ") + I18n::Engine(J::Str(r, "error")) + "\n" : "") + reasons);
     }
 };
 

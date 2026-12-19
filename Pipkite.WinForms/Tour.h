@@ -102,7 +102,7 @@ private:
         AutoSizeMode = Windows::Forms::AutoSizeMode::GrowAndShrink;
         Font = Theme::Body;
         Tag = "surface";
-        AccessibleName = "Page tour";
+        AccessibleName = Tr("Page tour");
 
         FlowLayoutPanel^ col = gcnew FlowLayoutPanel();
         col->FlowDirection = FlowDirection::TopDown;
@@ -119,11 +119,11 @@ private:
         body_ = L::Wrap("", nullptr, 360);
         body_->Margin = Windows::Forms::Padding(0, 0, 0, 16);
 
-        Button^ skip = L::Btn("Skip tour", nullptr, "Close this tour. It won't show again on this page.");
+        Button^ skip = L::Btn(Tr("Skip tour"), nullptr, Tr("Close this tour. It won't show again on this page."));
         skip->Click += gcnew EventHandler(this, &Tour::OnSkip);
-        back_ = L::Btn("Back", nullptr, "Previous step (Left arrow).");
+        back_ = L::Btn(Tr("Back"), nullptr, Tr("Previous step (Left arrow)."));
         back_->Click += gcnew EventHandler(this, &Tour::OnBack);
-        next_ = L::Btn("Next", "accent", "Next step (Right arrow or Enter).");
+        next_ = L::Btn(Tr("Next"), "accent", Tr("Next step (Right arrow or Enter)."));
         next_->Click += gcnew EventHandler(this, &Tour::OnNext);
         next_->Margin = Windows::Forms::Padding(0, 4, 0, 4);
         FlowLayoutPanel^ right = L::Row(back_, next_);
@@ -204,12 +204,12 @@ private:
     void ShowStep(int i) {
         index_ = i;
         TourStep^ s = steps_[i];
-        counter_->Text = page_ + "  ·  " + (i + 1) + " of " + steps_->Count;
+        counter_->Text = page_ + "  ·  " + I18n::F("{0} of {1}", i + 1, steps_->Count);
         title_->Text = s->Title;
         title_->Visible = s->Title != "";
         body_->Text = s->Body;
         back_->Enabled = i > 0;
-        next_->Text = i == steps_->Count - 1 ? "Done" : "Next";
+        next_->Text = i == steps_->Count - 1 ? Tr("Done") : Tr("Next");
         for (Control^ p = s->Target->Parent; p != nullptr; p = p->Parent) {
             ScrollableControl^ sc = dynamic_cast<ScrollableControl^>(p);
             if (sc != nullptr && sc->AutoScroll) {

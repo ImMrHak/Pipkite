@@ -22,10 +22,10 @@ public:
         cards_->AutoSize = true;
         cards_->Padding = Windows::Forms::Padding(Theme::Gutter, 4, Theme::Gutter - 12, 0);
         telegram_ = gcnew StatCard("Telegram", L"\xE8BD");
-        account_ = gcnew StatCard("MT5 account", L"\xE7F4");
-        mode_ = gcnew StatCard("Execution", L"\xE768");
-        health_ = gcnew StatCard("Journal", L"\xE9D9");
-        latency_ = gcnew StatCard("Latency p95", L"\xE945");
+        account_ = gcnew StatCard(Tr("MT5 account"), L"\xE7F4");
+        mode_ = gcnew StatCard(Tr("Execution"), L"\xE768");
+        health_ = gcnew StatCard(Tr("Journal"), L"\xE9D9");
+        latency_ = gcnew StatCard(Tr("Latency p95"), L"\xE945");
         statusCards_ = gcnew array<StatCard^>{telegram_, account_, mode_, health_, latency_};
         for each (StatCard^ c in statusCards_) cards_->Controls->Add(c);
         cards_->Resize += gcnew EventHandler(this, &DashboardPage::OnCardsResize);
@@ -34,32 +34,32 @@ public:
         profit_->Dock = DockStyle::Top;
         profit_->AutoSize = true;
         profit_->Padding = Windows::Forms::Padding(Theme::Gutter, 0, Theme::Gutter - 12, 0);
-        balance_ = gcnew StatCard("Balance");
-        equity_ = gcnew StatCard("Equity");
-        free_ = gcnew StatCard("Free margin");
-        floating_ = gcnew StatCard("Floating P/L");
-        today_ = gcnew StatCard("Copier today");
-        week_ = gcnew StatCard("Copier 7 days");
-        exposure_ = gcnew StatCard("Open exposure");
+        balance_ = gcnew StatCard(Tr("Balance"));
+        equity_ = gcnew StatCard(Tr("Equity"));
+        free_ = gcnew StatCard(Tr("Free margin"));
+        floating_ = gcnew StatCard(Tr("Floating P/L"));
+        today_ = gcnew StatCard(Tr("Copier today"));
+        week_ = gcnew StatCard(Tr("Copier 7 days"));
+        exposure_ = gcnew StatCard(Tr("Open exposure"));
         profitCards_ = gcnew array<StatCard^>{balance_, equity_, free_, floating_, today_, week_, exposure_};
         for each (StatCard^ c in profitCards_) profit_->Controls->Add(c);
-        L::Tip(telegram_, "Your Telegram sign-in. Pipkite reads signals from the channels you picked.");
-        L::Tip(account_, "The MetaTrader account orders are sent to, and whether it is connected.");
-        L::Tip(mode_, "Whether Pipkite is copying right now: Live, Not ready or Paused.");
-        L::Tip(health_, "Every order is written to the journal before it is sent, so a crash never sends it twice. Also shows free disk space.");
-        L::Tip(latency_, "How fast signals reach MetaTrader: 95% of them took less than this.");
-        L::Tip(balance_, "Your account balance in MetaTrader.");
-        L::Tip(equity_, "Balance plus the profit or loss of trades that are still open.");
-        L::Tip(free_, "Margin still available for new trades.");
-        L::Tip(floating_, "Profit or loss of all open trades right now.");
-        L::Tip(today_, "Profit or loss of Pipkite's trades today, after fees.");
-        L::Tip(week_, "Profit or loss of Pipkite's trades over the last 7 days, after fees.");
-        L::Tip(exposure_, "Lots and positions Pipkite has open right now.");
+        L::Tip(telegram_, Tr("Your Telegram sign-in. Pipkite reads signals from the channels you picked."));
+        L::Tip(account_, Tr("The MetaTrader account orders are sent to, and whether it is connected."));
+        L::Tip(mode_, Tr("Whether Pipkite is copying right now: Live, Not ready or Paused."));
+        L::Tip(health_, Tr("Every order is written to the journal before it is sent, so a crash never sends it twice. Also shows free disk space."));
+        L::Tip(latency_, Tr("How fast signals reach MetaTrader: 95% of them took less than this."));
+        L::Tip(balance_, Tr("Your account balance in MetaTrader."));
+        L::Tip(equity_, Tr("Balance plus the profit or loss of trades that are still open."));
+        L::Tip(free_, Tr("Margin still available for new trades."));
+        L::Tip(floating_, Tr("Profit or loss of all open trades right now."));
+        L::Tip(today_, Tr("Profit or loss of Pipkite's trades today, after fees."));
+        L::Tip(week_, Tr("Profit or loss of Pipkite's trades over the last 7 days, after fees."));
+        L::Tip(exposure_, Tr("Lots and positions Pipkite has open right now."));
         profit_->Resize += gcnew EventHandler(this, &DashboardPage::OnCardsResize);
         freshness_ = gcnew Badge();
         freshness_->Margin = Windows::Forms::Padding(0, 13, 12, 6);
-        Label^ profitTitle = L::Text("Account and profit", "h2");
-        L::Tip(profitTitle, "Copier P/L is net of commission, swap and fees; deposits are excluded.");
+        Label^ profitTitle = L::Text(Tr("Account and profit"), "h2");
+        L::Tip(profitTitle, Tr("Copier P/L is net of commission, swap and fees; deposits are excluded."));
         FlowLayoutPanel^ profitHeader = L::Row(profitTitle, freshness_);
         profitHeader->WrapContents = false;
         profitHeader->Padding = Windows::Forms::Padding(Theme::Gutter, 0, 8, 0);
@@ -74,33 +74,33 @@ public:
         split_ = split;
 
         // live feed
-        Label^ feedTitle = L::Text("Live feed", "h2");
-        L::Tip(feedTitle, "Signals that were accepted or are still running. Rejected, ignored and held ones are in History. Double-click a row for details.");
+        Label^ feedTitle = L::Text(Tr("Live feed"), "h2");
+        L::Tip(feedTitle, Tr("Signals that were accepted or are still running. Rejected, ignored and held ones are in History. Double-click a row for details."));
         FlowLayoutPanel^ feedHeader = L::Row(feedTitle);
         feedHeader->WrapContents = false;
         feed_ = gcnew BufferedGrid();
         feed_->Dock = DockStyle::Fill;
-        feed_->AccessibleName = "Live signal feed";
+        feed_->AccessibleName = Tr("Live signal feed");
         feed_->ColumnChooser = true;
-        feed_->EmptyText = "No signals yet. Add a Telegram source and keep Pipkite running; new messages from your chats appear here. "
-                           "Use Signal rules to test a sample without sending anything.";
-        feed_->AddCol("time", "Time", 76);
-        feed_->AddCol("source", "Source", 140);
-        feed_->AddCol("symbol", "Symbol", 110);
-        feed_->AddCol("side", "Side", 64);
-        feed_->AddCol("lots", "Lots", 60);
-        feed_->AddCol("entry", "Entry", 130);
+        feed_->EmptyText = Tr("No signals yet. Add a Telegram source and keep Pipkite running; new messages from your chats appear here. "
+                           "Use Signal rules to test a sample without sending anything.");
+        feed_->AddCol("time", Tr("Time"), 76);
+        feed_->AddCol("source", Tr("Source"), 140);
+        feed_->AddCol("symbol", Tr("Symbol"), 110);
+        feed_->AddCol("side", Tr("Side"), 64);
+        feed_->AddCol("lots", Tr("Lots"), 60);
+        feed_->AddCol("entry", Tr("Entry"), 130);
         feed_->AddCol("sl", "SL", 80);
         feed_->AddCol("tp", "TP", 120);
-        feed_->AddCol("state", "State", 100);
-        feed_->AddCol("command", "Command", 100)->Visible = false;
-        feed_->AddCol("fill", "Requested / filled", 120)->Visible = false;
-        feed_->AddCol("tickets", "Tickets", 100)->Visible = false;
-        feed_->AddCol("spread", "Spread", 70)->Visible = false;
-        feed_->AddCol("latency", "Latency", 80);
-        feed_->AddCol("ai", "AI verdict", 130);  // backend opinion, shown by default
-        feed_->AddCol("parser", "Parser", 140)->Visible = false;
-        DataGridViewTextBoxColumn^ reason = feed_->AddCol("reason", "Reason", 320);
+        feed_->AddCol("state", Tr("State"), 100);
+        feed_->AddCol("command", Tr("Command"), 100)->Visible = false;
+        feed_->AddCol("fill", Tr("Requested / filled"), 120)->Visible = false;
+        feed_->AddCol("tickets", Tr("Tickets"), 100)->Visible = false;
+        feed_->AddCol("spread", Tr("Spread"), 70)->Visible = false;
+        feed_->AddCol("latency", Tr("Latency"), 80);
+        feed_->AddCol("ai", Tr("AI verdict"), 130);  // backend opinion, shown by default
+        feed_->AddCol("parser", Tr("Parser"), 140)->Visible = false;
+        DataGridViewTextBoxColumn^ reason = feed_->AddCol("reason", Tr("Reason"), 320);
         reason->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
         reason->MinimumWidth = 200;
         // the AI verdict right after Side, so it's visible without scrolling the table (display order only:
@@ -116,13 +116,13 @@ public:
         FlowLayoutPanel^ right = L::Stack();
         right->Padding = Windows::Forms::Padding(0);
         TableLayoutPanel^ activity = L::Form2();
-        pendingVal_ = AddStat(activity, "Pending reviews");
-        waitingVal_ = AddStat(activity, "Waiting for entry range");
-        inflightVal_ = AddStat(activity, "In flight");
-        unresolvedVal_ = AddStat(activity, "Unresolved commands");
-        signalsVal_ = AddStat(activity, "Signals stored");
-        dealsVal_ = AddStat(activity, "Deals");
-        right->Controls->Add(L::Group("Activity", activity));
+        pendingVal_ = AddStat(activity, Tr("Pending reviews"));
+        waitingVal_ = AddStat(activity, Tr("Waiting for entry range"));
+        inflightVal_ = AddStat(activity, Tr("In flight"));
+        unresolvedVal_ = AddStat(activity, Tr("Unresolved commands"));
+        signalsVal_ = AddStat(activity, Tr("Signals stored"));
+        dealsVal_ = AddStat(activity, Tr("Deals"));
+        right->Controls->Add(L::Group(Tr("Activity"), activity));
 
         TableLayoutPanel^ lat = gcnew TableLayoutPanel();
         lat->ColumnCount = 4;
@@ -130,7 +130,7 @@ public:
         lat->AutoSizeMode = Windows::Forms::AutoSizeMode::GrowAndShrink;
         for (int i = 0; i < 4; ++i) lat->ColumnStyles->Add(gcnew ColumnStyle(SizeType::AutoSize));
         for each (String^ h in gcnew array<String^>{"", "p50", "p95", "p99"}) lat->Controls->Add(LatCell(h, true, h == ""));
-        array<String^>^ latNames = {"Parse (us)", "Decision (ms)", "Journal (ms)", "Telegram to EA (ms)", "Broker (ms)"};
+        array<String^>^ latNames = {Tr("Parse (us)"), Tr("Decision (ms)"), Tr("Journal (ms)"), Tr("Telegram to EA (ms)"), Tr("Broker (ms)")};
         latCells_ = gcnew array<Label^, 2>(5, 3);
         for (int r = 0; r < 5; ++r) {
             lat->Controls->Add(LatCell(latNames[r], true, true));
@@ -143,24 +143,24 @@ public:
         latBox->FlowDirection = FlowDirection::TopDown;
         latBox->AutoSize = true;
         latBox->Controls->Add(lat);
-        right->Controls->Add(L::Group("Latency", latBox));
+        right->Controls->Add(L::Group(Tr("Latency"), latBox));
 
         errors_ = gcnew NeoListBox();
         errors_->Width = 300;
         errors_->Height = 116;
-        errors_->AccessibleName = "Recent errors";
-        right->Controls->Add(L::Group("Recent errors", errors_));
+        errors_->AccessibleName = Tr("Recent errors");
+        right->Controls->Add(L::Group(Tr("Recent errors"), errors_));
 
         equityChart_ = gcnew LineChart();
-        equityChart_->Title = "Equity and balance (includes deposits)";
-        equityChart_->NameA = "Equity";
-        equityChart_->NameB = "Balance";
+        equityChart_->Title = Tr("Equity and balance (includes deposits)");
+        equityChart_->NameA = Tr("Equity");
+        equityChart_->NameB = Tr("Balance");
         equityChart_->Size = Drawing::Size(330, 190);
         equityChart_->Margin = Windows::Forms::Padding(0, 0, 0, 16);
         right->Controls->Add(equityChart_);
         realizedChart_ = gcnew LineChart();
-        realizedChart_->Title = "Realized copier P/L (net of fees)";
-        realizedChart_->NameA = "Realized net";
+        realizedChart_->Title = Tr("Realized copier P/L (net of fees)");
+        realizedChart_->NameA = Tr("Realized net");
         realizedChart_->Size = Drawing::Size(330, 190);
         right->Controls->Add(realizedChart_);
         split->Panel2->Controls->Add(right);
@@ -177,22 +177,22 @@ public:
         stepButtons_ = gcnew array<Button^>(6);
         stepLabels_ = gcnew array<String^>(6);
         stepPages_ = gcnew array<int>(6);
-        AddStep(steps, 0, "Add your free license key. It unlocks AI review, shared formats and updates.", "Open Settings", 6);
-        AddStep(steps, 1, "Sign in to Telegram with your own account.", "Open Telegram sources", 1);
-        AddStep(steps, 2, "Tick the channels or groups you want to copy.", "Choose channels", 1);
-        AddStep(steps, 3, "Start MetaTrader 5, log in to your broker and approve the pairing.", "Open MetaTrader", 2);
-        AddStep(steps, 4, "Check what Pipkite reads in each channel, then press Start copying.", "Open Signal rules", 3);
-        AddStep(steps, 5, "Set the max spread and slippage for each symbol you trade.", "Open Execution policy", 4);
+        AddStep(steps, 0, Tr("Add your free license key. It unlocks AI review, shared formats and updates."), Tr("Open Settings"), 6);
+        AddStep(steps, 1, Tr("Sign in to Telegram with your own account."), Tr("Open Telegram sources"), 1);
+        AddStep(steps, 2, Tr("Tick the channels or groups you want to copy."), Tr("Choose channels"), 1);
+        AddStep(steps, 3, Tr("Start MetaTrader 5, log in to your broker and approve the pairing."), Tr("Open MetaTrader"), 2);
+        AddStep(steps, 4, Tr("Check what Pipkite reads in each channel, then press Start copying."), Tr("Open Signal rules"), 3);
+        AddStep(steps, 5, Tr("Set the max spread and slippage for each symbol you trade."), Tr("Open Execution policy"), 4);
         steps->Visible = false;
         steps_ = steps;
         setupProgress_ = L::Text("");
         setupProgress_->Font = Theme::BodyBold;
         setupNext_ = L::Text("");
-        setupGo_ = L::Btn("Open", "accent", "Go to the page for the next setup step.");
+        setupGo_ = L::Btn(Tr("Open"), "accent", Tr("Go to the page for the next setup step."));
         setupGo_->Click += gcnew EventHandler(this, &DashboardPage::OnSetupGo);
-        setupToggle_ = L::Btn("Show all steps", nullptr, "Show or hide every setup step.");
+        setupToggle_ = L::Btn(Tr("Show all steps"), nullptr, Tr("Show or hide every setup step."));
         setupToggle_->Click += gcnew EventHandler(this, &DashboardPage::OnSetupToggle);
-        Button^ hide = L::Btn("Hide", nullptr, "Hide the Get started list. You can show it again in Settings.");
+        Button^ hide = L::Btn(Tr("Hide"), nullptr, Tr("Hide the Get started list. You can show it again in Settings."));
         hide->Click += gcnew EventHandler(this, &DashboardPage::OnHideSetup);
         FlowLayoutPanel^ line = gcnew FlowLayoutPanel();
         line->AutoSize = true;
@@ -205,7 +205,7 @@ public:
         body->AutoSize = true;
         body->Controls->Add(line);
         body->Controls->Add(steps);
-        setup_ = L::Group("Get started", body);
+        setup_ = L::Group(Tr("Get started"), body);
         setup_->Dock = DockStyle::Top;
         setup_->Visible = false;
         setupWrap_ = gcnew Panel();
@@ -221,7 +221,7 @@ public:
         Controls->Add(profitHeader);
         Controls->Add(cards_);
         Controls->Add(setupWrap_);
-        Header("Dashboard", "Live status of copying, your account and every signal.", this);
+        Header(Tr("Dashboard"), Tr("Live status of copying, your account and every signal."), this);
         // small screens: the page scrolls rather than squeezing the feed and charts (see UpdateScrollArea)
         AutoScroll = true;
 
@@ -246,33 +246,34 @@ public:
         UpdateSetup(J::Obj(s, "setup"));
         JObj^ tg = J::Obj(s, "telegram");
         String^ tgs = J::Str(tg, "state");
-        telegram_->Set(TelegramText(tgs), J::Str(tg, "user") != "" ? J::Str(tg, "user") : J::Str(tg, "error"),
+        telegram_->Set(TelegramText(tgs), J::Str(tg, "user") != "" ? J::Str(tg, "user") : I18n::Engine(J::Str(tg, "error")),
                        tgs == "Ready" ? Theme::Success : (tgs == "LibraryMissing" || tgs == "Error" || tgs == "Closed") ? Theme::Danger : Theme::Warning);
         JObj^ br = J::Obj(s, "bridge");
         JObj^ acc = J::Obj(s, "account");
         JObj^ bound = J::Obj(s, "boundAccount");
         if (acc != nullptr) {
             JObj^ key = J::Obj(acc, "account");
-            account_->Set("#" + J::Str(key, "login"), J::Str(key, "server") + (J::Bool(br, "healthy") ? " - connected" : " - heartbeat missing"),
+            account_->Set("#" + J::Str(key, "login"), J::Str(key, "server") + (J::Bool(br, "healthy") ? Tr(" - connected") : Tr(" - heartbeat missing")),
                           J::Bool(br, "healthy") ? Theme::Success : Theme::Danger);
         } else if (bound != nullptr) {
-            account_->Set("#" + J::Str(bound, "login"), J::Str(bound, "server") + " - terminal not connected", Theme::Warning);
+            account_->Set("#" + J::Str(bound, "login"), J::Str(bound, "server") + Tr(" - terminal not connected"), Theme::Warning);
         } else {
-            account_->Set("Not paired", J::Str(br, "status"), Theme::TextMuted);
+            account_->Set(Tr("Not paired"), I18n::Engine(J::Str(br, "status")), Theme::TextMuted);
         }
         String^ mode = J::Str(s, "mode");
         String^ blocked = J::Str(s, "dispatchBlockedReason");
         const bool userPaused = J::Bool(s, "userPaused");
-        mode_->Set(userPaused ? "Paused" : blocked == "" ? "Live" : "Not ready", blocked == "" ? "Ready to copy" : blocked,
+        mode_->Set(userPaused ? Tr("Paused") : blocked == "" ? Tr("Live") : Tr("Not ready"), blocked == "" ? Tr("Ready to copy") : I18n::Engine(blocked),
                    blocked == "" && !userPaused ? Theme::Success : Theme::Warning);
         JObj^ h = J::Obj(s, "health");
         bool journalOk = J::Bool(h, "journalHealthy", true);
-        health_->Set(journalOk ? "Journal OK" : "Journal FAILED", J::Int(h, "diskFreeMb").ToString("N0") + " MB free" + (J::Arr(h, "staleQuotes")->Length > 0 ? " - stale quotes" : ""),
+        health_->Set(journalOk ? Tr("Journal OK") : Tr("Journal FAILED"), I18n::F("{0} MB free", J::Int(h, "diskFreeMb").ToString("N0")) + (J::Arr(h, "staleQuotes")->Length > 0 ? Tr(" - stale quotes") : ""),
                      journalOk ? Theme::Success : Theme::Danger);
         JObj^ m = J::Obj(s, "metrics");
         JObj^ e2e = J::Obj(m, "e2eMs");
         if (J::Int(e2e, "n") > 0) latency_->AddSpark(J::Num(e2e, "p50"));
-        latency_->Set(J::Int(e2e, "n") > 0 ? J::Fmt(J::Num(e2e, "p95"), 1) + " ms" : "-", J::Int(e2e, "n") > 0 ? "p50 " + J::Fmt(J::Num(e2e, "p50"), 1) + " ms, n=" + J::Str(e2e, "n") : "no executions measured yet",
+        latency_->Set(J::Int(e2e, "n") > 0 ? I18n::F("{0} ms", J::Fmt(J::Num(e2e, "p95"), 1)) : "-",
+                      J::Int(e2e, "n") > 0 ? I18n::F("p50 {0} ms, n={1}", J::Fmt(J::Num(e2e, "p50"), 1), J::Str(e2e, "n")) : Tr("no executions measured yet"),
                       Theme::Text);
         array<JObj^>^ lm = {J::Obj(m, "parseUs"), J::Obj(m, "decisionMs"), J::Obj(m, "journalMs"), e2e, J::Obj(m, "brokerMs")};
         for (int r = 0; r < 5; ++r) {
@@ -295,11 +296,13 @@ public:
         JObj^ t = J::Obj(p, "copierToday");
         JObj^ w = J::Obj(p, "copierWeek");
         today_->AddSpark(J::Num(t, "net"));
-        today_->Set(Money(J::Num(t, "net"), cur), "fees " + J::Fmt(J::Num(t, "commission") + J::Num(t, "fee") + J::Num(t, "swap"), 2) + (J::Int(t, "unresolved") > 0 ? ", unresolved " + J::Str(t, "unresolved") : ""),
+        today_->Set(Money(J::Num(t, "net"), cur),
+                    I18n::F("fees {0}", J::Fmt(J::Num(t, "commission") + J::Num(t, "fee") + J::Num(t, "swap"), 2)) +
+                        (J::Int(t, "unresolved") > 0 ? I18n::F(", unresolved {0}", J::Str(t, "unresolved")) : ""),
                     J::Num(t, "net") >= 0 ? Theme::Success : Theme::Danger);
-        week_->Set(Money(J::Num(w, "net"), cur), J::Str(w, "deals") + " deals", J::Num(w, "net") >= 0 ? Theme::Success : Theme::Danger);
-        exposure_->Set(J::Fmt(J::Num(p, "copierOpenLots"), 2) + " lots", J::Str(p, "copierOpenPositions") + " positions", Theme::Text);
-        freshness_->Set(fresh ? "Live" : (acc == nullptr ? "Offline" : "Stale - not live"), fresh ? Theme::Success : Theme::Warning);
+        week_->Set(Money(J::Num(w, "net"), cur), I18n::F("{0} deals", J::Str(w, "deals")), J::Num(w, "net") >= 0 ? Theme::Success : Theme::Danger);
+        exposure_->Set(I18n::F("{0} lots", J::Fmt(J::Num(p, "copierOpenLots"), 2)), I18n::F("{0} positions", J::Str(p, "copierOpenPositions")), Theme::Text);
+        freshness_->Set(fresh ? Tr("Live") : (acc == nullptr ? Tr("Offline") : Tr("Stale - not live")), fresh ? Theme::Success : Theme::Warning);
 
         JObj^ c = J::Obj(s, "counts");
         SetText(pendingVal_, J::Str(c, "pendingReview", "0"));
@@ -318,9 +321,9 @@ public:
             errors_->Items->Clear();
             for each (Object^ o in J::Arr(s, "errors")) {
                 JObj^ e = J::Obj(o);
-                errors_->Items->Add(J::ShortTime(J::Int(e, "at")) + "  " + J::Str(e, "message"));
+                errors_->Items->Add(J::ShortTime(J::Int(e, "at")) + "  " + I18n::Engine(J::Str(e, "message")));
             }
-            if (errors_->Items->Count == 0) errors_->Items->Add("No recent errors");
+            if (errors_->Items->Count == 0) errors_->Items->Add(Tr("No recent errors"));
             errors_->EndUpdate();
         }
         UpdateFeed(J::Arr(s, "feed"));
@@ -400,22 +403,22 @@ private:
             all = all && done[i];
             if (done[i]) ++doneCount;
             else if (next < 0) next = i;
-            stepBadges_[i]->Set(done[i] ? "Done" : "To do", done[i] ? Theme::Success : Theme::Warning);
+            stepBadges_[i]->Set(done[i] ? Tr("Done") : Tr("To do"), done[i] ? Theme::Success : Theme::Warning);
             if (stepButtons_[i]->Visible == done[i]) stepButtons_[i]->Visible = !done[i];
         }
-        String^ parsers = "5.  Check what Pipkite reads in each channel, then press Start copying.";
-        for (int i = 0; i < missing->Length; ++i) parsers += (i == 0 ? " No format yet: " : ", ") + Convert::ToString(missing[i]);
+        String^ parsers = "5.  " + Tr("Check what Pipkite reads in each channel, then press Start copying.");
+        for (int i = 0; i < missing->Length; ++i) parsers += (i == 0 ? Tr(" No format yet: ") : ", ") + Convert::ToString(missing[i]);
         for (int i = 0; i < pending->Length; ++i) {
-            String^ sep = i > 0 ? ", " : missing->Length > 0 ? ". Not copying yet: " : " Not copying yet: ";
+            String^ sep = i > 0 ? ", " : missing->Length > 0 ? Tr(". Not copying yet: ") : Tr(" Not copying yet: ");
             parsers += sep + Convert::ToString(pending[i]);
         }
         SetText(stepTexts_[4], parsers);
-        String^ limits = "6.  Set the max spread and slippage for each symbol you trade.";
-        for (int i = 0; i < noLimits->Length; ++i) limits += (i == 0 ? " No limits yet for: " : ", ") + Convert::ToString(noLimits[i]);
+        String^ limits = "6.  " + Tr("Set the max spread and slippage for each symbol you trade.");
+        for (int i = 0; i < noLimits->Length; ++i) limits += (i == 0 ? Tr(" No limits yet for: ") : ", ") + Convert::ToString(noLimits[i]);
         SetText(stepTexts_[5], limits);
-        SetText(setupProgress_, doneCount.ToString() + " of " + done->Length.ToString() + " done");
+        SetText(setupProgress_, I18n::F("{0} of {1} done", doneCount, done->Length));
         if (next >= 0) {
-            SetText(setupNext_, "Next: " + stepTexts_[next]->Text->Substring(4));  // without the "N.  " prefix
+            SetText(setupNext_, Tr("Next: ") + stepTexts_[next]->Text->Substring(4));  // without the "N.  " prefix
             if (setupGo_->Text != stepLabels_[next]) setupGo_->Text = stepLabels_[next];
             nextPage_ = stepPages_[next];
         }
@@ -446,16 +449,16 @@ private:
     }
     void OnSetupToggle(Object^, EventArgs^) {
         steps_->Visible = !steps_->Visible;
-        setupToggle_->Text = steps_->Visible ? "Hide steps" : "Show all steps";
+        setupToggle_->Text = steps_->Visible ? Tr("Hide steps") : Tr("Show all steps");
         UpdateScrollArea();
     }
 
     static String^ TelegramText(String^ s) {
-        if (s == "Ready") return "Connected";
-        if (s == "LibraryMissing") return "TDLib missing";
-        if (s == "NotConfigured") return "Not configured";
-        if (s == "WaitPhone" || s == "WaitCode" || s == "WaitPassword") return "Sign-in needed";
-        return s;
+        if (s == "Ready") return Tr("Connected");
+        if (s == "LibraryMissing") return Tr("TDLib missing");
+        if (s == "NotConfigured") return Tr("Not configured");
+        if (s == "WaitPhone" || s == "WaitCode" || s == "WaitPassword") return Tr("Sign-in needed");
+        return I18n::Engine(s);
     }
     static String^ Money(double v, String^ cur) { return v.ToString("N2") + (String::IsNullOrEmpty(cur) ? "" : " " + cur); }
     static void SetText(Label^ l, String^ t) {
@@ -505,10 +508,10 @@ private:
         }
         feedItems_ = shown->ToArray();  // row index = position here (double-click opens it)
         feed_->EmptyText = items->Length > shown->Count
-                               ? "No accepted signals right now. Rejected, ignored and held signals are in History."
-                               : hasSources_ ? "No new signals since Pipkite started. New ones from your channels appear here; earlier ones are in History."
-                               : "No signals yet. Add a Telegram source and keep Pipkite running; new messages from your chats appear here. "
-                                 "Use Signal rules to test a sample without sending anything.";
+                               ? Tr("No accepted signals right now. Rejected, ignored and held signals are in History.")
+                               : hasSources_ ? Tr("No new signals since Pipkite started. New ones from your channels appear here; earlier ones are in History.")
+                               : Tr("No signals yet. Add a Telegram source and keep Pipkite running; new messages from your chats appear here. "
+                                 "Use Signal rules to test a sample without sending anything.");
         String^ selected = feed_->SelectedRows->Count > 0 ? dynamic_cast<String^>(feed_->SelectedRows[0]->Tag) : nullptr;
         feed_->SuspendLayout();
         feed_->Rows->Clear();
@@ -528,8 +531,8 @@ private:
             String^ symbol = J::Str(f, "symbol") == "" ? "-" : J::Str(f, "symbol");
             int idx = feed_->Rows->Add(gcnew array<Object^>{J::ShortTime(J::Int(f, "at")), J::Str(f, "source"), symbol, J::Str(f, "side"), J::Has(f, "lots") ? J::Fmt(J::Num(f, "lots"), 2) : "",
                                                               entry, J::Has(f, "sl") ? J::Fmt(J::Num(f, "sl")) : "", tps, J::Str(f, "state"), J::Str(f, "commandState"), fill, tickets,
-                                                              J::Has(f, "spread") ? J::Fmt(J::Num(f, "spread")) : "", J::Has(f, "latencyMs") ? J::Fmt(J::Num(f, "latencyMs"), 1) + " ms" : "",
-                                                              AiText(f), J::Str(f, "parser"), J::Str(f, "reason")});
+                                                              J::Has(f, "spread") ? J::Fmt(J::Num(f, "spread")) : "", J::Has(f, "latencyMs") ? I18n::F("{0} ms", J::Fmt(J::Num(f, "latencyMs"), 1)) : "",
+                                                              AiText(f), J::Str(f, "parser"), I18n::Engine(J::Str(f, "reason"))});
             feed_->Rows[idx]->Tag = J::Str(f, "key");
             feed_->Rows[idx]->Cells["ai"]->ToolTipText = AiTooltip(f);  // full verdict + reasons on hover
             if (selected != nullptr && selected == J::Str(f, "key")) feed_->Rows[idx]->Selected = true;
@@ -539,15 +542,30 @@ private:
 
     void OnCellFormatting(Object^, DataGridViewCellFormattingEventArgs^ e) {
         String^ col = feed_->Columns[e->ColumnIndex]->Name;
-        if (col == "state" || col == "command") e->CellStyle->ForeColor = Theme::StateColor(dynamic_cast<String^>(e->Value));
-        else if (col == "ai") e->CellStyle->ForeColor = AiColor(dynamic_cast<String^>(e->Value));
+        // the cells hold the engine's words: colour from them, then show them translated
+        String^ raw = dynamic_cast<String^>(e->Value);
+        if (col == "state" || col == "command") {
+            e->CellStyle->ForeColor = Theme::StateColor(raw);
+            e->Value = I18n::Engine(raw);
+            e->FormattingApplied = true;
+        } else if (col == "ai") {
+            e->CellStyle->ForeColor = AiColor(raw);
+            e->Value = AiShown(raw);
+            e->FormattingApplied = true;
+        }
+    }
+    // "Good 0.82" -> the verdict word translated, the score kept
+    static String^ AiShown(String^ raw) {
+        if (String::IsNullOrEmpty(raw)) return raw;
+        const int space = raw->IndexOf(' ');
+        return space < 0 ? I18n::Engine(raw) : I18n::Engine(raw->Substring(0, space)) + raw->Substring(space);
     }
 
     // AI verdict as shown in the feed: "Good 0.82", "Uncertain", "Checking...", "-".
     static String^ AiText(JObj^ f) {
         String^ v = J::Str(f, "ai");
         if (v == "" || v == "Off") return "-";
-        if (v == "Pending") return "Checking...";
+        if (v == "Pending") return "Checking...";  // shown translated by AiShown
         JObj^ d = J::Obj(f, "aiDetail");
         if (d != nullptr && J::Has(d, "score")) return v + " " + J::Fmt(J::Num(d, "score"), 2);
         return v;
@@ -564,13 +582,13 @@ private:
         JObj^ d = J::Obj(f, "aiDetail");
         if (d == nullptr) {
             String^ v = J::Str(f, "ai");
-            return v == "Pending" ? "Waiting for the backend's assessment..." : v == "Off" || v == "" ? "No AI assessment for this signal." : v;
+            return v == "Pending" ? Tr("Waiting for the backend's assessment...") : v == "Off" || v == "" ? Tr("No AI assessment for this signal.") : I18n::Engine(v);
         }
-        String^ t = "Verdict: " + J::Str(d, "verdict");
-        if (J::Has(d, "score")) t += "   Score: " + J::Fmt(J::Num(d, "score"), 2) + (J::Bool(d, "scoreCalibrated") ? " (calibrated)" : "");
+        String^ t = Tr("Verdict: ") + I18n::Engine(J::Str(d, "verdict"));
+        if (J::Has(d, "score")) t += Tr("   Score: ") + J::Fmt(J::Num(d, "score"), 2) + (J::Bool(d, "scoreCalibrated") ? Tr(" (calibrated)") : "");
         if (J::Str(d, "provider") != "") t += "   (" + J::Str(d, "provider") + ")";
         for each (Object^ r in J::Arr(d, "reasons")) t += "\n- " + Convert::ToString(r);
-        if (J::Str(d, "unavailableReason") != "") t += "\n" + J::Str(d, "unavailableReason");
+        if (J::Str(d, "unavailableReason") != "") t += "\n" + I18n::Engine(J::Str(d, "unavailableReason"));
         return t;
     }
 

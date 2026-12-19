@@ -14,17 +14,22 @@ public:
         FlowLayoutPanel^ bar = L::Row();
         bar->Padding = Windows::Forms::Padding(16, 0, 16, 4);
         search_ = L::Box(280);
-        search_->AccessibleName = "Search history";
+        search_->AccessibleName = Tr("Search history");
         search_->KeyDown += gcnew KeyEventHandler(this, &HistoryPage::OnSearchKey);
-        state_ = L::Combo(150, gcnew array<String^>{"(any state)", "Dispatched", "Previewed", "Waiting", "Review", "Rejected", "Ignored", "Expired", "Historical", "Planned", "Validated"});
-        Button^ go = L::Btn("Search", "accent", "Find past messages by text and state.");
+        // the engine filters by its own state names; the list shows them translated
+        states_ = gcnew array<String^>{"", "Dispatched", "Previewed", "Waiting", "Review", "Rejected", "Ignored", "Expired", "Historical", "Planned", "Validated"};
+        array<String^>^ stateNames = gcnew array<String^>(states_->Length);
+        stateNames[0] = Tr("(any state)");
+        for (int i = 1; i < states_->Length; ++i) stateNames[i] = I18n::Engine(states_[i]);
+        state_ = L::Combo(150, stateNames);
+        Button^ go = L::Btn(Tr("Search"), "accent", Tr("Find past messages by text and state."));
         go->Click += gcnew EventHandler(this, &HistoryPage::OnSearch);
-        Button^ csv = L::Btn("Export CSV...", nullptr, "Save the current results as a spreadsheet-friendly CSV file.");
+        Button^ csv = L::Btn(Tr("Export CSV..."), nullptr, Tr("Save the current results as a spreadsheet-friendly CSV file."));
         csv->Click += gcnew EventHandler(this, &HistoryPage::OnExportCsv);
-        Button^ json = L::Btn("Export JSON...", nullptr, "Save the current results as a JSON file.");
+        Button^ json = L::Btn(Tr("Export JSON..."), nullptr, Tr("Save the current results as a JSON file."));
         json->Click += gcnew EventHandler(this, &HistoryPage::OnExportJson);
         count_ = L::Text("", "muted");
-        bar->Controls->Add(L::Text("Search"));
+        bar->Controls->Add(L::Text(Tr("Search")));
         bar->Controls->Add(search_);
         bar->Controls->Add(state_);
         bar->Controls->Add(go);
@@ -35,16 +40,16 @@ public:
         grid_ = gcnew BufferedGrid();
         grid_->Dock = DockStyle::Fill;
         grid_->VirtualMode = true;
-        grid_->AccessibleName = "Signal history";
-        grid_->AddCol("at", "Time", 140);
-        grid_->AddCol("source", "Source", 150);
-        grid_->AddCol("symbol", "Symbol", 80);
-        grid_->AddCol("side", "Side", 60);
-        grid_->AddCol("state", "State", 90);
-        grid_->AddCol("status", "Parse status", 95);
-        grid_->AddCol("parser", "Parser", 150);
-        grid_->AddCol("preview", "Message", 280);
-        DataGridViewTextBoxColumn^ r = grid_->AddCol("reason", "Reason", 300);
+        grid_->AccessibleName = Tr("Signal history");
+        grid_->AddCol("at", Tr("Time"), 140);
+        grid_->AddCol("source", Tr("Source"), 150);
+        grid_->AddCol("symbol", Tr("Symbol"), 80);
+        grid_->AddCol("side", Tr("Side"), 60);
+        grid_->AddCol("state", Tr("State"), 90);
+        grid_->AddCol("status", Tr("Parse status"), 95);
+        grid_->AddCol("parser", Tr("Parser"), 150);
+        grid_->AddCol("preview", Tr("Message"), 280);
+        DataGridViewTextBoxColumn^ r = grid_->AddCol("reason", Tr("Reason"), 300);
         r->AutoSizeMode = DataGridViewAutoSizeColumnMode::Fill;
         grid_->CellValueNeeded += gcnew DataGridViewCellValueEventHandler(this, &HistoryPage::OnCellValueNeeded);
         grid_->CellDoubleClick += gcnew DataGridViewCellEventHandler(this, &HistoryPage::OnDoubleClick);
@@ -56,7 +61,7 @@ public:
         body->Controls->Add(grid_);
         Controls->Add(body);
         Controls->Add(bar);
-        Header("History", "Every received message, how it was read and what was done. Old messages never become orders.", this);
+        Header(Tr("History"), Tr("Every received message, how it was read and what was done. Old messages never become orders."), this);
     }
 
     virtual void OnActivated() override {
@@ -66,6 +71,7 @@ public:
 private:
     TextBox^ search_;
     ComboBox^ state_;
+    array<String^>^ states_;
     Label^ count_;
     BufferedGrid^ grid_;
     Dictionary<int, array<Object^>^>^ pages_;
@@ -76,7 +82,7 @@ private:
     JObj^ Filter() {
         JObj^ p = J::New();
         p["text"] = search_->Text->Trim();
-        p["state"] = state_->SelectedIndex > 0 ? state_->Text : "";
+        p["state"] = state_->SelectedIndex > 0 ? states_[state_->SelectedIndex] : "";
         return p;
     }
 
@@ -92,7 +98,7 @@ private:
         Int64 n = J::Int(J::Obj(result), "count");
         grid_->RowCount = 0;
         grid_->RowCount = (int)Math::Min(n, (Int64)Int32::MaxValue);
-        count_->Text = n.ToString("N0") + " record(s)";
+        count_->Text = I18n::F("{0} record(s)", n.ToString("N0"));
     }
 
     ref class PageRequest {
@@ -140,18 +146,24 @@ private:
     void OnCellValueNeeded(Object^, DataGridViewCellValueEventArgs^ e) {
         JObj^ r = RowAt(e->RowIndex);
         if (r == nullptr) {
-            e->Value = e->ColumnIndex == 0 ? "loading..." : "";
+            e->Value = e->ColumnIndex == 0 ? Tr("loading...") : "";
             return;
         }
         String^ col = grid_->Columns[e->ColumnIndex]->Name;
         if (col == "at") e->Value = J::Time(J::Int(r, "at"));
         else if (col == "preview") e->Value = J::Str(r, "preview")->Replace("\n", " | ");
-        else e->Value = J::Str(r, col);
+        else if (col == "reason") e->Value = I18n::Engine(J::Str(r, col));
+        else e->Value = J::Str(r, col);  // state and status stay the engine's words here: OnFormat colours, then translates them
     }
 
     void OnFormat(Object^, DataGridViewCellFormattingEventArgs^ e) {
         String^ col = grid_->Columns[e->ColumnIndex]->Name;
-        if (col == "state" || col == "status") e->CellStyle->ForeColor = Theme::StateColor(dynamic_cast<String^>(e->Value));
+        if (col == "state" || col == "status") {
+            String^ raw = dynamic_cast<String^>(e->Value);
+            e->CellStyle->ForeColor = Theme::StateColor(raw);
+            e->Value = I18n::Engine(raw);
+            e->FormattingApplied = true;
+        }
     }
 
     void Open(int row) {
@@ -175,7 +187,7 @@ private:
 
     void Export(bool csv) {
         SaveFileDialog^ d = gcnew SaveFileDialog();
-        d->Filter = csv ? "CSV (*.csv)|*.csv" : "JSON (*.json)|*.json";
+        d->Filter = csv ? Tr("CSV (*.csv)|*.csv") : Tr("JSON (*.json)|*.json");
         d->FileName = csv ? "pipkite-history.csv" : "pipkite-history.json";
         if (d->ShowDialog(FindForm()) != DialogResult::OK) return;
         JObj^ p = J::New();
@@ -187,7 +199,7 @@ private:
     void OnExportJson(Object^, EventArgs^) { Export(false); }
     void OnExported(bool ok, Object^, String^ error) {
         if (!ok) return ShowError(error);
-        ShowInfo("Export", "Report exported (no secrets are included).");
+        ShowInfo(Tr("Export"), Tr("Report exported (no secrets are included)."));
     }
 };
 
