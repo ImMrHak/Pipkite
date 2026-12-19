@@ -9,9 +9,9 @@ const p95 = num(L, BENCH.ownOverheadP95Ms, 1);
 
 export const en = {
   meta: {
-    homeTitle: 'Free Telegram to MT5 Signal Copier | Pipkite',
+    homeTitle: 'Pipkite: Free Telegram to MT5 Signal Copier',
     homeDesc:
-      'Copy Telegram trading signals to MetaTrader 5 automatically in about 3 ms. Free Windows app that reads most signal formats, with AI review and one-click pause.',
+      'Pipkite is a free Windows app that copies Telegram signals to MetaTrader 5 in about 3 ms. Reads most signal formats, with AI review and one-click pause.',
     downloadTitle: `Download Pipkite ${VERSION} – Free Telegram MT5 Copier`,
     downloadDesc: `Download Pipkite ${VERSION} for Windows 10/11: a free Telegram to MetaTrader 5 signal copier. Installer or portable zip, with SHA-256 checksums.`,
     licenseTitle: 'Get a Free Pipkite License Key (No Card, Never Expires)',
@@ -95,7 +95,7 @@ export const en = {
   hero: {
     badgeNew: 'New',
     badge: (v: string) => `Version ${v} is out. Free for Windows`,
-    title: 'Telegram signals to MetaTrader 5 in',
+    title: 'Pipkite copies Telegram signals to MetaTrader 5 in',
     unit: 'ms',
     lead: 'Pipkite reads the channels you choose, understands every signal, checks it against your rules, and places the order in MT5 before you could even unlock your phone.',
     leadStrong: '100% free.',
@@ -448,7 +448,8 @@ export const en = {
         id: 'what-is',
         title: 'What is a Telegram to MT5 copier?',
         html: `<p>A Telegram to MT5 copier is software that watches Telegram channels or groups for trading signals and turns each one into an order in MetaTrader 5. A signal such as "GOLD BUY 4299–4295, SL 4282, TP 4307" is read, the symbol, direction, entry, stop-loss and take-profits are extracted, your own rules decide the size, and the order is sent to your broker through MT5.</p>
-<p>Copying by hand is slow and error-prone: by the time you've unlocked your phone, read the message and typed the order, the price has often moved. A copier removes that delay and the typos, and keeps working while you sleep.</p>`,
+<p>Copying by hand is slow and error-prone: by the time you've unlocked your phone, read the message and typed the order, the price has often moved. A copier removes that delay and the typos, and keeps working while you sleep.</p>
+<p>Pipkite is a free Telegram to MT5 copier for Windows 10 and 11. This guide sets it up from start to finish.</p>`,
       },
       {
         id: 'need',
