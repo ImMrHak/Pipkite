@@ -91,6 +91,7 @@
     <ClInclude Include="Lang\de.h" />
     <ClInclude Include="Lang\es.h" />
     <ClInclude Include="Lang\fr.h" />
+    <ClInclude Include="Lang\ru.h" />
     <ClInclude Include="Pages.h" />
     <ClInclude Include="DashboardPage.h" />
     <ClInclude Include="SourcesPage.h" />

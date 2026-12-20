@@ -3,7 +3,7 @@
 The website for [Pipkite](../README.md), the free Telegram to MetaTrader 5 signal copier.
 
 It has the landing page, the download page, the free license key page, a step-by-step setup guide, the
-changelog, privacy page and Contact Us page, in **English, French, Spanish and Arabic** (Arabic is right-to-left).
+changelog, privacy page and Contact Us page, in **English, French, Spanish, German, Russian and Arabic** (Arabic is right-to-left).
 
 Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). The result is plain static
 HTML with no third-party analytics. The optional Turnstile script loads when a visitor needs to verify a support request.
@@ -94,7 +94,8 @@ frontend/
 All the text is in `src/i18n/`. Edit `en.ts` first, then the same key in `fr.ts`, `es.ts` and `ar.ts`. The build
 fails if a language is missing a key, so nothing gets left untranslated by accident.
 
-The app's button names stay in English in every language, because the app itself is in English.
+Name the app's buttons and pages as the app shows them in that language (French, Spanish, German and Russian come from
+`Pipkite.WinForms/Lang/`). The app has no Arabic, so the Arabic pages keep the English names.
 
 ## Deploying
 

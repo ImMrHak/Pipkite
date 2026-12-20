@@ -208,7 +208,7 @@ formats (Pipkite's, or your own OpenAI, DeepSeek or other OpenAI-compatible key,
 **Diagnostics and connection**: **Keep a detailed log for troubleshooting** and **Open log folder** (see
 [Something wrong?](#something-wrong)).
 
-**Language.** Pipkite's window comes in English, French, Spanish and German. The first time, it uses your Windows
+**Language.** Pipkite's window comes in English, French, Spanish, German and Russian. The first time, it uses your Windows
 display language (English if Windows uses another one). To change it, pick one under **Settings > Appearance, startup
 and notifications > Language** and press **Apply**: Pipkite offers to reopen its window in the new language.
 Copying goes on while the window reopens. Messages from your channels are never translated, and numbers and dates
@@ -242,8 +242,9 @@ three. **Good** means 60% or more, **Bad** 40% or less, **Uncertain** in between
 first less often, so it can be Bad even when the reward is big. It's advice: it doesn't block trades. It's an
 estimate, it can be wrong, and it's not a promise of profit.
 
-With MetaTrader connected, the trend on H4, H1 and M15 moves that chance a little. The review also warns about a very
-tight or very wide stop and a spread that takes much of the stop or of the move to TP1. Without MetaTrader it can only
+With MetaTrader connected, the trend on H4, H1 and M15 moves that chance a little, and a TP1 and stop close together
+compared with one-minute price swings bring it nearer 50%: price jumps over such levels almost at random. The review
+also warns about a very tight or very wide stop and a spread that takes much of the stop or of the move to TP1. Without MetaTrader it can only
 use the signal's distances, so it says **Uncertain** at best.
 
 Only the signal (symbol, side, entry, SL, TPs) and recent price candles of that symbol (M1 to H4) are sent, never

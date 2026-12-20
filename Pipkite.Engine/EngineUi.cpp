@@ -516,7 +516,7 @@ json Engine::handleUiRequest(const std::string& method, const json& params) {
                     const int users = std::max(1, f.value("users", 1));
                     std::string name = trim(f.value("name", "Shared format"));
                     if (name.empty() || name.size() > 40 || !isValidUtf8(name)) name = "Shared format";
-                    shared.push_back({name + " (shared by " + std::to_string(users) + " Pipkite user" + (users == 1 ? ")" : "s)"), parser});
+                    shared.push_back({name + " (Pipkite users: " + std::to_string(users) + ")", parser});
                     sharedFormats_[tp.id] = {tp.toJson(), fx};
                     sharedUsers[tp.id] = users;
                 } catch (const std::exception&) {

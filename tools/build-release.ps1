@@ -25,7 +25,10 @@ function Run([string]$exe, [string[]]$argv) {
 }
 
 $stamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-$msbuild = "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\amd64\MSBuild.exe"
+# whichever Visual Studio edition is installed (Community, Professional, ...)
+$vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+$msbuild = Join-Path "$vs" "MSBuild\Current\Bin\amd64\MSBuild.exe"
+if (-not (Test-Path $msbuild)) { throw "MSBuild not found: install Visual Studio 2026 with the C++ desktop workload." }
 $sln = Join-Path $repo "Pipkite.sln"
 $bin = Join-Path $repo "x64\$Configuration"
 

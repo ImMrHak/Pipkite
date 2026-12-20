@@ -47,7 +47,7 @@ HttpResponse requestOnce(const std::string& method, const std::string& url, cons
         r.error = "only https:// addresses are allowed";
         return done();
     }
-    Handle session(WinHttpOpen(L"Pipkite/1.1.2", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
+    Handle session(WinHttpOpen(L"Pipkite/1.1.3", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
     if (!session.h) {
         r.error = "WinHttpOpen failed";
         return done();

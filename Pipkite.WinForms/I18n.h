@@ -5,6 +5,7 @@
 // numbers keep the Windows region format (CurrentCulture is never changed).
 
 #include "Lang/de.h"
+#include "Lang/ru.h"
 #include "Lang/es.h"
 #include "Lang/fr.h"
 
@@ -51,8 +52,8 @@ inline void Fill(Dictionary<String^, String^>^ exact, List<Regex^>^ patterns, Li
 public ref class I18n abstract sealed {
 public:
     // Languages offered in Settings, in this order. Names are in their own language, never translated.
-    static array<String^>^ Codes() { return gcnew array<String^>{"en", "fr", "es", "de"}; }
-    static array<String^>^ Names() { return gcnew array<String^>{"English", L"Français", L"Español", "Deutsch"}; }
+    static array<String^>^ Codes() { return gcnew array<String^>{"en", "fr", "es", "de", "ru"}; }
+    static array<String^>^ Names() { return gcnew array<String^>{"English", L"Français", L"Español", "Deutsch", L"Русский"}; }
     static property String^ Language {
         String^ get() { return language_ == nullptr ? "en" : language_; }
     }
@@ -101,6 +102,9 @@ public:
         } else if (code == "de") {
             LangDetail::Fill(ui_, nullptr, nullptr, Lang::kDe, sizeof(Lang::kDe) / sizeof(Lang::kDe[0]));
             LangDetail::Fill(engineExact_, enginePatterns_, engineText_, Lang::kDeEngine, sizeof(Lang::kDeEngine) / sizeof(Lang::kDeEngine[0]));
+        } else if (code == "ru") {
+            LangDetail::Fill(ui_, nullptr, nullptr, Lang::kRu, sizeof(Lang::kRu) / sizeof(Lang::kRu[0]));
+            LangDetail::Fill(engineExact_, enginePatterns_, engineText_, Lang::kRuEngine, sizeof(Lang::kRuEngine) / sizeof(Lang::kRuEngine[0]));
         }
         try {
             Threading::Thread::CurrentThread->CurrentUICulture = Globalization::CultureInfo::GetCultureInfo(code);
@@ -127,7 +131,7 @@ public:
     static String^ Engine(String^ text) { return Engine(text, 0); }
 
 private:
-    static literal String^ kChoiceFile = "ui-language.txt";
+    literal String^ kChoiceFile = "ui-language.txt";
     static String^ language_;
     static Dictionary<String^, String^>^ ui_;
     static Dictionary<String^, String^>^ engineExact_;

@@ -59,6 +59,9 @@
     <ClInclude Include="Lang\fr.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Lang\ru.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Json.h">
       <Filter>Header Files</Filter>
     </ClInclude>

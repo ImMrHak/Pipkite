@@ -107,9 +107,13 @@ www.{$SITE_DOMAIN:localhost} {
 	handle_errors 404 {
 		@fr path /fr /fr/*
 		@es path /es /es/*
+		@de path /de /de/*
+		@ru path /ru /ru/*
 		@ar path /ar /ar/*
 		rewrite @fr /fr/404.html
 		rewrite @es /es/404.html
+		rewrite @de /de/404.html
+		rewrite @ru /ru/404.html
 		rewrite @ar /ar/404.html
 		rewrite * /404.html
 		file_server

@@ -52,7 +52,9 @@ foreach ($f in $signTool, $engine, $trusted) {
     if (-not (Test-Path $f)) { throw "Missing $f. Build the solution ($Configuration|x64) first, or use the parser toolkit from the admin." }
 }
 if (-not (Test-Path $module)) {
-    $msbuild = 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\amd64\MSBuild.exe'
+    # whichever Visual Studio edition is installed (Community, Professional, ...)
+    $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+    $msbuild = Join-Path "$vs" 'MSBuild\Current\Bin\amd64\MSBuild.exe'
     if (-not (Test-Path $msbuild)) { throw "Missing $module. Build Pipkite.Plugin.Template ($Configuration|x64) first." }
     & $msbuild (Join-Path $repo 'Pipkite.Plugin.Template\Pipkite.Plugin.Template.vcxproj') "-p:Configuration=$Configuration" '-p:Platform=x64' "-p:SolutionDir=$repo\" -m -nologo -v:minimal
     if ($LASTEXITCODE -ne 0) { throw 'Building the template parser failed.' }

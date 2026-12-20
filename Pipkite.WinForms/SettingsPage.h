@@ -178,7 +178,7 @@ public:
         healthText_ = L::Wrap("", nullptr, 900);
         healthText_->Font = Theme::Mono;
         dg->Controls->Add(healthText_);
-        dg->Controls->Add(L::Text("Pipkite 1.1.2", "muted"));
+        dg->Controls->Add(L::Text("Pipkite 1.1.3", "muted"));
         stack->Controls->Add(L::Group(Tr("Diagnostics and connection"), dg));
         Controls->Add(stack);
         Header(Tr("Settings"), Tr("Appearance, startup, local data, updates, signal formats and AI help."), this);

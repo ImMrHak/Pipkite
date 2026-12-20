@@ -1071,7 +1071,7 @@ const wchar_t* const kDeEngine[][2] = {
     {L" (not in MetaTrader's symbol list)", L" (nicht in der Symbolliste von MetaTrader)"},
     {L"Response too large for one frame; narrow the query (smaller page or date range)", L"Antwort zu groß für einen Block; Abfrage eingrenzen (kleinere Seite oder Zeitspanne)"},
     {L"Shared format", L"Geteiltes Format"},
-    {L"{0} (shared by {1} Pipkite user{2}", L"{0} (geteilt von {1} Pipkite-Account{2}"},
+    {L"{0} (Pipkite users: {1})", L"{0} (Pipkite-Nutzer: {1})"},
     {L"Your taught format", L"Ihr angelerntes Format"},
     {L"{0} (native module)", L"{0} (natives Modul)"},
     {L"Far from today's price {0}: check this reading", L"Weit vom heutigen Kurs {0} entfernt: Auswertung prüfen"},

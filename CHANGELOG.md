@@ -1,9 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.1.3
 
-- **Pipkite's window now speaks French, Spanish and German.** It follows your Windows language; change it in
+- **Pipkite's window now speaks French, Spanish, German and Russian.** It follows your Windows language; change it in
   Settings > Language.
+- **New parser signing key.** Update to this version to receive new custom parsers. Parsers you already have keep
+  working.
+- **The website is now in German and Russian too**, and its French and Spanish pages name the buttons as the app shows them.
+- **A more accurate AI review.** A TP1 and stop loss close together compared with one-minute price swings now get a
+  chance nearer 50%: such tight setups were rated too high. The new model was also checked on five more years of gold
+  prices.
 
 ## 1.1.2
 

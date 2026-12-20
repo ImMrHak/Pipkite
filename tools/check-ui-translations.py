@@ -16,7 +16,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 UI_DIR = ROOT / "Pipkite.WinForms"
 LANG_DIR = UI_DIR / "Lang"
-LANGS = {"fr": "Fr", "es": "Es", "de": "De"}
+LANGS = {"fr": "Fr", "es": "Es", "de": "De", "ru": "Ru"}
 
 # engine files whose text reaches the window, and the calls that carry it there
 ENGINE_FILES = [

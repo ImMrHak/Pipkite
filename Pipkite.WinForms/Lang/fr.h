@@ -1071,7 +1071,7 @@ const wchar_t* const kFrEngine[][2] = {
     {L" (not in MetaTrader's symbol list)", L" (absent de la liste des symboles de MetaTrader)"},
     {L"Response too large for one frame; narrow the query (smaller page or date range)", L"Réponse trop grande pour un seul envoi ; réduisez la requête (page ou période plus petite)"},
     {L"Shared format", L"Format partagé"},
-    {L"{0} (shared by {1} Pipkite user{2}", L"{0} (partagé par {1} utilisateur{2}"},
+    {L"{0} (Pipkite users: {1})", L"{0} (utilisateurs de Pipkite : {1})"},
     {L"Your taught format", L"Votre format appris"},
     {L"{0} (native module)", L"{0} (module natif)"},
     {L"Far from today's price {0}: check this reading", L"Loin du prix du jour {0} : vérifiez cette lecture"},

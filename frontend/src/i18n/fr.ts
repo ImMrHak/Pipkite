@@ -20,7 +20,7 @@ export const fr: Dict = {
     guideDesc:
       'Guide pas à pas pour copier les signaux Telegram vers MetaTrader 5 : connecter Telegram et MT5, choisir le format de chaque canal, régler le risque, tester sans risque.',
     changelogTitle: `Journal des versions Pipkite – Nouveautés ${VERSION}`,
-    changelogDesc: `Notes de version de Pipkite, le copieur Telegram vers MT5 gratuit. Dernière version : ${VERSION} : correctifs de sécurité issus d’un audit signalé en privé.`,
+    changelogDesc: `Notes de version de Pipkite, le copieur Telegram vers MT5 gratuit. Dernière version : ${VERSION} : la fenêtre de Pipkite en français, espagnol, allemand et russe.`,
     securityThanksTitle: 'Remerciements sécurité – Ceux qui ont rendu Pipkite plus sûr',
     securityThanksDesc:
       'Les personnes qui ont trouvé et signalé en privé des problèmes de sécurité dans Pipkite, le copieur Telegram vers MT5 gratuit, et comment en signaler un vous-même.',
@@ -124,8 +124,8 @@ export const fr: Dict = {
     setupTitle: 'Une seule configuration, avec un assistant guidé',
     steps: [
       { title: 'Connectez Telegram', text: 'Connectez-vous avec votre propre compte Telegram et cochez les canaux ou groupes à copier. Les codes de connexion ne sont jamais stockés.' },
-      { title: 'Connectez MetaTrader 5', text: 'Cliquez sur « Start MetaTrader ». Pipkite installe son Expert Advisor, ouvre votre terminal et s’y associe.' },
-      { title: 'Vérifiez les signaux de chaque canal', text: 'Pipkite essaie chaque format sur les derniers messages du canal et montre ses signaux tels qu’il les lit. S’ils sont justes, cliquez sur Start copying. Sinon, choisissez un autre format ou apprenez-le à Pipkite avec un seul signal.' },
+      { title: 'Connectez MetaTrader 5', text: 'Cliquez sur « Démarrer MetaTrader ». Pipkite installe son Expert Advisor, ouvre votre terminal et s’y associe.' },
+      { title: 'Vérifiez les signaux de chaque canal', text: 'Pipkite essaie chaque format sur les derniers messages du canal et montre ses signaux tels qu’il les lit. S’ils sont justes, cliquez sur Lancer la copie. Sinon, choisissez un autre format ou apprenez-le à Pipkite avec un seul signal.' },
       { title: 'Fixez vos règles', text: 'Lots ou % de risque, spread max, horaires, zones d’entrée. La copie démarre dès que MT5 est associé ; pause ou reprise en un clic.' },
     ],
   },
@@ -187,7 +187,7 @@ export const fr: Dict = {
     lead: 'Le backend IA de Pipkite tourne déjà. Rien à installer, aucune clé d’API à acheter : ajoutez votre clé de licence gratuite et chaque signal reçoit un second avis.',
     points: [
       { title: 'Des verdicts clairs et expliqués', text: 'La chance estimée que le prix atteigne le TP1 avant le stop-loss : Bon à partir de 60 %, Mauvais à 40 % ou moins, avec les raisons.' },
-      { title: 'Un conseil, pas un ordre', text: 'Le verdict s’affiche à côté de chaque signal dans le flux en direct pour vous aider à juger un fournisseur. Activez-le ou non dans Execution policy.' },
+      { title: 'Un conseil, pas un ordre', text: 'Le verdict s’affiche à côté de chaque signal dans le flux en direct pour vous aider à juger un fournisseur. Activez-le ou non dans Règles d’exécution.' },
       { title: 'Seuls le signal et les prix du marché', text: 'Symbole, sens, entrée, SL et TP, plus les bougies de prix récentes de ce symbole. Jamais votre compte, votre solde, vos identifiants courtier, vos discussions ni le texte des messages. Les signaux sont conservés pour aider l’IA à apprendre.' },
     ],
     warnStrong: 'Encore jeune : l’IA peut se tromper.',
@@ -205,9 +205,9 @@ export const fr: Dict = {
       history: { label: 'Historique', text: 'Chaque message, comment il a été lu et ce qui a été fait, avec la raison. Export CSV ou JSON.' },
       metatrader: { label: 'MetaTrader', text: 'Lancez MT5 avec l’EA, validez l’association et choisissez le symbole de chaque canal.' },
       'execution-policy': { label: 'Règles d’exécution', text: 'Taille, take-profits, timing et limites. Chaque option a un « ? » qui l’explique.' },
-      'signal-rules': { label: 'Formats', text: 'Ce que Pipkite lit dans chaque canal, et Start copying en un clic. Choisissez un autre format ou apprenez-en un s’il ne lit pas juste.' },
+      'signal-rules': { label: 'Formats', text: 'Ce que Pipkite lit dans chaque canal, et Lancer la copie en un clic. Choisissez un autre format ou apprenez-en un s’il ne lit pas juste.' },
     },
-    note: 'L’interface de l’application est en anglais.',
+    note: 'Les écrans montrent l’interface anglaise ; l’application existe aussi en français, espagnol, allemand et russe.',
   },
 
   free: {
@@ -249,7 +249,7 @@ export const fr: Dict = {
       },
       {
         q: 'Comment copier automatiquement les signaux Telegram vers MT5 ?',
-        a: 'Installez Pipkite, connectez-vous avec votre compte Telegram et cochez les canaux à copier, cliquez sur « Start MetaTrader » pour attacher l’Expert Advisor de Pipkite et validez l’association, puis réglez votre taille de lot ou votre % de risque. Chaque canal montre ses derniers signaux tels que Pipkite les lit : s’ils sont justes, cliquez sur « Start copying ». Dès lors, les nouveaux signaux sont passés dans MT5 tout seuls. Mettez en pause ou reprenez la copie en un clic.',
+        a: 'Installez Pipkite, connectez-vous avec votre compte Telegram et cochez les canaux à copier, cliquez sur « Démarrer MetaTrader » pour attacher l’Expert Advisor de Pipkite et validez l’association, puis réglez votre taille de lot ou votre % de risque. Chaque canal montre ses derniers signaux tels que Pipkite les lit : s’ils sont justes, cliquez sur « Lancer la copie ». Dès lors, les nouveaux signaux sont passés dans MT5 tout seuls. Mettez en pause ou reprenez la copie en un clic.',
       },
       {
         q: 'Quelle est sa vitesse, honnêtement ?',
@@ -270,11 +270,11 @@ export const fr: Dict = {
       },
       {
         q: 'Dois-je configurer ou écrire un parser ?',
-        a: 'Non. Pipkite inclut des formats qui lisent la plupart des signaux (plusieurs langues, émojis, fourchettes d’entrée, plusieurs TP). Quand vous cochez un canal, Pipkite essaie chaque format sur ses messages récents, y compris les formats créés par d’autres utilisateurs de Pipkite pour ce même canal, et montre ses signaux tels que le meilleur les lit. Si aucun ne les lit correctement, marquez les éléments d’un signal pour l’apprendre à Pipkite, ou laissez l’IA proposer un format, puis vérifiez-le sur les messages récents. Vous pouvez toujours demander un parser sur mesure à l’équipe Pipkite. Un canal n’est copié qu’une fois ses premiers signaux vérifiés et « Start copying » cliqué.',
+        a: 'Non. Pipkite inclut des formats qui lisent la plupart des signaux (plusieurs langues, émojis, fourchettes d’entrée, plusieurs TP). Quand vous cochez un canal, Pipkite essaie chaque format sur ses messages récents, y compris les formats créés par d’autres utilisateurs de Pipkite pour ce même canal, et montre ses signaux tels que le meilleur les lit. Si aucun ne les lit correctement, marquez les éléments d’un signal pour l’apprendre à Pipkite, ou laissez l’IA proposer un format, puis vérifiez-le sur les messages récents. Vous pouvez toujours demander un parser sur mesure à l’équipe Pipkite. Un canal n’est copié qu’une fois ses premiers signaux vérifiés et « Lancer la copie » cliqué.',
       },
       {
         q: 'La revue IA a-t-elle toujours raison ?',
-        a: 'Non. Elle estime la chance que le prix atteigne le TP1 avant le stop-loss : d’abord d’après les distances du signal (un TP1 deux fois plus proche que le stop est atteint en premier environ deux fois sur trois), puis un peu d’après la tendance en H4, H1 et M15. Bon signifie 60 % ou plus, Mauvais 40 % ou moins. C’est une estimation, pas une promesse de gain, affichée comme un conseil à côté de chaque signal, et nous l’améliorons avec le temps.',
+        a: 'Non. Elle estime la chance que le prix atteigne le TP1 avant le stop-loss : d’abord d’après les distances du signal (un TP1 deux fois plus proche que le stop est atteint en premier environ deux fois sur trois), puis un peu d’après la tendance en H4, H1 et M15 ; un TP1 et un stop proches l’un de l’autre par rapport aux variations d’une minute la rapprochent de 50 %. Bon signifie 60 % ou plus, Mauvais 40 % ou moins. C’est une estimation, pas une promesse de gain, affichée comme un conseil à côté de chaque signal, et nous l’améliorons avec le temps.',
       },
       {
         q: 'L’IA voit-elle mon compte ?',
@@ -282,7 +282,7 @@ export const fr: Dict = {
       },
       {
         q: 'Quelles langues sont prises en charge ?',
-        a: 'Ce site est disponible en anglais, français, espagnol et arabe. L’application Pipkite elle-même est pour l’instant en anglais. Les signaux peuvent être en plusieurs langues : le format Universal lit l’anglais, le français, l’allemand, l’italien, l’espagnol, le portugais, l’arabe, le persan et le russe, un autre lit le turc et l’indonésien, et vous pouvez apprendre à Pipkite n’importe quel autre.',
+        a: 'Ce site est disponible en anglais, français, espagnol, allemand, russe et arabe. L’application Pipkite est en anglais, français, espagnol, allemand et russe ; elle suit la langue de Windows, et vous pouvez la changer dans Paramètres > Langue. Les signaux peuvent être en plusieurs langues : le format Universal lit l’anglais, le français, l’allemand, l’italien, l’espagnol, le portugais, l’arabe, le persan et le russe, un autre lit le turc et l’indonésien, et vous pouvez apprendre à Pipkite n’importe quel autre.',
       },
       {
         q: 'Mon PC doit-il rester allumé ?',
@@ -375,7 +375,7 @@ export const fr: Dict = {
     stepsTitle: 'Prêt en trois étapes',
     steps: [
       { title: 'Lancez l’installeur', text: `Ouvrez ${DOWNLOADS.installer.name}. Si SmartScreen apparaît, choisissez « Informations complémentaires → Exécuter quand même ».` },
-      { title: 'Ajoutez votre clé gratuite', text: 'L’assistant d’accueil demande votre clé de licence. Collez-la et cliquez sur « Validate & save ».' },
+      { title: 'Ajoutez votre clé gratuite', text: 'L’assistant d’accueil demande votre clé de licence. Collez-la et cliquez sur « Valider et enregistrer ».' },
       { title: 'Suivez l’assistant', text: 'Connectez Telegram, lancez MetaTrader, choisissez vos canaux et leur format, puis testez un signal.' },
     ],
     noKey: 'Pas encore de clé ? Obtenez-en une gratuitement',
@@ -387,7 +387,7 @@ export const fr: Dict = {
       'Un compte Telegram',
       '.NET Framework 4.8 (inclus dans Windows 10/11)',
     ],
-    reqNote: 'La veille, l’arrêt ou un terminal MT5 fermé suspendent la copie. Pour copier 24 h/24, utilisez un VPS Windows. L’interface de l’application est en anglais.',
+    reqNote: 'La veille, l’arrêt ou un terminal MT5 fermé suspendent la copie. Pour copier 24 h/24, utilisez un VPS Windows. L’application est en anglais, français, espagnol, allemand et russe.',
   },
 
   license: {
@@ -395,7 +395,7 @@ export const fr: Dict = {
     h1: 'Votre clé, gratuite et à vie',
     lead: 'Aucun paiement, aucune carte. La clé relie votre installation aux services en ligne de Pipkite :',
     unlocks: ['Revue IA de chaque signal', 'Formats partagés par d’autres utilisateurs et aide de l’IA pour les formats', 'Parsers sur mesure et mises à jour automatiques signées'],
-    skipHtml: 'L’application s’ouvre sans clé et lit les signaux avec ses formats intégrés, mais la revue IA, les formats partagés, les parsers sur mesure et les mises à jour en ont besoin. Ajoutez-la dans l’assistant d’accueil ou plus tard dans <strong>Settings → AI and licensing</strong>.',
+    skipHtml: 'L’application s’ouvre sans clé et lit les signaux avec ses formats intégrés, mais la revue IA, les formats partagés, les parsers sur mesure et les mises à jour en ont besoin. Ajoutez-la dans l’assistant d’accueil ou plus tard dans <strong>Paramètres → IA et licence</strong>.',
     name: 'Votre nom',
     namePh: 'Jeanne Trader',
     email: 'E-mail',
@@ -413,8 +413,8 @@ export const fr: Dict = {
     afterHtml: [
       "Ouvrez l’e-mail de Pipkite et copiez votre clé.",
       'Ouvrez Pipkite (ou <a href="/download">téléchargez-le</a>).',
-      'Collez la clé dans l’assistant d’accueil, ou dans Settings → AI and licensing.',
-      'Cliquez sur <strong>Validate &amp; save</strong>. Le statut passe au vert.',
+      'Collez la clé dans l’assistant d’accueil, ou dans Paramètres → IA et licence.',
+      'Cliquez sur <strong>Valider et enregistrer</strong>. Le statut passe au vert.',
     ],
     errors: {
       name: 'Veuillez saisir votre nom.',
@@ -438,9 +438,9 @@ export const fr: Dict = {
     shortTitle: 'En bref',
     short: `Pour copier automatiquement les signaux Telegram vers MT5, installez un copieur Telegram vers MT5 comme Pipkite, connectez-vous avec votre compte Telegram, choisissez les canaux à copier, attachez l’Expert Advisor du copieur à votre terminal MetaTrader 5, choisissez le format de signal de chaque canal et réglez votre taille de lot ou votre % de risque. Chaque nouveau signal est alors lu et passé en ordre tout seul, en ${ms} ms environ. Un clic met la copie en pause ou la reprend.`,
     figures: {
-      metatrader: { alt: 'Écran MetaTrader de Pipkite avec la liste des terminaux, le bouton Start MetaTrader et l’état de l’association', caption: 'L’écran MetaTrader : lancer le terminal, valider l’association, associer les symboles.' },
-      'signal-rules': { alt: 'Écran Signal rules de Pipkite avec les canaux et les derniers signaux du canal sélectionné tels que Pipkite les lit', caption: 'Signal rules : ce que Pipkite lit dans chaque canal.' },
-      'execution-policy': { alt: 'Écran Execution policy de Pipkite avec la taille de position, les take-profits et le timing', caption: 'Execution policy : quelle taille, quels objectifs et quand ne pas trader.' },
+      metatrader: { alt: 'Écran MetaTrader de Pipkite avec la liste des terminaux, le bouton Démarrer MetaTrader et l’état de l’association', caption: 'L’écran MetaTrader : lancer le terminal, valider l’association, associer les symboles.' },
+      'signal-rules': { alt: 'Écran Règles des signaux de Pipkite avec les canaux et les derniers signaux du canal sélectionné tels que Pipkite les lit', caption: 'Règles des signaux : ce que Pipkite lit dans chaque canal.' },
+      'execution-policy': { alt: 'Écran Règles d’exécution de Pipkite avec la taille de position, les take-profits et le timing', caption: 'Règles d’exécution : quelle taille, quels objectifs et quand ne pas trader.' },
     },
     sections: [
       {
@@ -464,15 +464,15 @@ export const fr: Dict = {
       {
         id: 'step-1',
         title: 'Étape 1 : installer Pipkite',
-        html: `<p><a href="/download">Téléchargez l’installeur</a> et lancez-le. Il s’installe pour votre seul utilisateur Windows, sans droits administrateur. Si Windows SmartScreen apparaît, choisissez <strong>Informations complémentaires → Exécuter quand même</strong> ; vous pouvez vérifier le fichier avec la somme SHA-256 de la page de téléchargement. Au premier lancement, un court assistant vous guide à travers chaque étape ci-dessous, avec un statut en direct pour chacune. L’interface de l’application est en anglais.</p>`,
+        html: `<p><a href="/download">Téléchargez l’installeur</a> et lancez-le. Il s’installe pour votre seul utilisateur Windows, sans droits administrateur. Si Windows SmartScreen apparaît, choisissez <strong>Informations complémentaires → Exécuter quand même</strong> ; vous pouvez vérifier le fichier avec la somme SHA-256 de la page de téléchargement. Au premier lancement, un court assistant vous guide à travers chaque étape ci-dessous, avec un statut en direct pour chacune. L’application suit la langue de Windows (français, anglais, espagnol, allemand ou russe).</p>`,
       },
       {
         id: 'step-2',
         title: 'Étape 2 : connecter Telegram',
         html: `<ol>
 <li>Allez sur <code>my.telegram.org</code>, ouvrez <strong>API development tools</strong> et copiez l’API ID et l’API hash.</li>
-<li>Collez-les dans Pipkite et cliquez sur <strong>Save credentials</strong>. Ils sont chiffrés sur votre PC avec Windows DPAPI et jamais journalisés.</li>
-<li>Saisissez votre numéro, cliquez sur <strong>Send code</strong> et tapez le code reçu de Telegram (et votre mot de passe en deux étapes si vous en avez un).</li>
+<li>Collez-les dans Pipkite et cliquez sur <strong>Enregistrer les identifiants</strong>. Ils sont chiffrés sur votre PC avec Windows DPAPI et jamais journalisés.</li>
+<li>Saisissez votre numéro, cliquez sur <strong>Envoyer le code</strong> et tapez le code reçu de Telegram (et votre mot de passe en deux étapes si vous en avez un).</li>
 <li>Cochez les canaux et groupes à copier : chacun est ajouté dès que vous le cochez. Les canaux privés fonctionnent aussi, tant que votre compte en est membre.</li>
 </ol>
 <p>Seuls les messages reçus après la connexion sont copiés. L’historique ne devient jamais des ordres.</p>`,
@@ -482,9 +482,9 @@ export const fr: Dict = {
         title: 'Étape 3 : connecter MetaTrader 5',
         figure: 'metatrader',
         html: `<ol>
-<li>Dans l’écran <strong>MetaTrader</strong>, choisissez votre terminal et cliquez sur <strong>Start MetaTrader</strong>. Pipkite installe son Expert Advisor, ouvre MT5 avec l’EA sur un graphique et active les réglages nécessaires. Il demande d’abord.</li>
+<li>Dans l’écran <strong>MetaTrader</strong>, choisissez votre terminal et cliquez sur <strong>Démarrer MetaTrader</strong>. Pipkite installe son Expert Advisor, ouvre MT5 avec l’EA sur un graphique et active les réglages nécessaires. Il demande d’abord.</li>
 <li>Connectez-vous à votre courtier dans MetaTrader comme d’habitude. Pipkite ne demande jamais votre mot de passe courtier.</li>
-<li>De retour dans Pipkite, cliquez sur <strong>Approve pairing</strong> et tapez votre numéro de compte pour confirmer. Associez d’abord un <strong>compte démo</strong> : dès qu’un compte est associé, la copie est active.</li>
+<li>De retour dans Pipkite, cliquez sur <strong>Approuver l’appairage</strong> et tapez votre numéro de compte pour confirmer. Associez d’abord un <strong>compte démo</strong> : dès qu’un compte est associé, la copie est active.</li>
 <li>Associez le symbole de chaque canal au nom utilisé par votre courtier, par exemple « GOLD » à « XAUUSD ».</li>
 </ol>`,
       },
@@ -494,12 +494,12 @@ export const fr: Dict = {
         figure: 'signal-rules',
         html: `<p>Chaque fournisseur écrit ses signaux à sa façon. Pipkite doit connaître le <em>format</em> de chaque canal avant de pouvoir le copier.</p>
 <ol>
-<li>Cochez un canal dans <strong>Telegram sources</strong>, ou sélectionnez-le dans <strong>Signal rules</strong>. Pipkite essaie chaque format sur les derniers messages du canal, y compris les formats créés par d’autres utilisateurs de Pipkite pour ce canal, et montre ses signaux tels que le meilleur les lit : sens, symbole, entrée, SL et TP.</li>
-<li>S’ils sont bien lus, cliquez sur <strong>Start copying</strong>.</li>
-<li>Pas juste ? Cliquez sur <strong>Not right?</strong> pour voir ce que lit chaque format et en choisir un autre, marquez le symbole, le sens, l’entrée, le SL et les TP d’un signal pour l’apprendre à Pipkite, ou cliquez sur <strong>Ask AI for a format</strong>. Vérifiez le résultat sur les messages récents avant de l’utiliser.</li>
-<li>Toujours bloqué ? Cochez <strong>Show advanced tools</strong> et cliquez sur <strong>Request a custom parser</strong> : l’équipe Pipkite en crée un, qui s’installe tout seul sans redémarrage.</li>
+<li>Cochez un canal dans <strong>Sources Telegram</strong>, ou sélectionnez-le dans <strong>Règles des signaux</strong>. Pipkite essaie chaque format sur les derniers messages du canal, y compris les formats créés par d’autres utilisateurs de Pipkite pour ce canal, et montre ses signaux tels que le meilleur les lit : sens, symbole, entrée, SL et TP.</li>
+<li>S’ils sont bien lus, cliquez sur <strong>Lancer la copie</strong>.</li>
+<li>Pas juste ? Cliquez sur <strong>Pas correct ?</strong> pour voir ce que lit chaque format et en choisir un autre, marquez le symbole, le sens, l’entrée, le SL et les TP d’un signal pour l’apprendre à Pipkite, ou cliquez sur <strong>Demander un format à l’IA</strong>. Vérifiez le résultat sur les messages récents avant de l’utiliser.</li>
+<li>Toujours bloqué ? Cochez <strong>Afficher les outils avancés</strong> et cliquez sur <strong>Demander un parseur sur mesure</strong> : l’équipe Pipkite en crée un, qui s’installe tout seul sans redémarrage.</li>
 </ol>
-<p>Rien n’est copié avant que vous cliquiez sur <strong>Start copying</strong>. Un format choisi ou appris dans la fenêtre des formats l’attend aussi ; d’ici là, les signaux du canal apparaissent dans History avec ce que Pipkite aurait fait.</p>`,
+<p>Rien n’est copié avant que vous cliquiez sur <strong>Lancer la copie</strong>. Un format choisi ou appris dans la fenêtre des formats l’attend aussi ; d’ici là, les signaux du canal apparaissent dans Historique avec ce que Pipkite aurait fait.</p>`,
       },
       {
         id: 'how-it-reads',
@@ -511,14 +511,14 @@ export const fr: Dict = {
 <li><strong>Trouver les parties.</strong> Le <em>format</em> du canal dit quel mot veut dire quoi : achat et vente (BUY, ACHAT, COMPRA, شراء et d’autres), des libellés comme SL, TP ou 🎯, et des noms comme GOLD pour XAUUSD. L’entrée est un prix ou une fourchette ; NOW / market peut s’y ajouter pour entrer tout de suite.</li>
 <li><strong>Vérifier que c’est cohérent.</strong>
 <ul>
-<li>Le symbole, le sens, un prix d’entrée, le stop-loss et un take-profit doivent tous être présents. Un BUY NOW sans prix n’est pas un setup. Seul le stop-loss peut manquer, si vous l’autorisez dans Execution policy : Pipkite le place alors à votre distance de stop maximale.</li>
-<li>Deux valeurs différentes pour la même chose ne sont jamais devinées : le message passe en Review.</li>
+<li>Le symbole, le sens, un prix d’entrée, le stop-loss et un take-profit doivent tous être présents. Un BUY NOW sans prix n’est pas un setup. Seul le stop-loss peut manquer, si vous l’autorisez dans Règles d’exécution : Pipkite le place alors à votre distance de stop maximale.</li>
+<li>Deux valeurs différentes pour la même chose ne sont jamais devinées : le message passe en À vérifier.</li>
 <li>Les prix doivent tenir debout : pour un achat, le stop-loss est sous l’entrée et les objectifs au-dessus ; pour une vente, l’inverse. Un prix d’ordre en attente loin du marché du jour (comme 23.50 pour 2350) est refusé comme mal lu, tout comme un stop-loss ou un objectif à moins de la moitié ou à plus du double de l’entrée (un stop écrit en pips, comme « SL 30 pips », n’est pas non plus un prix).</li>
 <li>Les questions, la discussion et les résultats comme « TP1 atteint » ne sont pas des signaux. Un message modifié n’ouvre jamais un second trade.</li>
 </ul></li>
-<li><strong>Décider.</strong> <strong>Signal</strong> : tout est clair, le trade passe à vos règles. <strong>Review</strong> : il manque quelque chose ou c’est flou, il apparaît dans l’historique et n’est jamais tradé. <strong>Ignoré</strong> : ce n’est pas un trade.</li>
+<li><strong>Décider.</strong> <strong>Signal</strong> : tout est clair, le trade passe à vos règles. <strong>À vérifier</strong> : il manque quelque chose ou c’est flou, il apparaît dans l’historique et n’est jamais tradé. <strong>Ignoré</strong> : ce n’est pas un trade.</li>
 </ol>
-<p><strong>D’où vient le format d’un canal.</strong> Choisissez un des formats inclus dans Pipkite, apprenez-en un en marquant les parties d’un message, laissez l’IA en suggérer un, utilisez celui qu’un autre utilisateur de Pipkite a créé pour ce canal, ou demandez un parser sur mesure à l’équipe Pipkite. Quel que soit votre choix, vous le vérifiez d’abord sur les messages du canal, et un nouveau format ne trade qu’après un clic sur <strong>Start copying</strong>.</p>
+<p><strong>D’où vient le format d’un canal.</strong> Choisissez un des formats inclus dans Pipkite, apprenez-en un en marquant les parties d’un message, laissez l’IA en suggérer un, utilisez celui qu’un autre utilisateur de Pipkite a créé pour ce canal, ou demandez un parser sur mesure à l’équipe Pipkite. Quel que soit votre choix, vous le vérifiez d’abord sur les messages du canal, et un nouveau format ne trade qu’après un clic sur <strong>Lancer la copie</strong>.</p>
 <p><strong>Après la lecture.</strong> Un Signal passe ensuite par vos règles (taille de lot, spread, horaires et le reste), son symbole est associé au nom utilisé par votre courtier, puis l’ordre est envoyé à MetaTrader 5.</p>`,
       },
       {
@@ -528,26 +528,26 @@ export const fr: Dict = {
         html: `<ul>
 <li><strong>Taille de position :</strong> un lot fixe, ou un pourcentage de l’équité risqué au stop-loss. Le calcul au risque arrondit toujours au pas de lot inférieur ; si même le lot minimum est trop gros, le trade est ignoré plutôt que forcé.</li>
 <li><strong>Take-profits :</strong> un seul objectif, ou une position répartie sur plusieurs. Les objectifs que le prix a déjà dépassés à l’ouverture du trade (un take-profit dans la zone d’entrée) sont laissés de côté, et le suivant est utilisé.</li>
-<li><strong>Limites par symbole :</strong> en haut de la page, choisissez chaque symbole tradé dans la liste de votre courtier et réglez son spread maximal, son écart d’entrée et sa taille de lot. Un symbole sans spread maximal n’est jamais tradé. L’or, l’argent et les principales paires de devises ont des limites suggérées : cliquez sur <em>Use suggested limits</em>, vérifiez-les, puis enregistrez.</li>
+<li><strong>Limites par symbole :</strong> en haut de la page, choisissez chaque symbole tradé dans la liste de votre courtier et réglez son spread maximal, son écart d’entrée et sa taille de lot. Un symbole sans spread maximal n’est jamais tradé. L’or, l’argent et les principales paires de devises ont des limites suggérées : cliquez sur <em>Utiliser les limites suggérées</em>, vérifiez-les, puis enregistrez.</li>
 <li><strong>Autres limites :</strong> âge maximal du signal, positions ouvertes, perte journalière et horaires de trading.</li>
-<li><strong>Zones d’entrée :</strong> pour les signaux « buy 4299–4295 », Pipkite attend que le prix entre dans la zone. L’option <em>force-enter</em> prend le trade si le prix l’a dépassée de quelques pips que vous choisissez. Avec <em>Market orders</em>, pour les canaux qui n’écrivent jamais NOW, chaque signal entre tout de suite si le prix est dans votre écart d’entrée.</li>
+<li><strong>Zones d’entrée :</strong> pour les signaux « buy 4299–4295 », Pipkite attend que le prix entre dans la zone. L’option <em>force-enter</em> prend le trade si le prix l’a dépassée de quelques pips que vous choisissez. Avec <em>Ordres au marché</em>, pour les canaux qui n’écrivent jamais NOW, chaque signal entre tout de suite si le prix est dans votre écart d’entrée.</li>
 <li><strong>Revue IA :</strong> activez « review every signal » pour voir un avis Bon / Incertain / Mauvais à côté de chaque signal dans le flux en direct.</li>
 </ul>`,
       },
       {
         id: 'step-6',
         title: 'Étape 6 : tester, puis laisser copier',
-        html: `<p>Il n’y a pas de mode aperçu séparé : dès que MT5 est associé et que vous avez cliqué sur « Start copying » pour un canal, ses signaux valides sont copiés. Testez donc avant d’engager de l’argent :</p>
+        html: `<p>Il n’y a pas de mode aperçu séparé : dès que MT5 est associé et que vous avez cliqué sur « Lancer la copie » pour un canal, ses signaux valides sont copiés. Testez donc avant d’engager de l’argent :</p>
 <ul>
 <li>Dans l’étape <strong>Test a sample</strong> de l’assistant, collez un vrai message du canal pour voir exactement ce que Pipkite en lit. Rien n’est envoyé.</li>
 <li>Commencez sur un <strong>compte démo</strong> et observez quelques vrais signaux. Le tableau de bord montre ceux qui sont copiés ; l’historique montre chaque message avec sa décision : un signal rejeté vous dit pourquoi (pas de stop-loss, symbole non associé, spread trop large, etc.).</li>
-<li>Utilisez <strong>Pause copying</strong> dans la barre du haut (ou l’icône de la barre des tâches) pour stopper immédiatement les nouveaux trades, et <strong>Resume copying</strong> pour reprendre. La pause ne ferme jamais les positions ouvertes.</li>
+<li>Utilisez <strong>Suspendre la copie</strong> dans la barre du haut (ou l’icône de la barre des tâches) pour stopper immédiatement les nouveaux trades, et <strong>Reprendre la copie</strong> pour reprendre. La pause ne ferme jamais les positions ouvertes.</li>
 </ul>`,
       },
       {
         id: 'formats',
         title: 'Quels formats de signaux fonctionnent ?',
-        html: `<p>La plupart des formats qu’un fournisseur utilise de façon régulière. Les formats intégrés lisent de nombreuses langues, les emojis, le Markdown, les tirets inhabituels, les chiffres arabes-indiens ou en exposant, les décimales à virgule et les take-profits multiples, et ignorent les commentaires comme « TP1 atteint » au lieu de deviner. Pour le reste, apprenez le format à Pipkite à partir d’un signal ou laissez l’IA en suggérer un. Si un fournisseur change sa façon de publier, Pipkite vous prévient quand il ne lit plus ses signaux : sélectionnez le canal dans Signal rules et choisissez ou apprenez un nouveau format.</p>`,
+        html: `<p>La plupart des formats qu’un fournisseur utilise de façon régulière. Les formats intégrés lisent de nombreuses langues, les emojis, le Markdown, les tirets inhabituels, les chiffres arabes-indiens ou en exposant, les décimales à virgule et les take-profits multiples, et ignorent les commentaires comme « TP1 atteint » au lieu de deviner. Pour le reste, apprenez le format à Pipkite à partir d’un signal ou laissez l’IA en suggérer un. Si un fournisseur change sa façon de publier, Pipkite vous prévient quand il ne lit plus ses signaux : sélectionnez le canal dans Règles des signaux et choisissez ou apprenez un nouveau format.</p>`,
       },
       {
         id: 'ai',
@@ -574,10 +574,10 @@ export const fr: Dict = {
         id: 'troubleshooting',
         title: 'Dépannage',
         html: `<dl>
-<dt>« Telegram: Not set up »</dt><dd>Saisissez votre API ID et votre hash, puis connectez-vous avec votre numéro.</dd>
-<dt>« MT5 offline »</dt><dd>MetaTrader n’est pas ouvert ou l’Expert Advisor n’est pas sur un graphique. Cliquez sur Start MetaTrader ; si MT5 est déjà ouvert, fermez-le et cliquez à nouveau sur Start.</dd>
-<dt>Un signal indique « Unsupported »</dt><dd>Ce canal n’a pas encore de format. Sélectionnez-le dans l’écran Signal rules : si Pipkite le lit correctement, cliquez sur « Start copying ».</dd>
-<dt>Un signal indique Rejected ou Review</dt><dd>Ouvrez la ligne dans l’historique pour voir pourquoi. Rien n’a été envoyé.</dd>
+<dt>« Telegram: Non configuré »</dt><dd>Saisissez votre API ID et votre hash, puis connectez-vous avec votre numéro.</dd>
+<dt>« MT5 offline »</dt><dd>MetaTrader n’est pas ouvert ou l’Expert Advisor n’est pas sur un graphique. Cliquez sur Démarrer MetaTrader ; si MT5 est déjà ouvert, fermez-le et cliquez à nouveau sur Start.</dd>
+<dt>Un signal indique « Non pris en charge »</dt><dd>Ce canal n’a pas encore de format. Sélectionnez-le dans l’écran Règles des signaux : si Pipkite le lit correctement, cliquez sur « Lancer la copie ».</dd>
+<dt>Un signal indique Refusé ou À vérifier</dt><dd>Ouvrez la ligne dans l’historique pour voir pourquoi. Rien n’a été envoyé.</dd>
 <dt>La demande d’association n’apparaît jamais</dt><dd>Lancez MetaTrader et connectez-vous d’abord à votre courtier, puis validez l’association.</dd>
 </dl>`,
       },
@@ -612,18 +612,34 @@ export const fr: Dict = {
     downloadButton: (v: string) => `Télécharger la ${v}`,
     latest: "Dernière version",
     releases: {
+      '1.1.3': [
+        {
+          h: 'Nouveautés',
+          items: [
+            'La fenêtre de Pipkite parle maintenant français, espagnol, allemand et russe. Elle suit la langue de Windows ; changez-la dans Paramètres > Langue.',
+            'Ce site existe maintenant aussi en allemand et en russe.',
+            'Une revue IA plus juste : un TP1 et un stop-loss proches l’un de l’autre par rapport aux variations d’une minute ont maintenant une chance plus proche de 50 %, car ces réglages serrés étaient trop bien notés. Le nouveau modèle a aussi été vérifié sur cinq autres années de prix de l’or.',
+          ],
+        },
+        {
+          h: 'Parsers',
+          items: [
+            'Nouvelle clé de signature des parsers : installez cette version pour recevoir les nouveaux parsers sur mesure. Les parsers que vous avez déjà continuent de fonctionner.',
+          ],
+        },
+      ],
       '1.1.2': [
         {
           h: 'À lire après la mise à jour',
           items: [
-            'Après la restauration d’une sauvegarde complète, saisissez à nouveau votre clé de licence dans Settings : les sauvegardes ne la contiennent plus.',
+            'Après la restauration d’une sauvegarde complète, saisissez à nouveau votre clé de licence dans Paramètres : les sauvegardes ne la contiennent plus.',
           ],
         },
         {
           h: 'Sécurité',
           items: [
             'Un texte venant d’un canal, ou une réponse mal formée de la revue IA ou du service de mises à jour, ne peut plus arrêter le moteur, et une règle de format piégée ne peut plus le bloquer au chargement.',
-            'Votre clé de licence, l’API ID et le hash Telegram et votre numéro de téléphone sont désormais stockés chiffrés pour votre compte Windows, comme Settings l’indiquait déjà.',
+            'Votre clé de licence, l’API ID et le hash Telegram et votre numéro de téléphone sont désormais stockés chiffrés pour votre compte Windows, comme Paramètres l’indiquait déjà.',
             'Les sauvegardes ne contiennent plus votre clé de licence.',
             'Pipkite communique avec les serveurs uniquement en https (http simple seulement vers un serveur sur ce PC) et ne transmet jamais votre clé de licence quand un serveur le redirige vers une autre adresse.',
             'Pipkite ne lance lui-même que MetaTrader 5, jamais un autre programme indiqué par un réglage.',
@@ -637,7 +653,7 @@ export const fr: Dict = {
         {
           h: 'À lire après la mise à jour',
           items: [
-            'Les formats intégrés lisent désormais une présentation de plus : chaque canal qui en utilise un affiche Not copying yet dans Signal rules. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Start copying. Ses réglages sont conservés.',
+            'Les formats intégrés lisent désormais une présentation de plus : chaque canal qui en utilise un affiche Pas encore copié dans Règles des signaux. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Lancer la copie. Ses réglages sont conservés.',
           ],
         },
         {
@@ -651,8 +667,8 @@ export const fr: Dict = {
         {
           h: 'Nouveautés',
           items: [
-            'Entrée automatique : chaque message décide comment il entre. Un message qui dit NOW entre tout de suite, BUY LIMIT ou SELL STOP à un seul prix devient un ordre en attente, et tout autre signal, un prix ou une zone comme « BUY 3622-3627 », attend que le prix y soit. C’est le choix par défaut d’un nouveau canal ; un canal existant garde le sien, et vous pouvez le passer en Automatic dans Signal rules → Channel settings → How it enters.',
-            'Market orders, pour les canaux qui n’écrivent jamais NOW mais veulent que chaque signal soit pris tout de suite : chaque signal entre immédiatement si le prix est à moins de l’Entry deviation du symbole par rapport à son entrée (à régler dans Symbol limits, par exemple 3.00 pour l’or) et si le message n’est pas plus ancien que Max signal age. Plus loin, il est ignoré plutôt que poursuivi. Un LIMIT ou STOP à un seul prix devient toujours un ordre en attente.',
+            'Entrée automatique : chaque message décide comment il entre. Un message qui dit NOW entre tout de suite, BUY LIMIT ou SELL STOP à un seul prix devient un ordre en attente, et tout autre signal, un prix ou une zone comme « BUY 3622-3627 », attend que le prix y soit. C’est le choix par défaut d’un nouveau canal ; un canal existant garde le sien, et vous pouvez le passer en Automatique dans Règles des signaux → Réglages du canal → Mode d’entrée.',
+            'Ordres au marché, pour les canaux qui n’écrivent jamais NOW mais veulent que chaque signal soit pris tout de suite : chaque signal entre immédiatement si le prix est à moins de l’Entry deviation du symbole par rapport à son entrée (à régler dans Limites par symbole, par exemple 3.00 pour l’or) et si le message n’est pas plus ancien que Max signal age. Plus loin, il est ignoré plutôt que poursuivi. Un LIMIT ou STOP à un seul prix devient toujours un ordre en attente.',
           ],
         },
       ],
@@ -660,7 +676,7 @@ export const fr: Dict = {
         {
           h: 'À lire après la mise à jour',
           items: [
-            'Les formats intégrés lisent désormais deux présentations de plus : chaque canal qui en utilise un affiche Not copying yet dans Signal rules. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Start copying. Ses réglages sont conservés.',
+            'Les formats intégrés lisent désormais deux présentations de plus : chaque canal qui en utilise un affiche Pas encore copié dans Règles des signaux. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Lancer la copie. Ses réglages sont conservés.',
           ],
         },
         {
@@ -668,7 +684,7 @@ export const fr: Dict = {
           items: [
             'Une entrée écrite sur la ligne sous BUY ou SELL est lue : « XAUUSD BUY (ZONE) » suivi de « 3624-3614 » seul sur la ligne suivante est un achat à 3614–3624. Seule compte une ligne avec un ou deux prix et rien d’autre.',
             '« BUY LIMITS » et « SELL LIMITS » sont lus comme BUY LIMIT et SELL LIMIT.',
-            'Teach Pipkite accepte une zone d’entrée : surligner « 3624 - 3614 » comme entrée n’indique plus que ce n’est pas un nombre.',
+            'Apprendre à Pipkite accepte une zone d’entrée : surligner « 3624 - 3614 » comme entrée n’indique plus que ce n’est pas un nombre.',
             'Une revue IA plus précise : sa chance d’atteindre le TP1 avant le stop-loss est désormais calibrée sur un an de cours réels de l’or. Une entrée en surachat ou en survente et des objectifs au-delà de la plage récente ne changent plus cette chance.',
           ],
         },
@@ -677,7 +693,7 @@ export const fr: Dict = {
         {
           h: 'À lire après la mise à jour',
           items: [
-            'Les formats intégrés lisent désormais les zones d’entrée abrégées : chaque canal qui en utilise un affiche Not copying yet dans Signal rules. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Start copying. Ses réglages sont conservés.',
+            'Les formats intégrés lisent désormais les zones d’entrée abrégées : chaque canal qui en utilise un affiche Pas encore copié dans Règles des signaux. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Lancer la copie. Ses réglages sont conservés.',
           ],
         },
         {
@@ -693,7 +709,7 @@ export const fr: Dict = {
         {
           h: 'À lire après la mise à jour',
           items: [
-            'Les formats intégrés lisent désormais un take profit situé dans la zone d’entrée : chaque canal qui en utilise un affiche Not copying yet dans Signal rules. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Start copying. Ses réglages sont conservés.',
+            'Les formats intégrés lisent désormais un take profit situé dans la zone d’entrée : chaque canal qui en utilise un affiche Pas encore copié dans Règles des signaux. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Lancer la copie. Ses réglages sont conservés.',
           ],
         },
         {
@@ -708,7 +724,7 @@ export const fr: Dict = {
         {
           h: 'À lire après la mise à jour',
           items: [
-            'Les formats intégrés lisent désormais certains messages autrement : chaque canal qui en utilise un affiche Not copying yet dans Signal rules. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Start copying. Ses réglages sont conservés.',
+            'Les formats intégrés lisent désormais certains messages autrement : chaque canal qui en utilise un affiche Pas encore copié dans Règles des signaux. Sélectionnez-le pour voir ses derniers signaux tels que Pipkite les lit et, s’ils sont justes, cliquez sur Lancer la copie. Ses réglages sont conservés.',
           ],
         },
         {
@@ -721,16 +737,16 @@ export const fr: Dict = {
         {
           h: 'Lecture des signaux',
           items: [
-            'Un trade demande un vrai setup : un prix d’entrée, un stop-loss et un take-profit. Un BUY NOW ou SELL NOW sans prix passe en Review et n’est jamais tradé.',
+            'Un trade demande un vrai setup : un prix d’entrée, un stop-loss et un take-profit. Un BUY NOW ou SELL NOW sans prix passe en À vérifier et n’est jamais tradé.',
             'Les signaux de vente qui se terminent par une phrase comme « Money management is key to long term success » sont de nouveau bien lus.',
           ],
         },
         {
           h: 'Canaux',
           items: [
-            'Configurer un canal se fait en un clic : Pipkite montre ses derniers signaux tels qu’il les lit, et Start copying utilise ce format. Not right? ouvre la fenêtre des formats. Detect format et les demandes de parser sont dans Show advanced tools.',
-            'Channel settings dans Signal rules : le symbole de courtier d’un canal, sa façon d’entrer (attendre le prix, tout de suite ou ordres en attente) et sa propre taille de position ou son take-profit.',
-            'Les noms de courtier comme XAUUSD.m, GOLD# ou US30.cash dans Symbol limits reçoivent maintenant les signaux correspondants, même d’un canal qui publie plusieurs symboles.',
+            'Configurer un canal se fait en un clic : Pipkite montre ses derniers signaux tels qu’il les lit, et Lancer la copie utilise ce format. Pas correct ? ouvre la fenêtre des formats. Détecter le format et les demandes de parser sont dans Afficher les outils avancés.',
+            'Réglages du canal dans Règles des signaux : le symbole de courtier d’un canal, sa façon d’entrer (attendre le prix, tout de suite ou ordres en attente) et sa propre taille de position ou son take-profit.',
+            'Les noms de courtier comme XAUUSD.m, GOLD# ou US30.cash dans Limites par symbole reçoivent maintenant les signaux correspondants, même d’un canal qui publie plusieurs symboles.',
             'Un canal réglé sur un seul symbole ne trade jamais un message pour un autre instrument.',
             'Décocher un chat le met en pause et garde ses réglages.',
           ],
@@ -738,8 +754,8 @@ export const fr: Dict = {
         {
           h: 'MetaTrader et réglages',
           items: [
-            'Un symbole ajouté dans Symbol limits reçoit ses prix tout de suite, sans reconnecter MetaTrader.',
-            'Boutons Close Pipkite positions et Cancel Pipkite pending orders, uniquement pour ce que Pipkite a placé.',
+            'Un symbole ajouté dans Limites par symbole reçoit ses prix tout de suite, sans reconnecter MetaTrader.',
+            'Boutons Fermer les positions Pipkite et Annuler les ordres en attente Pipkite, uniquement pour ce que Pipkite a placé.',
             'Les heures de trading peuvent passer minuit, par exemple de 22:00 à 06:00.',
             'Les réglages n’affichent que ce qui s’applique à vos choix, et les pages tiennent dans une petite fenêtre sans défilement horizontal.',
           ],
@@ -754,7 +770,7 @@ export const fr: Dict = {
         {
           h: 'Dépannage',
           items: [
-            'Un journal détaillé, désactivé par défaut : cochez Keep a detailed log for troubleshooting dans Settings et Pipkite écrit dans un fichier sur votre PC chaque message reçu, ce qu’il y a lu, pourquoi il a tradé ou non, les ordres et les réponses de MetaTrader, pour le support en cas de problème. Les mots de passe, codes de connexion et clés n’y sont jamais écrits.',
+            'Un journal détaillé, désactivé par défaut : cochez Tenir un journal détaillé pour le dépannage dans Paramètres et Pipkite écrit dans un fichier sur votre PC chaque message reçu, ce qu’il y a lu, pourquoi il a tradé ou non, les ordres et les réponses de MetaTrader, pour le support en cas de problème. Les mots de passe, codes de connexion et clés n’y sont jamais écrits.',
           ],
         },
       ],
@@ -763,14 +779,14 @@ export const fr: Dict = {
           h: 'Règles d’exécution',
           items: [
             'Les limites par symbole sont en haut de la page : choisissez un symbole dans la liste de votre courtier et réglez son spread maximal, son écart d’entrée et ses lots maximums.',
-            'Des limites suggérées pour l’or, l’argent et les principales paires de devises : cliquez sur Use suggested limits, vérifiez les chiffres, puis enregistrez. Rien n’est tradé avant l’enregistrement.',
+            'Des limites suggérées pour l’or, l’argent et les principales paires de devises : cliquez sur Utiliser les limites suggérées, vérifiez les chiffres, puis enregistrez. Rien n’est tradé avant l’enregistrement.',
           ],
         },
         {
           h: 'Tableau de bord et aide',
           items: [
             'Le flux en direct n’affiche que les signaux acceptés ou en cours. Les signaux rejetés, ignorés ou en attente de vérification sont dans l’historique.',
-            'Une courte visite guidée sur chaque page, à la première ouverture, explique chaque bouton. Les paramètres proposent Show page tours again.',
+            'Une courte visite guidée sur chaque page, à la première ouverture, explique chaque bouton. Les paramètres proposent Réafficher les visites des pages.',
             'Les cartes du tableau de bord s’expliquent au survol de la souris.',
           ],
         },
@@ -786,7 +802,7 @@ export const fr: Dict = {
           h: "Mises à jour",
           items: [
             "Pipkite vous prévient quand une nouvelle version sort : une barre apparaît en haut de la fenêtre. Il vérifie à chaque démarrage et toutes les quelques heures.",
-            "Update now télécharge la nouvelle version, vérifie qu’elle est signée par Pipkite, l’installe et rouvre Pipkite. Vos réglages et votre historique sont conservés, et les trades ouverts ne sont pas touchés.",
+            "Mettre à jour télécharge la nouvelle version, vérifie qu’elle est signée par Pipkite, l’installe et rouvre Pipkite. Vos réglages et votre historique sont conservés, et les trades ouverts ne sont pas touchés.",
             "Les copies portables ont un bouton Download qui ouvre la page de la version.",
             "Installez cette version à la main une fois : la 1.0.3 et les précédentes ne peuvent pas se mettre à jour seules. Les versions suivantes se mettent à jour depuis l’application.",
           ],
@@ -802,18 +818,18 @@ export const fr: Dict = {
         {
           h: "Formats de signaux",
           items: [
-            "Detect format : voyez ce que chaque format lit dans votre exemple et dans les messages récents du canal, puis choisissez-en un.",
+            "Détecter le format : voyez ce que chaque format lit dans votre exemple et dans les messages récents du canal, puis choisissez-en un.",
             "Six formats sont inclus : Universal (9 langues ; or, forex, indices, crypto), Emoji labels, Comma decimals, Thousands separators, Turkish & Indonesian et Strict labels only.",
-            "Teach Pipkite : marquez le symbole, le sens, l’entrée, le SL et les TP dans un message, testez sur les messages récents, puis utilisez-le.",
-            "Ask AI for a format : l’IA suggère des mots à ajouter et vous vérifiez le résultat d’abord. Utilise l’IA de Pipkite ou votre propre clé OpenAI, DeepSeek ou compatible.",
-            "Les formats créés par d’autres utilisateurs de Pipkite pour le même canal sont listés, et vous pouvez partager les vôtres. Désactivable dans Settings.",
+            "Apprendre à Pipkite : marquez le symbole, le sens, l’entrée, le SL et les TP dans un message, testez sur les messages récents, puis utilisez-le.",
+            "Demander un format à l’IA : l’IA suggère des mots à ajouter et vous vérifiez le résultat d’abord. Utilise l’IA de Pipkite ou votre propre clé OpenAI, DeepSeek ou compatible.",
+            "Les formats créés par d’autres utilisateurs de Pipkite pour le même canal sont listés, et vous pouvez partager les vôtres. Désactivable dans Paramètres.",
             "Lit plus de mises en page : EUR/USD et BTC/USDT, « Stop: 151.90 » comme stop-loss, un levier comme « LONG 20x », des TP séparés par / ou des virgules.",
           ],
         },
         {
           h: "Sécurité",
           items: [
-            "Un format nouveau ou modifié ne trade pas tout de suite : ses signaux apparaissent dans l’historique jusqu’à ce que vous cliquiez sur Start copying.",
+            "Un format nouveau ou modifié ne trade pas tout de suite : ses signaux apparaissent dans l’historique jusqu’à ce que vous cliquiez sur Lancer la copie.",
             "Les ordres en attente à un prix loin du marché (comme 23.50 pour 2350) sont refusés comme mal lus.",
             "Un avertissement quand Pipkite ne lit plus les signaux récents d’un canal : sa mise en page a peut-être changé.",
           ],
@@ -839,13 +855,13 @@ export const fr: Dict = {
         {
           h: "MetaTrader 5",
           items: [
-            "Après la mise à jour, fermez MetaTrader et cliquez une fois sur « Start MetaTrader » dans Pipkite pour installer le nouvel EA. D’ici là, la revue ne lit que le signal.",
+            "Après la mise à jour, fermez MetaTrader et cliquez une fois sur « Démarrer MetaTrader » dans Pipkite pour installer le nouvel EA. D’ici là, la revue ne lit que le signal.",
           ],
         },
         {
           h: "Tableau de bord et parsers",
           items: [
-            "« Get started » tient sur une ligne et le tableau de bord défile sur les petits écrans.",
+            "« Bien démarrer » tient sur une ligne et le tableau de bord défile sur les petits écrans.",
             "Le verdict IA s’affiche à côté de « Side » dans le flux en direct.",
             "Un parser demandé arrive pendant que Pipkite tourne (vérifié toutes les 30 minutes), sans redémarrage.",
           ],
@@ -856,7 +872,7 @@ export const fr: Dict = {
           h: "MetaTrader 5",
           items: [
             "Trouve MetaTrader 5 de n’importe quel courtier (HFM, IC Markets, …), y compris les installations portables et celles jamais ouvertes.",
-            "MetaTrader n’apparaît pas ? « Choose folder… » permet de choisir son dossier et vérifie que Pipkite peut l’utiliser. Après « Start », Pipkite confirme que MetaTrader est bien connecté.",
+            "MetaTrader n’apparaît pas ? « Choisir le dossier… » permet de choisir son dossier et vérifie que Pipkite peut l’utiliser. Après « Start », Pipkite confirme que MetaTrader est bien connecté.",
           ],
         },
         {
@@ -975,15 +991,15 @@ export const fr: Dict = {
       },
       {
         h: 'Demandes de parser',
-        html: '<p>Quand vous cliquez sur « Request a custom parser », l’application envoie l’identifiant et le titre du canal, votre note facultative et jusqu’à 15 messages récents de ce canal, sans liens, @pseudos, numéros de téléphone ni e-mails. Ils sont stockés avec votre clé de licence pour créer le parser et vous le livrer.</p>',
+        html: '<p>Quand vous cliquez sur « Demander un parseur sur mesure », l’application envoie l’identifiant et le titre du canal, votre note facultative et jusqu’à 15 messages récents de ce canal, sans liens, @pseudos, numéros de téléphone ni e-mails. Ils sont stockés avec votre clé de licence pour créer le parser et vous le livrer.</p>',
       },
       {
         h: 'Formats partagés entre utilisateurs',
-        html: '<p>Quand Pipkite vérifie un canal (vous le cochez, le sélectionnez dans Signal rules ou ouvrez Detect format), l’application envoie l’ID de ce canal avec votre clé de licence pour trouver les formats que d’autres utilisateurs de Pipkite ont créés pour lui. Vous pouvez le désactiver dans Settings. Si vous cochez « Offer this format to other Pipkite users of this channel », l’application envoie le format, le titre du canal et jusqu’à 10 messages d’exemple sans liens, @pseudos, numéros de téléphone ni e-mails. Nous les conservons avec une empreinte irréversible de votre clé de licence (pas la clé), pour compter combien d’utilisateurs se servent de chaque format. Les autres utilisateurs voient le format, le titre du canal et les exemples, jamais qui les a partagés.</p>',
+        html: '<p>Quand Pipkite vérifie un canal (vous le cochez, le sélectionnez dans Règles des signaux ou ouvrez Détecter le format), l’application envoie l’ID de ce canal avec votre clé de licence pour trouver les formats que d’autres utilisateurs de Pipkite ont créés pour lui. Vous pouvez le désactiver dans Paramètres. Si vous cochez « Proposer ce format aux autres utilisateurs de Pipkite de ce canal », l’application envoie le format, le titre du canal et jusqu’à 10 messages d’exemple sans liens, @pseudos, numéros de téléphone ni e-mails. Nous les conservons avec une empreinte irréversible de votre clé de licence (pas la clé), pour compter combien d’utilisateurs se servent de chaque format. Les autres utilisateurs voient le format, le titre du canal et les exemples, jamais qui les a partagés.</p>',
       },
       {
         h: 'Aide de l’IA pour les formats',
-        html: '<p>Quand vous cliquez sur « Ask AI for a format », l’application envoie jusqu’à 15 messages récents de ce canal, sans liens, @pseudos, numéros de téléphone ni e-mails, ainsi que les mots que son format connaît déjà. Avec l’IA de Pipkite, ils passent par notre serveur, qui les transmet à notre fournisseur d’IA (comme OpenAI ou DeepSeek) sans les conserver ; le fournisseur les traite selon ses propres conditions. Si vous utilisez votre propre clé d’IA, ils vont directement de votre PC au fournisseur choisi, et la clé reste sur votre PC, chiffrée avec Windows DPAPI. L’IA ne fait que proposer des mots pour un format : elle ne voit jamais votre compte et ne passe jamais d’ordre.</p>',
+        html: '<p>Quand vous cliquez sur « Demander un format à l’IA », l’application envoie jusqu’à 15 messages récents de ce canal, sans liens, @pseudos, numéros de téléphone ni e-mails, ainsi que les mots que son format connaît déjà. Avec l’IA de Pipkite, ils passent par notre serveur, qui les transmet à notre fournisseur d’IA (comme OpenAI ou DeepSeek) sans les conserver ; le fournisseur les traite selon ses propres conditions. Si vous utilisez votre propre clé d’IA, ils vont directement de votre PC au fournisseur choisi, et la clé reste sur votre PC, chiffrée avec Windows DPAPI. L’IA ne fait que proposer des mots pour un format : elle ne voit jamais votre compte et ne passe jamais d’ordre.</p>',
       },
       { h: 'Mises à jour', html: '<p>L’application envoie votre clé de licence lorsqu’elle vérifie et télécharge les mises à jour, pour que les bons parsers vous parviennent. À chaque démarrage, puis toutes les quelques heures, elle demande aussi à GitHub quelle est la dernière version de Pipkite ; GitHub voit votre adresse IP, comme pour tout site web. Rien d’autre n’est envoyé, pas même la clé de licence.</p>' },
       {
@@ -994,9 +1010,9 @@ export const fr: Dict = {
         h: 'Vos choix',
         html: `<ul>
 <li>L’application s’ouvre sans clé de licence et lit les signaux avec ses formats intégrés ; la revue IA, les formats partagés, les parsers sur mesure et les mises à jour ont besoin d’une clé.</li>
-<li>La revue IA peut être désactivée dans Execution policy.</li>
-<li>Vous pouvez effacer l’historique local à tout moment dans Settings.</li>
-<li>La recherche et le partage de formats se désactivent dans Settings, sous Signal formats and AI help.</li>
+<li>La revue IA peut être désactivée dans Règles d’exécution.</li>
+<li>Vous pouvez effacer l’historique local à tout moment dans Paramètres.</li>
+<li>La recherche et le partage de formats se désactivent dans Paramètres, sous Formats de signaux et aide de l’IA.</li>
 <li>Pour savoir quelles données nous détenons au sujet de votre licence ou d’une demande d’assistance, ou demander leur suppression, {contact}</li>
 </ul>`,
       },

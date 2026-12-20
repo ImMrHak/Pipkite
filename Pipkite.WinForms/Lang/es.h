@@ -1071,7 +1071,7 @@ const wchar_t* const kEsEngine[][2] = {
     {L" (not in MetaTrader's symbol list)", L" (no está en la lista de símbolos de MetaTrader)"},
     {L"Response too large for one frame; narrow the query (smaller page or date range)", L"Respuesta demasiado grande para un solo envío; acota la consulta (página o rango de fechas más pequeño)"},
     {L"Shared format", L"Formato compartido"},
-    {L"{0} (shared by {1} Pipkite user{2}", L"{0} (compartido por {1} usuario{2}"},
+    {L"{0} (Pipkite users: {1})", L"{0} (usuarios de Pipkite: {1})"},
     {L"Your taught format", L"Tu formato enseñado"},
     {L"{0} (native module)", L"{0} (módulo nativo)"},
     {L"Far from today's price {0}: check this reading", L"Lejos del precio de hoy {0}: revisa esta lectura"},

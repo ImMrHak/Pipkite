@@ -21,7 +21,7 @@ const donationsEnabled = ['BTC', 'SOL', 'ETH'].some((coin) => env[`PUBLIC_DONATI
 // astro hashes its own scripts, this one is ours
 const themeScriptHash = `sha256-${createHash('sha256').update(THEME_SCRIPT).digest('base64')}`;
 
-const LOCALES = { en: 'en', fr: 'fr', es: 'es', ar: 'ar' };
+const LOCALES = { en: 'en', fr: 'fr', es: 'es', de: 'de', ru: 'ru', ar: 'ar' };
 
 export default defineConfig({
   site,
@@ -80,7 +80,7 @@ export default defineConfig({
       lastmod: new Date(CONTENT_UPDATED),
       i18n: { defaultLocale: 'en', locales: LOCALES },
       serialize(item) {
-        const path = new URL(item.url).pathname.replace(/^\/(fr|es|ar)(?=\/|$)/, '') || '/';
+        const path = new URL(item.url).pathname.replace(/^\/(fr|es|de|ru|ar)(?=\/|$)/, '') || '/';
         item.priority = path === '/' ? 1.0 : ['/download', '/telegram-to-mt5-copier'].includes(path) ? 0.9 : 0.7;
         const en = item.links?.find((l) => l.lang === 'en');
         // links is shared by all languages of a page, so copy it instead of pushing

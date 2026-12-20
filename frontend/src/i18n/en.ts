@@ -21,7 +21,7 @@ export const en = {
     guideDesc:
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
-    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: security fixes from a privately reported audit.`,
+    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: Pipkite’s window in French, Spanish, German and Russian.`,
     securityThanksTitle: 'Security Thanks – People Who Made Pipkite Safer',
     securityThanksDesc:
       'The people who found and privately reported security problems in Pipkite, the free Telegram to MT5 copier, and how to report one yourself.',
@@ -208,7 +208,7 @@ export const en = {
       'execution-policy': { label: 'Execution policy', text: 'Sizing, take-profit handling, timing and limits. Every option has a "?" that explains it.' },
       'signal-rules': { label: 'Signal rules', text: 'What Pipkite reads in each channel, and Start copying in one click. Pick another format or teach one when it isn’t right.' },
     },
-    note: 'The app interface is in English.',
+    note: 'The screens show the English interface; the app is also in French, Spanish, German and Russian.',
   },
 
   free: {
@@ -275,7 +275,7 @@ export const en = {
       },
       {
         q: 'Is the AI review always right?',
-        a: 'No. It estimates the chance that price reaches TP1 before the stop-loss: first from the signal’s own distances (a TP1 half as far as the stop is reached first about two times in three), then a little from the trend on H4, H1 and M15. Good means 60% or more, Bad 40% or less. It’s an estimate, not a promise of profit, shown as advice next to each signal, and we’re improving it over time.',
+        a: 'No. It estimates the chance that price reaches TP1 before the stop-loss: first from the signal’s own distances (a TP1 half as far as the stop is reached first about two times in three), then a little from the trend on H4, H1 and M15; a TP1 and stop close together compared with one-minute price swings bring it nearer 50%. Good means 60% or more, Bad 40% or less. It’s an estimate, not a promise of profit, shown as advice next to each signal, and we’re improving it over time.',
       },
       {
         q: 'Does the AI see my account?',
@@ -283,7 +283,7 @@ export const en = {
       },
       {
         q: 'Which languages are supported?',
-        a: 'This website is available in English, French, Spanish and Arabic. The Pipkite app itself is currently in English. Signals can be in many languages: the Universal format reads English, French, German, Italian, Spanish, Portuguese, Arabic, Persian and Russian, another one reads Turkish and Indonesian, and you can teach Pipkite any other.',
+        a: 'This website is available in English, French, Spanish, German, Russian and Arabic. The Pipkite app is in English, French, Spanish, German and Russian; it follows your Windows language, and you can change it in Settings > Language. Signals can be in many languages: the Universal format reads English, French, German, Italian, Spanish, Portuguese, Arabic, Persian and Russian, another one reads Turkish and Indonesian, and you can teach Pipkite any other.',
       },
       {
         q: 'Does my PC need to stay on?',
@@ -388,7 +388,7 @@ export const en = {
       'A Telegram account',
       '.NET Framework 4.8 (built into Windows 10/11)',
     ],
-    reqNote: 'Sleep, shutdown or a closed MT5 terminal pause copying. For 24/7 copying, run it on a Windows VPS. The app interface is in English.',
+    reqNote: 'Sleep, shutdown or a closed MT5 terminal pause copying. For 24/7 copying, run it on a Windows VPS. The app is in English, French, Spanish, German and Russian.',
   },
 
   license: {
@@ -465,7 +465,7 @@ export const en = {
       {
         id: 'step-1',
         title: 'Step 1: Install Pipkite',
-        html: `<p><a href="/download">Download the installer</a> and run it. It installs just for your Windows user, with no admin rights needed. If Windows SmartScreen appears, choose <strong>More info → Run anyway</strong>; you can check the file against the SHA-256 checksum on the download page. On first launch a short wizard walks you through every step below, with a live status line for each. The app interface is in English.</p>`,
+        html: `<p><a href="/download">Download the installer</a> and run it. It installs just for your Windows user, with no admin rights needed. If Windows SmartScreen appears, choose <strong>More info → Run anyway</strong>; you can check the file against the SHA-256 checksum on the download page. On first launch a short wizard walks you through every step below, with a live status line for each. The app follows your Windows language (English, French, Spanish, German or Russian).</p>`,
       },
       {
         id: 'step-2',
@@ -613,6 +613,22 @@ export const en = {
     downloadButton: (v: string) => `Download ${v}`,
     latest: "Latest",
     releases: {
+      '1.1.3': [
+        {
+          h: 'New',
+          items: [
+            'Pipkite’s window now speaks French, Spanish, German and Russian. It follows your Windows language; change it in Settings > Language.',
+            'This website is now also in German and Russian.',
+            'A more accurate AI review: a TP1 and stop-loss close together compared with one-minute price swings now get a chance nearer 50%, as such tight setups were rated too high. The new model was also checked on five more years of gold prices.',
+          ],
+        },
+        {
+          h: 'Parsers',
+          items: [
+            'New parser signing key: update to this version to receive new custom parsers. Parsers you already have keep working.',
+          ],
+        },
+      ],
       '1.1.2': [
         {
           h: 'Read this after updating',

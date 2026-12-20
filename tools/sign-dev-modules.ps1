@@ -53,7 +53,8 @@ $tdlib = Join-Path $repo 'third_party\tdlib'
 if (Test-Path (Join-Path $tdlib 'bin\tdjson.dll')) {
     Copy-Item (Join-Path $tdlib 'bin\*.dll') $OutDir -Force
     # tdjson.dll needs the VC++ runtime; copy it next to the binaries so TDLib loads in dev as it does when installed.
-    $vcDir = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+    $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath  # any edition
+    $vcDir = Get-ChildItem "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
     if ($vcDir) { foreach ($d in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') { Copy-Item (Join-Path $vcDir.FullName $d) $OutDir -Force -ErrorAction SilentlyContinue } }
     $lic = Join-Path $OutDir 'licenses'
     New-Item -ItemType Directory -Force $lic | Out-Null
