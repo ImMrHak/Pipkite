@@ -15,9 +15,9 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Pipkite"
       VALUE "FileDescription", "Pipkite"
-      VALUE "FileVersion", "1.1.3"
+      VALUE "FileVersion", "1.1.4"
       VALUE "ProductName", "Pipkite"
-      VALUE "ProductVersion", "1.1.3"
+      VALUE "ProductVersion", "1.1.4"
       VALUE "OriginalFilename", "Pipkite.exe"
     END
   END

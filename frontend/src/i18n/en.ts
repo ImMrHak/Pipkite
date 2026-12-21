@@ -21,7 +21,7 @@ export const en = {
     guideDesc:
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
-    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: Pipkite’s window in French, Spanish, German and Russian.`,
+    changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: pending orders from trade ideas in English and Arabic, and market signals without an entry price.`,
     securityThanksTitle: 'Security Thanks – People Who Made Pipkite Safer',
     securityThanksDesc:
       'The people who found and privately reported security problems in Pipkite, the free Telegram to MT5 copier, and how to report one yourself.',
@@ -613,6 +613,29 @@ export const en = {
     downloadButton: (v: string) => `Download ${v}`,
     latest: "Latest",
     releases: {
+      '1.1.4': [
+        {
+          h: "New",
+          items: [
+            "Market signals without an entry price can be traded, if you allow it: tick \"Enter market signals that give no entry price at the current price\" in Execution policy. The signal is then entered at the current price, with its stop loss and take profit. Off by default.",
+            "Spanish market signals (\"Compra por mercado en GainX 1200\") and the PainX / GainX synthetic indices are read.",
+            "Trade ideas like \"[Sell Limit] XAUUSD … We look to Sell at …\", in English and in Arabic, become pending orders. Their \"[Live Trade]\" updates never open the same trade a second time.",
+          ],
+        },
+        {
+          h: "Fixed",
+          items: [
+            "An expiry written as a date (\"Expires: 2026-12-22 06:00\") no longer sets a wrong order expiry: your own pending-order expiry is used.",
+            "\"Limit Sell\", with the order type written first, is a limit order.",
+          ],
+        },
+        {
+          h: "Read this after updating",
+          items: [
+            "Channels that use a built-in format ask for your OK again: select each one in Signal rules and click Start copying.",
+          ],
+        },
+      ],
       '1.1.3': [
         {
           h: 'New',

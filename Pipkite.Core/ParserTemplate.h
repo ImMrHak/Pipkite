@@ -40,6 +40,9 @@ struct ParserTemplate {
     std::vector<std::string> expiryLabels{"EXPIRY", "EXPIRES", "VALID FOR", "VALID"};
 
     std::vector<std::string> commentaryWords{"HIT", "PROFIT", "PROFITS", "PIPS", "CONGRATS", "CONGRATULATIONS", "RUNNING", "BOOKED", "SECURED", "SMASHED", "BOOM", "RESULT", "RESULTS"};
+    // a message with one of these reports on a trade already placed ("Live Trade", "triggered our short trade"): never a
+    // new signal, even with its prices repeated. Empty unless a format lists them.
+    std::vector<std::string> updatePhrases;
     std::vector<std::string> managementPhrases{"CLOSE ALL", "CLOSE NOW", "CLOSE HALF", "CLOSE PARTIAL", "MOVE SL", "SL TO BE", "SL TO ENTRY", "BREAKEVEN", "BREAK EVEN", "CANCEL", "DELETE ORDER", "SET BE"};
 
     // Provider text -> canonical symbol. Broker symbols are mapped later by policy.
@@ -69,7 +72,7 @@ struct ParserTemplate {
 // Compiled form: phrases tokenized, regexes compiled. Immutable once built.
 struct CompiledTemplate {
     ParserTemplate source;
-    std::vector<std::vector<std::string>> buy, sell, limit, stop, now, entry, sl, tp, lot, ref, expiry, management;
+    std::vector<std::vector<std::string>> buy, sell, limit, stop, now, entry, sl, tp, lot, ref, expiry, management, updates;
     std::vector<std::string> commentary;
     std::map<std::string, std::string> aliases;  // upper-cased keys
     struct Rule {

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.4
+
+- **Market signals without an entry price can be traded, if you allow it.** Tick **Enter market signals that give no
+  entry price at the current price** in Execution policy: a NOW / market signal with a stop loss and a take profit is
+  then entered at the current price. Off by default.
+- **Spanish market signals and PainX / GainX are read.** "Compra por mercado en GainX 1200" and "Venta por mercado en
+  PainX 400" are understood, with their 🎯 TP and ❌ SL lines. Channels using the built-in formats ask for your OK
+  again before copying.
+- **"[Sell Limit] … We look to Sell at …" trade ideas are read as pending orders.** A "Market Chart" link at the bottom
+  no longer turns them into a conflict, a "[Live Trade]" / "triggered our trade" update never opens the same trade a
+  second time, and an expiry written as a date no longer sets a wrong order expiry.
+- **The same trade ideas in Arabic are read too** ("[أمر حد البيع] … نتطلع إلى البيع عند مستوى …"), and their
+  "[متاجرة حية]" updates are skipped like "[Live Trade]". "Limit Sell" written with the order type first is a limit order.
+
 ## 1.1.3
 
 - **Pipkite's window now speaks French, Spanish, German and Russian.** It follows your Windows language; change it in

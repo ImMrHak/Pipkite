@@ -80,6 +80,9 @@ x64\Release\Pipkite.Tests.exe planner      # only tests whose name contains "pla
    signal (review), never a trade. The one exception is the user's own opt-in `tradeWithoutStopLoss` (off by
    default): a message complete except for an SL it never writes (`Signal::stopLossOmitted`) gets its stop from
    the symbol's `maxStopDistancePrice`. Every order still carries a stop loss; keep that exception this narrow.
+   The same goes for the opt-in `tradeMarketWithoutEntry` (off by default): a NOW / market message complete except
+   for an entry price (`Signal::entryOmitted`) is entered at the live price, within the max signal age and the entry
+   deviation.
 6. **Journal before send.** Every order is written to the journal before it reaches the bridge, so a crash never
    sends twice. Don't add any path around it, and don't weaken dedup or the state machine.
 7. **Pausing never closes trades.** Don't make pause, errors or shutdown close, modify or open positions.

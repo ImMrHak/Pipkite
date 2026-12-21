@@ -111,6 +111,7 @@ public:
     bool marketIntent = false;
     std::uint32_t nowNb = 0, nowNe = 0;
     int managementHits = 0;
+    int updateHits = 0;
     int commentaryHits = 0;
     int tpLabelsWithoutPrice = 0;
     int slLabelsWithoutValue = 0;
@@ -180,6 +181,12 @@ private:
             std::string joined;
             for (std::size_t k = i; k < e; ++k)
                 if (!isSlash(k)) joined += tk(L, k).text;
+            // a name with a spaced number ("PainX 400") is one symbol only when the whole name is an alias
+            if (e == i + 1 && e < L.size() && !tk(L, e).glued && tk(L, e).type == TokenType::Number && tk(L, e).line == first.line)
+                if (auto whole = symbolFor(joined + tk(L, e).text)) {
+                    symbols.push_back({joined + " " + tk(L, e).text, *whole, first.begin, tk(L, e).end, first.line});
+                    return 2;
+                }
             if (auto canon = symbolFor(joined)) {
                 symbols.push_back({joined, *canon, first.begin, tk(L, e - 1).end, first.line});
                 return e - i;
@@ -222,6 +229,7 @@ private:
             if (t.type == TokenType::Punct && t.text == "?") { question = true; ++i; continue; }
             // "@buy_signals" names a Telegram account; its words are not a direction or a symbol
             if (t.type == TokenType::Punct && t.text == "@" && i + 1 < L.size() && tk(L, i + 1).glued && tk(L, i + 1).type == TokenType::Word) { i += 2; continue; }
+            if (std::size_t n = matchAny(L, i, t_.updates)) { ++updateHits; i += n; continue; }
             if (std::size_t n = matchAny(L, i, t_.management)) { ++managementHits; i += n; continue; }
             if (std::size_t n = matchAny(L, i, t_.buy)) { i = scanDirection(L, i, n, Side::Buy); continue; }
             if (std::size_t n = matchAny(L, i, t_.sell)) { i = scanDirection(L, i, n, Side::Sell); continue; }
@@ -245,6 +253,10 @@ private:
             }
             if (std::size_t n = matchAny(L, i, t_.expiry)) {
                 std::size_t j = skipSeparators(L, i + n);
+                // "Expires: 2026-12-22 06:00" is a date or a time, not a number of minutes
+                const bool dateOrTime = j + 1 < L.size() && tk(L, j + 1).glued && tk(L, j + 1).type == TokenType::Punct &&
+                                        (tk(L, j + 1).text == "-" || tk(L, j + 1).text == "/" || tk(L, j + 1).text == ":" || tk(L, j + 1).text == ".");
+                if (dateOrTime) { i = j + 1; continue; }
                 if (j < L.size() && tk(L, j).type == TokenType::Number && tk(L, j).isInteger) {
                     int v = static_cast<int>(tk(L, j).number);
                     int mult = 1;
@@ -260,6 +272,8 @@ private:
                 continue;
             }
             if (std::size_t n = matchAny(L, i, t_.now)) {
+                // "Market Chart" captions a chart link; it doesn't say to enter at market
+                if (i + n < L.size() && tk(L, i + n).line == t.line && tk(L, i + n).text == "CHART") { i += n + 1; continue; }
                 if (!marketIntent) { nowNb = t.begin; nowNe = tk(L, i + n - 1).end; }
                 marketIntent = true;
                 i += n;
@@ -275,6 +289,13 @@ private:
     std::size_t scanDirection(const std::vector<int>& L, std::size_t i, std::size_t n, Side side) {
         directions.push_back({side, tk(L, i).begin, tk(L, i + n - 1).end, tk(L, i).line, ordinaryWordAt(L, i + n)});
         std::size_t j = i + n;
+        // a limit word written just before the direction, on its line: "LIMIT SELL", Arabic "أمر حد البيع"
+        for (std::size_t back = 1; back <= 3 && back <= i && !kind; ++back)
+            if (tk(L, i - back).line == tk(L, i).line && matchAny(L, i - back, t_.limit) == back) {
+                kind = OrderKind::Limit;
+                kindNb = tk(L, i - back).begin;
+                kindNe = tk(L, i - 1).end;
+            }
         // Order kind must follow the direction keyword directly. Never inferred. It loses only to a longer
         // SL label: "BUY STOP 2350" is a stop order, "BUY STOP LOSS 2340" is not.
         if (j < L.size()) {
@@ -580,6 +601,8 @@ Signal parseWithTemplate(std::string_view raw, const CompiledTemplate& t, const 
     if (advSide) sides.insert(*advSide);
     const bool hasNumbers = !ex.slValues.empty() || !ex.tps.empty() || !ex.entries.empty() || advSl || !advTps.empty() || advEntry;
 
+    if (ex.updateHits > 0)
+        return finish(ParseStatus::Unsupported, MessageKind::Management, "Update about a trade already placed (e.g. 'Live Trade', 'triggered'); never a new order");
     if (ex.managementHits > 0 && ex.entries.empty() && !advEntry)
         return finish(ParseStatus::Unsupported, MessageKind::Management, "Trade-management message (close/move SL/cancel) is review-only in this version; broker state is authoritative");
     if (sides.size() > 1) {
@@ -768,6 +791,7 @@ Signal parseWithTemplate(std::string_view raw, const CompiledTemplate& t, const 
     const bool consistent = !(s.explicitKind && s.marketIntent) && geo.empty();
     if (!missing.empty()) {
         s.stopLossOmitted = missing.size() == 1 && missing[0] == "stop loss" && slNeverWritten && consistent;
+        s.entryOmitted = missing.size() == 1 && missing[0] == "entry price" && s.marketIntent && !s.explicitKind && s.stopLoss && consistent;
         std::string m = "Missing required fields: ";
         for (std::size_t k = 0; k < missing.size(); ++k) m += (k ? ", " : "") + missing[k];
         return finish(ParseStatus::Incomplete, MessageKind::TradeSetup, m);

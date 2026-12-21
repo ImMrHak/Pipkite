@@ -100,6 +100,9 @@ struct ExecutionPolicy {
     // Opt-in, off by default: a signal complete except for a stop loss it never wrote is traded with the stop placed
     // at the symbol's maxStopDistancePrice from the entry. Without that distance it is still rejected.
     bool tradeWithoutStopLoss = false;
+    // Opt-in, off by default: a NOW / market signal complete except for an entry price ("Compra por mercado en
+    // GainX 1200", SL and TPs given) is entered at the live price, within the max signal age and the entry deviation.
+    bool tradeMarketWithoutEntry = false;
     bool semanticDuplicateEnabled = false;
     int semanticDuplicateWindowSeconds = 60;
     SizingPolicy sizing;

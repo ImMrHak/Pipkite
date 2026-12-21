@@ -26,6 +26,7 @@
       "LONG",
       "شراء",
       "اشتري",
+      "الشراء",
       "ПОКУПКА",
       "Покупка",
       "покупка",
@@ -43,13 +44,17 @@
     ],
     "limit": [
       "LIMIT",
-      "LIMITS"
+      "LIMITS",
+      "أمر حد"
     ],
     "now": [
       "NOW",
       "MARKET",
       "CMP",
       "MARKET EXECUTION",
+      "POR MERCADO",
+      "A MERCADO",
+      "A PRECIO DE MERCADO",
       "MAINTENANT",
       "JETZT",
       "ADESSO",
@@ -61,6 +66,7 @@
       "SHORT",
       "بيع",
       "بع",
+      "البيع",
       "ПРОДАЖА",
       "Продажа",
       "продажа",
@@ -96,6 +102,7 @@
       "SELL ZONE",
       "دخول",
       "سعر الدخول",
+      "عند مستوى",
       "ВХОД",
       "Вход",
       "вход",
@@ -110,7 +117,8 @@
       "EXPIRY",
       "EXPIRES",
       "VALID FOR",
-      "VALID"
+      "VALID",
+      "تنتهي في"
     ],
     "lot": [
       "LOT",
@@ -155,6 +163,7 @@
       "الهدف",
       "هدف",
       "جني الربح",
+      "المستهدف السعري",
       "ТЕЙК",
       "Тейк",
       "тейк",
@@ -232,6 +241,11 @@
     "GER30": "GER40",
     "GER40": "GER40",
     "GOLD": "XAUUSD",
+    "GainX 1200": "GainX 1200",
+    "GainX 400": "GainX 400",
+    "GainX 600": "GainX 600",
+    "GainX 800": "GainX 800",
+    "GainX 999": "GainX 999",
     "JP225": "JP225",
     "LINK": "LINKUSD",
     "LINKUSD": "LINKUSD",
@@ -249,6 +263,11 @@
     "PEPE": "PEPEUSD",
     "PEPEUSD": "PEPEUSD",
     "PEPEUSDT": "PEPEUSD",
+    "PainX 1200": "PainX 1200",
+    "PainX 400": "PainX 400",
+    "PainX 600": "PainX 600",
+    "PainX 800": "PainX 800",
+    "PainX 999": "PainX 999",
     "SHIB": "SHIBUSD",
     "SHIBUSD": "SHIBUSD",
     "SHIBUSDT": "SHIBUSD",
@@ -290,5 +309,10 @@
     "الذهب": "XAUUSD",
     "ذهب": "XAUUSD"
   },
-  "version": "1.5.0"
+  "updates": [
+    "LIVE TRADE",
+    "TRIGGERED OUR",
+    "متاجرة حية"
+  ],
+  "version": "1.6.0"
 }

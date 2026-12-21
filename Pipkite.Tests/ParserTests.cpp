@@ -503,3 +503,77 @@ TEST(detect_format_ranks_the_parser_that_reads_the_channel) {
     CHECK_EQ(r[0].samples[2].value("kind", ""), std::string("Commentary"));  // the channel check skips what isn't a signal
     CHECK_EQ(r[1].signals, 0);
 }
+
+// "Compra por mercado en GainX 1200": a market signal with symbol, SL and TPs but no entry price. It is read fully
+// and marked entryOmitted, still Incomplete: only the user's tradeMarketWithoutEntry setting may enter it at market.
+TEST(parser_reads_a_market_signal_without_entry_price_and_a_spaced_symbol) {
+    struct Want { const char* text; const char* side; const char* symbol; double sl; std::vector<double> tps; };
+    const std::vector<Want> cases{
+        {"\xF0\x9F\x94\x94SYNTHETIC SHARK\n \xF0\x9F\x94\xB5" "Compra por mercado en  GainX 1200\n \xF0\x9F\x8E\xAFTP 1: 93056\n \xF0\x9F\x8E\xAFTP 2: 93083\n \xE2\x9D\x8CSL: 92979",
+         "BUY", "GAINX 1200", 92979, {93056, 93083}},
+        {"\xF0\x9F\x94\x94SYNTHETIC SHARK\n \xF0\x9F\x94\xB4Venta por mercado en  PainX 400\n \xF0\x9F\x8E\xAFTP 1: 84160\n \xF0\x9F\x8E\xAFTP 2: 84132\n \xE2\x9D\x8CSL: 84229",
+         "SELL", "PAINX 400", 84229, {84160, 84132}},
+        {"SHARK PAIN GAIN VIP\n                                                           \xF0\x9F\x94\x94 SYNTHETIC SHARK\n"
+         "                                                          \xF0\x9F\x94\xB4 Venta por mercado en PainX 400\n"
+         "                                       \xF0\x9F\x8E\xAF TP 1: 84072                                 \n"
+         "                                    \xF0\x9F\x8E\xAFTP 2: 84011\n"
+         "                                                                        \xE2\x9D\x8C SL: 84196 (8:40 p. m.)",
+         "SELL", "PAINX 400", 84196, {84072, 84011}},
+    };
+    for (const char* id : {"universal", "universal_emoji"}) {
+        std::shared_ptr<const CompiledTemplate> c;
+        for (auto& t : builtinTemplates())
+            if (t.id == id) c = CompiledTemplate::compile(t).value();
+        for (auto& w : cases) {
+            ParseContext ctx;
+            auto s = parseWithTemplate(w.text, *c, ctx);
+            CHECK_EQ(std::string(toString(s.status)), std::string("Incomplete"));  // never a signal on its own
+            CHECK(s.entryOmitted);
+            CHECK(s.marketIntent && !s.entry);
+            CHECK(s.side && std::string(toString(*s.side)) == w.side);
+            CHECK_EQ(s.symbol, std::string(w.symbol));
+            CHECK(s.stopLoss && *s.stopLoss == w.sl);
+            CHECK_EQ(s.targets.size(), w.tps.size());
+            for (std::size_t k = 0; k < s.targets.size() && k < w.tps.size(); ++k) CHECK_EQ(s.targets[k].price, w.tps[k]);
+        }
+    }
+    auto c = CompiledTemplate::compile(universalTemplate()).value();
+    ParseContext ctx;
+    // a price, or anything else missing, is never "omitted": those stay what they were
+    CHECK(!parseWithTemplate("GOLD BUY NOW\nTP 2360", *c, ctx).entryOmitted);                    // no SL either
+    CHECK(!parseWithTemplate("GOLD BUY NOW\nSL 2370\nTP 2360", *c, ctx).entryOmitted);           // SL above TP for a BUY
+    CHECK(!parseWithTemplate("GOLD BUY\nSL 2340\nTP 2360", *c, ctx).entryOmitted);               // no market word
+    CHECK(!parseWithTemplate("GOLD BUY LIMIT NOW\nSL 2340\nTP 2360", *c, ctx).entryOmitted);     // pending and market
+    CHECK(parseWithTemplate("GOLD BUY NOW\nSL 2340\nTP 2360", *c, ctx).entryOmitted);
+    CHECK(!parseWithTemplate("GOLD BUY NOW 2350\nSL 2340\nTP 2360", *c, ctx).entryOmitted);      // has its price: Valid
+}
+
+TEST(parser_reads_an_expiry_in_minutes_or_hours_but_never_a_date_or_time) {
+    auto c = CompiledTemplate::compile(universalTemplate()).value();
+    ParseContext ctx;
+    const std::string base = "XAUUSD SELL LIMIT 3710\nSL 3740\nTP 3620\n";
+    CHECK(parseWithTemplate(base + "Expires: 90", *c, ctx).expiryMinutes == 90);
+    CHECK(parseWithTemplate(base + "Expires: 2 hours", *c, ctx).expiryMinutes == 120);
+    auto date = parseWithTemplate(base + "Expires: 2026-12-22 06:00 (GMT+00:00)", *c, ctx);
+    CHECK(!date.expiryMinutes);  // was read as 2026 minutes
+    CHECK_EQ(std::string(toString(date.status)), std::string("Valid"));
+    CHECK(!parseWithTemplate(base + "Expires: 06:00", *c, ctx).expiryMinutes);
+    CHECK(!parseWithTemplate(base + "Valid 22/12/2026", *c, ctx).expiryMinutes);
+}
+
+TEST(parser_reads_update_phrases_only_in_formats_that_list_them) {
+    const std::string live = "[Live Trade] US30 SELL 49400\nSL 50200\nTP 47300";
+    ParseContext ctx;
+    auto u = parseWithTemplate(live, *CompiledTemplate::compile(universalTemplate()).value(), ctx);
+    CHECK_EQ(std::string(toString(u.kind)), std::string("Management"));
+    CHECK(u.status != ParseStatus::Valid);
+    ParserTemplate plain = universalTemplate();
+    plain.updatePhrases.clear();
+    CHECK_EQ(std::string(toString(parseWithTemplate(live, *CompiledTemplate::compile(plain).value(), ctx).status)), std::string("Valid"));
+    // kept through JSON; a format without them writes no key, so its file is unchanged
+    CHECK(ParserTemplate::fromJson(universalTemplate().toJson()).value().updatePhrases == universalTemplate().updatePhrases);
+    CHECK(!plain.toJson().contains("updates"));
+    // "if triggered" in a real signal is not an update
+    CHECK_EQ(std::string(toString(parseWithTemplate("XAUUSD SELL LIMIT 3710\nSL 3740 if triggered\nTP 3620", *CompiledTemplate::compile(universalTemplate()).value(), ctx).status)),
+             std::string("Valid"));
+}

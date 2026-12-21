@@ -20,7 +20,7 @@ export const de: Dict = {
     guideDesc:
       'Schritt-für-Schritt-Anleitung, um Telegram-Tradingsignale automatisch nach MetaTrader 5 zu kopieren: Telegram und MT5 verbinden, das Format jedes Kanals wählen, Risikoregeln festlegen, sicher testen.',
     changelogTitle: `Pipkite-Änderungsprotokoll – Neu in ${VERSION}`,
-    changelogDesc: `Versionshinweise zu Pipkite, dem kostenlosen Telegram-zu-MT5-Kopierer. Neueste Version ${VERSION}: das Pipkite-Fenster auf Französisch, Spanisch, Deutsch und Russisch.`,
+    changelogDesc: `Versionshinweise zu Pipkite, dem kostenlosen Telegram-zu-MT5-Kopierer. Neueste Version ${VERSION}: Pending Orders aus Trade-Ideen auf Englisch und Arabisch und Marktsignale ohne Einstiegspreis.`,
     securityThanksTitle: 'Sicherheitsdank – Menschen, die Pipkite sicherer gemacht haben',
     securityThanksDesc:
       'Die Menschen, die Sicherheitsprobleme in Pipkite, dem kostenlosen Telegram-zu-MT5-Kopierer, gefunden und vertraulich gemeldet haben, und wie Sie selbst eines melden.',
@@ -612,6 +612,29 @@ export const de: Dict = {
     downloadButton: (v: string) => `${v} herunterladen`,
     latest: 'Neueste',
     releases: {
+      '1.1.4': [
+        {
+          h: "Neu",
+          items: [
+            "Marktsignale ohne Einstiegspreis können gehandelt werden, wenn Sie es erlauben: Aktivieren Sie „Marktsignale ohne Einstiegspreis zum aktuellen Preis eröffnen“ in den Ausführungsregeln. Das Signal wird dann zum aktuellen Preis eröffnet, mit seinem Stop-Loss und Take-Profit. Standardmäßig aus.",
+            "Spanische Marktsignale („Compra por mercado en GainX 1200“) und die synthetischen Indizes PainX / GainX werden gelesen.",
+            "Trade-Ideen wie „[Sell Limit] XAUUSD … We look to Sell at …“, auf Englisch und Arabisch, werden zu Pending Orders. Ihre „[Live Trade]“-Updates eröffnen denselben Trade nie ein zweites Mal.",
+          ],
+        },
+        {
+          h: "Behoben",
+          items: [
+            "Ein als Datum geschriebener Ablauf („Expires: 2026-12-22 06:00“) setzt keinen falschen Order-Ablauf mehr: Ihr eigener Ablauf für Pending Orders wird verwendet.",
+            "„Limit Sell“, mit dem Ordertyp zuerst, ist eine Limit-Order.",
+          ],
+        },
+        {
+          h: "Nach dem Update lesen",
+          items: [
+            "Kanäle mit einem integrierten Format fragen erneut nach Ihrer Zustimmung: Wählen Sie jeden in Signalregeln aus und klicken Sie auf Kopieren starten.",
+          ],
+        },
+      ],
       '1.1.3': [
         {
           h: 'Neu',

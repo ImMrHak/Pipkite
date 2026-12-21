@@ -135,7 +135,10 @@ settings**:
   symbol's **Entry deviation**. A channel you already had keeps its choice.
 
 A trade needs a real setup: an entry price, a stop loss and a take profit. BUY NOW or SELL NOW without a price goes
-to Review and is never traded.
+to Review and is never traded, unless you tick **Enter market signals that give no entry price at the current price**
+(Execution policy > Symbol limits, off by default). Then a market signal with a stop loss and a take profit but no
+entry price ("Compra por mercado en GainX 1200") is entered at the current price while it is younger than **Max signal
+age**, and never filled further than the symbol's **Entry deviation** from that price.
 - **Position sizing** and **Take profit:** follow Execution policy, or give this channel its own.
 
 **Trading hours** can run overnight: 22:00 to 06:00 copies from 10 pm to 6 am.
@@ -271,7 +274,7 @@ deleted after the message text retention days, and by **Erase local history**.
 | The pairing never shows up | Start MetaTrader and log in to your broker first. |
 | A symbol isn't traded | On Execution policy, pick it under **Symbol limits** and give it a max spread and deviation. |
 | "The message is for EURUSD, but this channel trades only XAUUSD.m" | The channel is pinned to one symbol. If it posts several, set it to **each message's own symbol** in Channel settings. |
-| "Missing required fields: entry price" | The message has no entry price, like BUY NOW alone. Pipkite only trades a setup with an entry price, a stop loss and a take profit. |
+| "Missing required fields: entry price" | The message has no entry price, like BUY NOW alone. Pipkite only trades a setup with an entry price, a stop loss and a take profit, unless you tick **Enter market signals that give no entry price at the current price**. |
 | SmartScreen warning on install | Click **More info**, then **Run anyway**. |
 
 Settings has a **Run health check** button that checks everything at once.

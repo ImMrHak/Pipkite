@@ -158,14 +158,16 @@ Decision ExecutionPlanner::evaluate(const PlanningInput& in) const {
     if (s.kind != MessageKind::TradeSetup) return reject(std::string("Not a trade setup (") + toString(s.kind) + ")");
     // opt-in: the message is complete except for an SL it never wrote; the stop comes from the symbol's max distance
     const bool slFromDistance = !s.stopLoss && s.stopLossOmitted && p.tradeWithoutStopLoss;
-    if (s.status == ParseStatus::Ambiguous || (s.status == ParseStatus::Incomplete && !slFromDistance)) {
+    // opt-in: a market signal complete except for an entry price; entered at the live price
+    const bool entryAtMarket = !s.entry && s.entryOmitted && s.stopLoss && p.tradeMarketWithoutEntry;
+    if (s.status == ParseStatus::Ambiguous || (s.status == ParseStatus::Incomplete && !slFromDistance && !entryAtMarket)) {
         Decision d;
         d.kind = DecisionKind::Review;
         d.reason = std::string("Parser status ") + toString(s.status) + ": " + (s.diagnostics.empty() ? "" : s.diagnostics.back());
         return d;
     }
-    if (s.status != ParseStatus::Valid && !slFromDistance) return reject(std::string("Parser status ") + toString(s.status));
-    checks.push_back(slFromDistance ? "parser read everything but a stop loss" : "parser status Valid");
+    if (s.status != ParseStatus::Valid && !slFromDistance && !entryAtMarket) return reject(std::string("Parser status ") + toString(s.status));
+    checks.push_back(slFromDistance ? "parser read everything but a stop loss" : entryAtMarket ? "parser read everything but an entry price" : "parser status Valid");
 
     if (!in.clockReliable) return reject("System clock is unreliable; age-sensitive execution is paused");
     const std::int64_t age = in.nowMs - s.publishedAtMs;
@@ -277,6 +279,15 @@ Decision ExecutionPlanner::evaluate(const PlanningInput& in) const {
             if (age > static_cast<std::int64_t>(p.maxImmediateAgeSeconds) * 1000) return reject("Signal is older than the max signal age for entering right away", checks);
             if (!s.marketIntent && b.entryMode != EntryMode::MarketOrders)
                 return reject("This channel enters right away, which takes only NOW / market signals; this one has no NOW", checks);
+            if (entryAtMarket) {
+                // no price to compare with: a stop or target below half or above double the market is a misreading
+                auto far = [&](double v) { return v < exec / 2 || v > exec * 2; };
+                bool misread = far(*s.stopLoss);
+                for (auto& t : s.targets) misread = misread || far(t.price);
+                if (misread) return reject("The stop loss or a take profit is too far from the market price " + num(exec) + " to be a price", checks);
+                checks.push_back("no entry price in the message: entering at the market price " + num(exec) + " by your setting");
+                break;
+            }
             if (!s.entry) return reject(kNoEntryPrice, checks);
             const double tol = lim.maxEntryDeviationPrice;  // the symbol's own distance, as in every entry mode
             const double lo = s.entry->low - tol, hi = s.entry->high + tol;
@@ -440,6 +451,7 @@ Decision ExecutionPlanner::evaluate(const PlanningInput& in) const {
     plan.side = *s.side;
     plan.kind = kind;
     plan.entry = s.entry;
+    if (entryAtMarket) plan.entry = PriceRange{exec, exec};  // the EA never fills further than the entry deviation from it
     if (plan.entry && mode == EntryMode::WaitForRange && plan.entry->low == plan.entry->high) {
         plan.entry = PriceRange{plan.entry->low - lim.maxEntryDeviationPrice, plan.entry->high + lim.maxEntryDeviationPrice};
     }

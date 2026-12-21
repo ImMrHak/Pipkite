@@ -20,7 +20,7 @@ export const fr: Dict = {
     guideDesc:
       'Guide pas à pas pour copier les signaux Telegram vers MetaTrader 5 : connecter Telegram et MT5, choisir le format de chaque canal, régler le risque, tester sans risque.',
     changelogTitle: `Journal des versions Pipkite – Nouveautés ${VERSION}`,
-    changelogDesc: `Notes de version de Pipkite, le copieur Telegram vers MT5 gratuit. Dernière version : ${VERSION} : la fenêtre de Pipkite en français, espagnol, allemand et russe.`,
+    changelogDesc: `Notes de version de Pipkite, le copieur Telegram vers MT5 gratuit. Dernière version : ${VERSION} : des ordres en attente depuis les idées de trade en anglais et en arabe, et les signaux au marché sans prix d’entrée.`,
     securityThanksTitle: 'Remerciements sécurité – Ceux qui ont rendu Pipkite plus sûr',
     securityThanksDesc:
       'Les personnes qui ont trouvé et signalé en privé des problèmes de sécurité dans Pipkite, le copieur Telegram vers MT5 gratuit, et comment en signaler un vous-même.',
@@ -612,6 +612,29 @@ export const fr: Dict = {
     downloadButton: (v: string) => `Télécharger la ${v}`,
     latest: "Dernière version",
     releases: {
+      '1.1.4': [
+        {
+          h: "Nouveautés",
+          items: [
+            "Les signaux au marché sans prix d’entrée peuvent être tradés si vous l’autorisez : cochez « Entrer au prix actuel les signaux au marché sans prix d’entrée » dans Règles d’exécution. Le signal est alors pris au prix actuel, avec son stop loss et son take profit. Désactivé par défaut.",
+            "Les signaux au marché en espagnol (« Compra por mercado en GainX 1200 ») et les indices synthétiques PainX / GainX sont lus.",
+            "Les idées de trade comme « [Sell Limit] XAUUSD … We look to Sell at … », en anglais et en arabe, deviennent des ordres en attente. Leurs mises à jour « [Live Trade] » n’ouvrent jamais le même trade une deuxième fois.",
+          ],
+        },
+        {
+          h: "Corrections",
+          items: [
+            "Une expiration écrite sous forme de date (« Expires: 2026-12-22 06:00 ») ne fixe plus une mauvaise expiration d’ordre : votre propre expiration des ordres en attente est utilisée.",
+            "« Limit Sell », avec le type d’ordre écrit en premier, est un ordre limite.",
+          ],
+        },
+        {
+          h: "À lire après la mise à jour",
+          items: [
+            "Les canaux qui utilisent un format intégré demandent à nouveau votre accord : sélectionnez chacun dans Règles des signaux et cliquez sur Lancer la copie.",
+          ],
+        },
+      ],
       '1.1.3': [
         {
           h: 'Nouveautés',

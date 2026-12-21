@@ -1,10 +1,10 @@
-; Pipkite 1.1.3 per-user installer (Inno Setup 6). Built by installer\package.ps1.
+; Pipkite 1.1.4 per-user installer (Inno Setup 6). Built by installer\package.ps1.
 ; No administrator rights are needed for normal use: installs under %LOCALAPPDATA%\Programs.
 #ifndef AppVersion
-  #define AppVersion "1.1.3"
+  #define AppVersion "1.1.4"
 #endif
 #ifndef StageDir
-  #define StageDir "..\dist\Pipkite-1.1.3"
+  #define StageDir "..\dist\Pipkite-1.1.4"
 #endif
 
 [Setup]

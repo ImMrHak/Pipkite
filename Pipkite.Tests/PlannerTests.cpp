@@ -840,3 +840,49 @@ TEST(planner_uses_only_targets_beyond_the_price_paid) {
     f.quote.ask = 4301.30;
     CHECK_EQ(*f.eval(sell).plan->children[0].takeProfit, 4290.0);
 }
+
+TEST(planner_enters_a_market_signal_without_entry_price_only_when_the_user_allowed_it) {
+    Fixture f;
+    auto noEntry = f.signal("#GOLD BUY NOW\nTP1 4305\nTP2 4310\nSL 4287");
+    CHECK(noEntry.entryOmitted);
+    auto off = f.eval(noEntry);
+    CHECK_EQ(std::string(toString(off.kind)), std::string("Review"));  // default: never traded
+    f.policy.tradeMarketWithoutEntry = true;
+    auto d = f.eval(noEntry);
+    CHECK_EQ(std::string(toString(d.kind)), std::string("Planned"));
+    CHECK(d.plan->kind == OrderKind::Market);
+    CHECK_NEAR(d.plan->stopLoss, 4287.0, 1e-9);
+    // the EA may fill only within the entry deviation (0.50) of the ask it was planned at
+    CHECK(d.plan->entry && std::abs(d.plan->entry->low - 4296.80) < 1e-9 && std::abs(d.plan->entry->high - 4297.80) < 1e-9);
+    bool explained = false;
+    for (auto& c : d.checks) explained = explained || c.find("no entry price in the message") != std::string::npos;
+    CHECK(explained);
+
+    // still never: the stop already passed, a target already passed, too old, a misread price, a missing SL
+    CHECK(f.eval(f.signal("#GOLD BUY NOW\nTP1 4305\nSL 4298")).kind != DecisionKind::Planned);
+    CHECK(f.eval(f.signal("#GOLD BUY NOW\nTP1 4297\nSL 4287")).kind != DecisionKind::Planned);
+    CHECK(f.eval(noEntry, kNow + static_cast<std::int64_t>(f.policy.maxImmediateAgeSeconds + 5) * 1000).kind != DecisionKind::Planned);
+    auto far = f.eval(f.signal("#GOLD BUY NOW\nTP1 9305\nSL 4287"));
+    CHECK_EQ(std::string(toString(far.kind)), std::string("Rejected"));
+    CHECK(far.reason.find("too far") != std::string::npos);
+    CHECK_EQ(std::string(toString(f.eval(f.signal("#GOLD BUY NOW\nTP1 4305")).kind)), std::string("Review"));
+    // a channel set to wait for its entry range has nothing to wait for
+    f.binding.entryMode = EntryMode::WaitForRange;
+    CHECK_EQ(std::string(toString(f.eval(noEntry).kind)), std::string("Rejected"));
+}
+
+TEST(policy_matches_a_spaced_synthetic_symbol_to_the_broker_name) {
+    CHECK(sameInstrument("PainX 400", "PAINX 400", "PAINX 400"));
+    CHECK(!sameInstrument("PainX 1200", "PAINX 400", "PAINX 400"));
+    CHECK(!sameInstrument("GainX 400", "PAINX 400", "PAINX 400"));
+}
+
+TEST(policy_keeps_the_market_without_entry_setting) {
+    ExecutionPolicy p;
+    CHECK(!p.tradeMarketWithoutEntry);
+    p.tradeMarketWithoutEntry = true;
+    CHECK(ExecutionPolicy::fromJson(p.toJson()).value().tradeMarketWithoutEntry);
+    auto old = p.toJson();  // saved before the setting existed
+    old.erase("tradeMarketWithoutEntry");
+    CHECK(!ExecutionPolicy::fromJson(old).value().tradeMarketWithoutEntry);
+}

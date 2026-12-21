@@ -58,6 +58,11 @@ public:
                             "symbol's max stop distance from the entry. Symbols without a max stop distance still skip it. Some channels send the stop "
                             "a moment later; a trade already sent keeps the stop it was placed with."));
         sl->Controls->Add(noStopLoss_);
+        marketNoEntry_ = L::Check(Tr("Enter market signals that give no entry price at the current price"));
+        L::Tip(marketNoEntry_, Tr("Off by default: BUY NOW / SELL NOW without an entry price is never traded. On: if the message has a stop loss and a "
+                                "take profit, it is entered at the current price while it is younger than the max signal age, and never filled further "
+                                "than the entry deviation from that price. A stop or target far from the market is skipped."));
+        sl->Controls->Add(marketNoEntry_);
         stack->Controls->Add(L::Group(Tr("Symbol limits"), sl));
 
         TableLayoutPanel^ sz = L::Form2();
@@ -184,6 +189,7 @@ private:
     NumericUpDown ^ spread_, ^deviation_, ^symLots_, ^maxStop_;
     Label ^ symStatus_, ^status_, ^suggest_, ^stopHint_;
     CheckBox^ noStopLoss_;
+    CheckBox^ marketNoEntry_;
     Dictionary<String^, JObj^>^ specs_;  // broker symbol -> its rules and live quote (from mt5.status)
     Button^ useSuggest_;
     FlowLayoutPanel^ suggestRow_;
@@ -384,6 +390,7 @@ private:
         SetNum(semanticWindow_, J::Num(sd, "windowSeconds", 60));
         forceEnter_->Checked = J::Bool(policy_, "forceEnterMissed");
         noStopLoss_->Checked = J::Bool(policy_, "tradeWithoutStopLoss");
+        marketNoEntry_->Checked = J::Bool(policy_, "tradeMarketWithoutEntry");
         SetNum(forceEnterPips_, J::Num(policy_, "forceEnterPips", 2));
         JObj^ a = J::Obj(policy_, "accountLimits");
         SetNum(maxPositions_, J::Num(a, "maxOpenPositions", 5));
@@ -448,6 +455,7 @@ private:
         policy_["semanticDuplicate"] = sd;
         policy_["forceEnterMissed"] = forceEnter_->Checked;
         policy_["tradeWithoutStopLoss"] = noStopLoss_->Checked;
+        policy_["tradeMarketWithoutEntry"] = marketNoEntry_->Checked;
         policy_["forceEnterPips"] = Val(forceEnterPips_);
         JObj^ a = J::New();
         a["maxOpenPositions"] = (int)Val(maxPositions_);

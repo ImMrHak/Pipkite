@@ -125,6 +125,7 @@ json ExecutionPolicy::toJson(bool includeSources) const {
               {"forceEnterMissed", forceEnterMissed},
               {"forceEnterPips", forceEnterPips},
               {"tradeWithoutStopLoss", tradeWithoutStopLoss},
+              {"tradeMarketWithoutEntry", tradeMarketWithoutEntry},
               {"semanticDuplicate", {{"enabled", semanticDuplicateEnabled}, {"windowSeconds", semanticDuplicateWindowSeconds}}},
               {"sizing", sizingJson(sizing)},
               {"targets", targetsJson(targets)},
@@ -178,6 +179,7 @@ Result<ExecutionPolicy> ExecutionPolicy::fromJson(const json& j) {
         p.forceEnterMissed = j.value("forceEnterMissed", false);
         p.forceEnterPips = j.value("forceEnterPips", 2.0);
         p.tradeWithoutStopLoss = j.value("tradeWithoutStopLoss", false);
+        p.tradeMarketWithoutEntry = j.value("tradeMarketWithoutEntry", false);
         if (j.contains("semanticDuplicate")) {
             p.semanticDuplicateEnabled = j["semanticDuplicate"].value("enabled", false);
             p.semanticDuplicateWindowSeconds = j["semanticDuplicate"].value("windowSeconds", 60);
@@ -346,6 +348,8 @@ std::string canonicalSymbolOf(const std::string& brokerName) {
         for (auto [k, v] : std::initializer_list<std::pair<const char*, const char*>>{
                  {"WS30", "US30"}, {"USA30", "US30"}, {"USA100", "NAS100"}, {"USTECH", "NAS100"}, {"USA500", "US500"}, {"USOUSD", "USOIL"}, {"UKOUSD", "UKOIL"}})
             m[k] = v;
+        for (auto& [k, v] : universalTemplate().symbolAliases)  // "PainX 400": compared without the space, in capitals
+            if (k.find(' ') != std::string::npos) m[lettersAndDigits(k)] = lettersAndDigits(v);
         return m;
     }();
     for (const std::string& name : {brokerCore(brokerName), lettersAndDigits(brokerName)}) {

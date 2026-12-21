@@ -11,7 +11,7 @@
 namespace sr {
 
 inline constexpr const char* kProductName = "Pipkite";
-inline constexpr const char* kProductVersion = "1.1.3";
+inline constexpr const char* kProductVersion = "1.1.4";
 inline constexpr int kConfigSchemaVersion = 1;
 inline constexpr int kProtocolVersion = 1;
 inline constexpr std::int64_t kCopierMagic = 20260930;  // MT5 magic number for copier-owned orders
@@ -69,6 +69,9 @@ struct Signal {
     // the message is complete except that it never writes a stop loss (not "SL: soon"); only the opt-in
     // ExecutionPolicy::tradeWithoutStopLoss may trade it, with the symbol's max stop distance
     bool stopLossOmitted = false;
+    // a NOW / market message complete except that it gives no entry price ("Compra por mercado en GainX 1200"); only the
+    // opt-in ExecutionPolicy::tradeMarketWithoutEntry may enter it, at the live price
+    bool entryOmitted = false;
     std::vector<TakeProfit> targets;
     std::optional<double> lot;  // ignored unless policy.allowMessageLot
     std::string reference;

@@ -25,6 +25,17 @@ struct Case {
 const std::vector<Case>& cases() {
     static const std::vector<Case> v{
         // gold
+        // trade ideas: the [Sell Limit] tag is the order type; "Market Chart" captions a link and is not "enter at market"
+        {"universal", "📉 [Sell Limit] XAUUSD - Bearish - We look to Sell at 3710.5\n\n▪ Daily signals are bearish.\n▪ 20 1day EMA is at 3714.2.\n▪ 3727.1 has been pivotal.\n\nConfidence: ⭐⭐⭐\n⛔ Stop: 3741.5\n🎯 Target 1: 3618.5\n🎯 Target 2: 3598.5\n⌛ Expires: 2026-12-22 06:00 (GMT+00:00)\nAll trading involves risk.\nMarket Chart",
+         "SELL", "XAUUSD", 3710.5, 3710.5, 3741.5, {3618.5, 3598.5}, "LIMIT"},
+        {"universal", "📈 [Buy Limit] BTCUSD - Bullish - We look to Buy at 43900\n\n▪ Expect trading to remain mixed and volatile.\n▪ Preferred trade is to buy on dips.\n\nConfidence: ⭐⭐\n⛔ Stop: 42600\n🎯 Target 1: 48900\n🎯 Target 2: 53400\n⌛ Expires: 2026-12-22 12:00 (GMT+00:00)\nAll trading involves risk.\nMarket Chart",
+         "BUY", "BTCUSD", 43900, 43900, 42600, {48900, 53400}, "LIMIT"},
+        // the same trade ideas in Arabic: "[أمر حد البيع]" (limit order, sell) names the order type before the direction
+        {"universal", "📉 [أمر حد البيع] XAUUSD - هابط - نتطلع إلى البيع عند مستوى 3710.5.\n⛔ وقف الخسارة: 3741.5\n🎯 المستهدف السعري 1: 3618.5\n🎯 المستهدف السعري 2: 3598.5\n⌛ تنتهي في: 2026-12-18 21:00 (GMT+00:00)",
+         "SELL", "XAUUSD", 3710.5, 3710.5, 3741.5, {3618.5, 3598.5}, "LIMIT"},
+        {"universal", "📈 [أمر حد الشراء] BTCUSD - صاعد - نتطلع إلى الشراء عند مستوى 43900.\n⛔ وقف الخسارة: 42600\n🎯 المستهدف السعري 1: 48900\n🎯 المستهدف السعري 2: 53400\n⌛ تنتهي في: 2026-12-22 12:00 (GMT+00:00)",
+         "BUY", "BTCUSD", 43900, 43900, 42600, {48900, 53400}, "LIMIT"},
+        {"universal", "Limit Sell XAUUSD 3710\nSL 3740\nTP 3620", "SELL", "XAUUSD", 3710, 3710, 3740, {3620}, "LIMIT"},
         {"universal", "XAUUSD SELL 2350-2355\nTP 2345/2340/2335\nSL 2360", "SELL", "XAUUSD", 2350, 2355, 2360, {2345, 2340, 2335}},
         // TP1 inside the entry zone: reached from a fill below it, so it is read; the planner keeps only targets beyond the fill
         {"universal", "XAUUSD BUY NOW\nEntry: 4020/4026\nSL 4008\nTake Profit 👊\nTP 4025\nTP 4030\nTP 4035", "BUY", "XAUUSD", 4020, 4026, 4008, {4025, 4030, 4035}},
@@ -134,6 +145,12 @@ const std::vector<const char*>& nonSignals() {
         "🛑 Stop loss hit at 2340",
         "Join our VIP: https://t.me/example 50% off today",
         "TP 2355 ✅ TP 2360 ✅ TP 2365 ✅",
+        "Señal exitosa ✅\nPainX 400\nTP 2 listo \n@ 84132",
+        "GainX 1200 En Ganancia! 🔥🔥",
+        // the limit above has filled: the channel repeats its levels, but it is the same trade
+        "📉 [Live Trade] US30 - Bearish - We look to Sell at 49400\n\n▪ Preferred trade is to sell into rallies.\n\n🔔 Update 1: The move to 49400 triggered our short trade\n\nConfidence: ⭐⭐⭐\n⛔ Stop: 50200\n🎯 Target 1: 47300\n🎯 Target 2: 46500\n⌛ Expires: 2026-12-18 21:00 (GMT+00:00)\nAll trading involves risk.\nMarket Chart",
+        "🔔 Update 1: The move to 3710.5 triggered our short trade\nXAUUSD SELL 3710.5\nSL 3741.5\nTP 3618.5",
+        "📉 [متاجرة حية] US30 - هابط - نتطلع إلى البيع عند مستوى 48600.\n🔔 تحديث 1: أكدّت الحركة السعرية نحو مستوى 48600 على توصياتنا بشأن القيام بالبيع.\nنسبة الثقة: ⭐⭐⭐\n⛔ وقف الخسارة: 49100\n🎯 المستهدف السعري 1: 47400\n🎯 المستهدف السعري 2: 46500\n⌛ تنتهي في: 2026-12-18 12:00 (GMT+00:00)",
         "",
     };
     return v;

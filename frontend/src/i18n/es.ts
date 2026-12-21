@@ -20,7 +20,7 @@ export const es: Dict = {
     guideDesc:
       'Guía paso a paso para copiar señales de Telegram a MetaTrader 5: conecta Telegram y MT5, elige el formato de cada canal, fija tu riesgo y prueba.',
     changelogTitle: `Novedades de Pipkite – Versión ${VERSION}`,
-    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: la ventana de Pipkite en francés, español, alemán y ruso.`,
+    changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: órdenes pendientes a partir de ideas de trading en inglés y árabe, y señales a mercado sin precio de entrada.`,
     securityThanksTitle: 'Agradecimientos de seguridad – Quienes hicieron Pipkite más seguro',
     securityThanksDesc:
       'Las personas que encontraron e informaron en privado problemas de seguridad en Pipkite, el copiador gratuito de Telegram a MT5, y cómo informar uno tú mismo.',
@@ -612,6 +612,29 @@ export const es: Dict = {
     downloadButton: (v: string) => `Descargar ${v}`,
     latest: "Última versión",
     releases: {
+      '1.1.4': [
+        {
+          h: "Novedades",
+          items: [
+            "Las señales a mercado sin precio de entrada pueden operarse si lo permites: marca «Entrar al precio actual en señales a mercado sin precio de entrada» en Política de ejecución. La señal se abre entonces al precio actual, con su stop loss y su take profit. Desactivado por defecto.",
+            "Se leen las señales a mercado en español («Compra por mercado en GainX 1200») y los índices sintéticos PainX / GainX.",
+            "Las ideas de trading como «[Sell Limit] XAUUSD … We look to Sell at …», en inglés y en árabe, se convierten en órdenes pendientes. Sus actualizaciones «[Live Trade]» nunca abren la misma operación por segunda vez.",
+          ],
+        },
+        {
+          h: "Correcciones",
+          items: [
+            "Una expiración escrita como fecha («Expires: 2026-12-22 06:00») ya no fija una expiración de orden incorrecta: se usa tu propia expiración de órdenes pendientes.",
+            "«Limit Sell», con el tipo de orden escrito primero, es una orden limitada.",
+          ],
+        },
+        {
+          h: "Léelo después de actualizar",
+          items: [
+            "Los canales que usan un formato integrado vuelven a pedir tu aprobación: selecciona cada uno en Reglas de señales y haz clic en Empezar a copiar.",
+          ],
+        },
+      ],
       '1.1.3': [
         {
           h: 'Novedades',

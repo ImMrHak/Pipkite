@@ -20,6 +20,7 @@ json ParserTemplate::toJson() const {
     j["labels"] = {{"entry", entryLabels}, {"sl", slLabels}, {"tp", tpLabels}, {"lot", lotLabels}, {"reference", referenceLabels}, {"expiry", expiryLabels}};
     j["commentary"] = commentaryWords;
     j["management"] = managementPhrases;
+    if (!updatePhrases.empty()) j["updates"] = updatePhrases;  // older formats have none: their JSON stays as it was
     j["symbolAliases"] = symbolAliases;
     j["recognizeCurrencyPairs"] = recognizeCurrencyPairs;
     j["numberFormat"] = numberFormat == NumberFormat::DotDecimal ? "dot_decimal" : "comma_decimal";
@@ -73,6 +74,7 @@ Result<ParserTemplate> ParserTemplate::fromJson(const json& j) {
         }
         readIf(j, "commentary", t.commentaryWords);
         readIf(j, "management", t.managementPhrases);
+        readIf(j, "updates", t.updatePhrases);
         readIf(j, "symbolAliases", t.symbolAliases);
         readIf(j, "recognizeCurrencyPairs", t.recognizeCurrencyPairs);
         std::string nf = "dot_decimal";
@@ -164,6 +166,7 @@ Result<std::shared_ptr<const CompiledTemplate>> CompiledTemplate::compile(const 
     c->ref = compilePhrases(t.referenceLabels);
     c->expiry = compilePhrases(t.expiryLabels);
     c->management = compilePhrases(t.managementPhrases);
+    c->updates = compilePhrases(t.updatePhrases);
     for (auto& w : t.commentaryWords) {
         auto toks = phraseTokens(w);
         if (toks.size() == 1) c->commentary.push_back(toks[0]);
@@ -227,7 +230,11 @@ ParserTemplate universalTemplate() {
     // 1.3.0: a short second entry price is read ("3630/25" is 3625-3630, "3630-34" is 3630-3634)
     // 1.4.0: a price alone on the line under the direction is its entry ("XAUUSD BUY (ZONE)" / "3624-3614"); "BUY LIMITS"
     // 1.5.0: an entry in brackets after its label is read ("Enter <3765-3755>")
-    t.version = "1.5.0";
+    // 1.6.0: Spanish "por mercado" is a market word; "PainX 400" / "GainX 1200" are symbols; a market signal with no
+    // entry price is marked so the opt-in "enter at market" setting can trade it; "Market Chart" is not a market word;
+    // "Live Trade" / "triggered our" posts report a trade already placed; a date or time after "Expires" is not minutes;
+    // a limit word just before the direction ("LIMIT SELL", Arabic "أمر حد البيع") makes a limit order
+    t.version = "1.6.0";
     t.name = "Universal (built in)";
     t.description = "Reads common signal layouts in any channel: GOLD/XAUUSD, BUY/LONG, entry ranges, SL, numbered TPs, emojis.";
     t.allowGluedTokens = true;  // "SELL4295" is common; the shared negative corpus still has to pass
@@ -236,6 +243,8 @@ ParserTemplate universalTemplate() {
     for (const char* w : {"STOP-LOSS", "SL PRICE", "STOP"}) t.slLabels.push_back(w);  // "BUY STOP 2350" stays a stop order
     // only without an entry price: "Hold BUY" manages an open trade, "BUY 4000 ... hold for TP2" is still a signal
     for (const char* w : {"CLOSED", "CLOSE TRADE", "TRADE CLOSED", "EXIT NOW", "BOOK PROFIT", "TAKE PARTIAL", "HOLD"}) t.managementPhrases.push_back(w);
+    // "[Live Trade] ... The move to 49470 triggered our short trade"; Arabic "[متاجرة حية]" is [Live Trade]
+    t.updatePhrases = {"LIVE TRADE", "TRIGGERED OUR", "متاجرة حية"};
     for (auto [alias, canon] : std::initializer_list<std::pair<const char*, const char*>>{
              {"XAU", "XAUUSD"}, {"XAG", "XAGUSD"}, {"OIL", "USOIL"}, {"CRUDE", "USOIL"}, {"XTIUSD", "USOIL"}, {"XBRUSD", "UKOIL"},
              {"US100", "NAS100"}, {"USTEC", "NAS100"}, {"NAS", "NAS100"}, {"NDX", "NAS100"}, {"DJ30", "US30"}, {"DJI", "US30"},
@@ -250,6 +259,9 @@ ParserTemplate universalTemplate() {
         t.symbolAliases[c + "USD"] = c + "USD";
         t.symbolAliases[c + "USDT"] = c + "USD";
     }
+    // synthetic indices named with a spaced number: "PainX 400" is one symbol, its 400 never a price
+    for (const char* name : {"PainX", "GainX"})
+        for (const char* n : {"400", "600", "800", "999", "1200"}) t.symbolAliases[std::string(name) + " " + n] = std::string(name) + " " + n;
     applyArabicPreset(t);
     applyRussianPreset(t);
     applySpanishPreset(t);
@@ -305,7 +317,8 @@ std::vector<ParserTemplate> builtinTemplates() {
     {
         ParserTemplate t = starterStrictTemplate();
         t.id = "strict_labels";
-        t.version = "1.5.0";  // same parser changes as universal 1.5.0
+        t.version = "1.6.0";  // 1.6.0: "Live Trade" / "triggered our" posts and dates after "Expires" as in universal 1.6.0
+        t.updatePhrases = universalTemplate().updatePhrases;
         t.name = "Strict labels only";
         t.description = "The careful choice: needs Entry/SL/TP written as labels, no market words, no glued numbers. Reads less, guesses nothing.";
         out.push_back(t);
@@ -324,11 +337,13 @@ void applyEuropeanPreset(ParserTemplate& t) {
 }
 
 void applyArabicPreset(ParserTemplate& t) {
-    for (const char* w : {"شراء", "اشتري"}) t.buyWords.push_back(w);
-    for (const char* w : {"بيع", "بع"}) t.sellWords.push_back(w);
+    for (const char* w : {"شراء", "اشتري", "الشراء"}) t.buyWords.push_back(w);
+    for (const char* w : {"بيع", "بع", "البيع"}) t.sellWords.push_back(w);
+    for (const char* w : {"أمر حد"}) t.limitWords.push_back(w);  // "[أمر حد البيع]" is [Sell Limit]: written before the direction
     for (const char* w : {"وقف الخسارة", "وقف"}) t.slLabels.push_back(w);
-    for (const char* w : {"الهدف", "هدف", "جني الربح"}) t.tpLabels.push_back(w);
-    for (const char* w : {"دخول", "سعر الدخول"}) t.entryLabels.push_back(w);
+    for (const char* w : {"الهدف", "هدف", "جني الربح", "المستهدف السعري"}) t.tpLabels.push_back(w);
+    for (const char* w : {"دخول", "سعر الدخول", "عند مستوى"}) t.entryLabels.push_back(w);
+    for (const char* w : {"تنتهي في"}) t.expiryLabels.push_back(w);
     t.symbolAliases["الذهب"] = "XAUUSD";
     t.symbolAliases["ذهب"] = "XAUUSD";
 }
@@ -348,6 +363,7 @@ void applySpanishPreset(ParserTemplate& t) {
     for (const char* w : {"VENTA", "VENDER"}) t.sellWords.push_back(w);
     for (const char* w : {"ENTRADA"}) t.entryLabels.push_back(w);
     for (const char* w : {"OBJETIVO"}) t.tpLabels.push_back(w);
+    for (const char* w : {"POR MERCADO", "A MERCADO", "A PRECIO DE MERCADO"}) t.nowWords.push_back(w);
     t.symbolAliases["ORO"] = "XAUUSD";
 }
 
