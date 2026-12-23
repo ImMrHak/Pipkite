@@ -11,7 +11,8 @@ and every screen. You don't need to know any programming.
 
 Have these ready. It takes about 15 minutes in total.
 
-- **A Windows 10 or 11 PC** (64-bit). Pipkite copies only while the PC is on. For 24/7, use a Windows VPS.
+- **A Windows 10 or 11 PC** (64-bit). Pipkite copies only while the PC is on. For 24/7, use a
+  [Windows VPS](#running-247-on-a-vps).
 - **MetaTrader 5** (desktop version) from your broker, and a **demo account** to test with.
 - **Your Telegram account**, already a member of the channels you want to copy. Private channels work.
 - **A Telegram API ID and hash.** Free: sign in at [my.telegram.org](https://my.telegram.org), open
@@ -209,7 +210,8 @@ message Pipkite couldn't read and click **Teach Pipkite from this message...** t
 formats and AI help**: whether to look up and share formats with other users of a channel, and which AI helps with
 formats (Pipkite's, or your own OpenAI, DeepSeek or other OpenAI-compatible key, stored encrypted on your PC). Under
 **Diagnostics and connection**: **Keep a detailed log for troubleshooting** and **Open log folder** (see
-[Something wrong?](#something-wrong)).
+[Something wrong?](#something-wrong)). **Copy 24/7 with your PC off: run Pipkite on a Windows VPS** opens the VPS
+guide on pipkite.com (see [Running 24/7 on a VPS](#running-247-on-a-vps)).
 
 **Language.** Pipkite's window comes in English, French, Spanish, German and Russian. The first time, it uses your Windows
 display language (English if Windows uses another one). To change it, pick one under **Settings > Appearance, startup
@@ -237,6 +239,19 @@ in MetaTrader as usual. **Resume copying** starts again.
 
 Sleep, shutdown or a closed MetaTrader also pause copying.
 
+## Running 24/7 on a VPS
+
+To copy while your own PC is off, run Pipkite and MetaTrader on a Windows VPS: a computer you rent in a data center
+and use with Remote Desktop. It needs what a PC needs (64-bit Windows Server 2019 or later, or Windows 10 or 11, with
+the .NET Framework 4.8, 2 CPU cores and 4 GB of RAM), and you install Pipkite and MetaTrader on it the same way.
+
+- Turn on **Start Pipkite when I sign in to Windows** (Settings) and **Start MetaTrader automatically when Pipkite
+  starts** (MetaTrader).
+- When you leave, close the Remote Desktop window. Don't sign out of Windows: that closes Pipkite and MetaTrader.
+- After the VPS restarts (for Windows updates, for example), connect once with Remote Desktop so they start again.
+
+The full steps are at <https://pipkite.com/vps>.
+
 ## AI review
 
 Each signal gets a score and a verdict with reasons. The score is the estimated chance that price reaches TP1 before
@@ -258,7 +273,8 @@ your account or messages. The signal and its verdict are kept with your license 
 History, settings and your Telegram session (encrypted with Windows DPAPI) stay on your PC. Only what the online
 services need is sent: the privacy page on the website has the full list. Your broker password stays in
 MetaTrader, Pipkite never asks for it. The detailed log (off unless you tick it) stays on your PC too. Its files are
-deleted after the message text retention days, and by **Erase local history**.
+deleted after the message text retention days, and by **Erase local history**. On a VPS, all of this is on the VPS,
+which the hosting company runs.
 
 ## Something wrong?
 

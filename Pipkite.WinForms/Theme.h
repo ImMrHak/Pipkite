@@ -437,6 +437,13 @@ private:
             if (tag == "title") c->Font = Title;
             else if (tag == "h2") c->Font = H2;
             c->BackColor = Color::Transparent;
+            LinkLabel^ link = dynamic_cast<LinkLabel^>(c);
+            if (link != nullptr) {
+                // links keep the accent of the theme in use, also after switching theme
+                link->LinkColor = Accent;
+                link->VisitedLinkColor = Accent;
+                link->ActiveLinkColor = AccentHover;
+            }
             c->Invalidate();
         } else if (dynamic_cast<TabControl^>(c) != nullptr) {
             c->BackColor = inherited;

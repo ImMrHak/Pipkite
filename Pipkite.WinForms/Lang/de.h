@@ -650,6 +650,8 @@ const wchar_t* const kDe[][2] = {
     {L"Start Pipkite when I sign in to Windows (opt-in)", L"Pipkite bei der Windows-Anmeldung starten (optional)"},
     {L"Show notifications for errors, reviews and updates", L"Benachrichtigungen für Fehler, Prüfungen und Updates anzeigen"},
     {L"Keep Windows awake while copying automatically (sleep would suspend execution)", L"Windows beim automatischen Kopieren wach halten (Ruhezustand würde die Ausführung anhalten)"},
+    {L"Copy 24/7 with your PC off: run Pipkite on a Windows VPS", L"Rund um die Uhr kopieren, auch bei ausgeschaltetem PC: Pipkite auf einem Windows-VPS betreiben"},
+    {L"Opens pipkite.com in your browser: what to rent and how to set it up.", L"Öffnet pipkite.com in Ihrem Browser: was Sie mieten und wie Sie es einrichten."},
     {L"Show the Get started list on the Dashboard until setup is complete", L"Liste Erste Schritte in der Übersicht zeigen, bis die Einrichtung fertig ist"},
     {L"Apply", L"Übernehmen"},
     {L"Save the theme, tray, startup and notification choices above.", L"Speichert die Auswahl oben zu Design, Infobereich, Start und Benachrichtigungen."},

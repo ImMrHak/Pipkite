@@ -39,6 +39,14 @@ public:
         L::AddField(ap, "", notify_);
         keepAwake_ = L::Check(Tr("Keep Windows awake while copying automatically (sleep would suspend execution)"));
         L::AddField(ap, "", keepAwake_);
+        LinkLabel^ vps = gcnew LinkLabel();
+        vps->Text = Tr("Copy 24/7 with your PC off: run Pipkite on a Windows VPS");
+        vps->AutoSize = true;
+        vps->Margin = Windows::Forms::Padding(0, 7, 16, 7);
+        vps->LinkClicked += gcnew LinkLabelLinkClickedEventHandler(this, &SettingsPage::OnVpsGuide);
+        L::Tip(vps, Tr("Opens pipkite.com in your browser: what to rent and how to set it up."));
+        ap->Controls->Add(gcnew Label());
+        ap->Controls->Add(vps);
         setupList_ = L::Check(Tr("Show the Get started list on the Dashboard until setup is complete"));
         L::AddField(ap, "", setupList_);
         Button^ saveAp = L::Btn(Tr("Apply"), "accent", Tr("Save the theme, tray, startup and notification choices above."));
@@ -559,6 +567,13 @@ private:
 
     void OnResetTours(Object^, EventArgs^) {
         if (ToursResetRequested != nullptr) ToursResetRequested();
+    }
+
+    // our own page, not the host's: the host can change without an app update. The site has every app language.
+    void OnVpsGuide(Object^, LinkLabelLinkClickedEventArgs^) {
+        String^ url = "https://pipkite.com" + (I18n::Language == "en" ? String::Empty : "/" + I18n::Language) + "/vps";
+        try { Diagnostics::Process::Start(url); }
+        catch (Exception^) { MessageBox::Show(FindForm(), Tr("Open this link:\r\n") + url, "Pipkite"); }
     }
 };
 

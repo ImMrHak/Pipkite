@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Settings links to running Pipkite 24/7 on a Windows VPS.** **Copy 24/7 with your PC off: run Pipkite on a
+  Windows VPS** opens the guide on pipkite.com, in your language.
+
 ## 1.1.4
 
 - **Market signals without an entry price can be traded, if you allow it.** Tick **Enter market signals that give no
