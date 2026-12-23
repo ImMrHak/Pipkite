@@ -23,6 +23,9 @@ Free and open source. Runs on your own Windows PC.
 
 </div>
 
+> [!WARNING]
+> **Only download Pipkite from the official sources:** [pipkite.com](https://pipkite.com/download) or [this repository's releases](https://github.com/ImMrHak/Pipkite/releases/latest). Fake copies of Pipkite exist and may contain malware. Check the address before you download, and don't run a "Pipkite" file from anywhere else.
+
 ## What is Pipkite?
 
 When a Telegram channel you follow posts a signal like this:
