@@ -20,15 +20,16 @@ interface Props {
   ogImage?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  langs?: readonly Lang[]; // languages this page exists in
 }
 
-const { lang, path, title, description, schema = [], ogImage = '/og.png', ogType = 'website', noindex = false } = Astro.props;
+const { lang, path, title, description, schema = [], ogImage = '/og.png', ogType = 'website', noindex = false, langs = LOCALES } = Astro.props;
 const d = t(lang);
 const meta = LOCALE_META[lang];
 const site = Astro.site!;
 const canonical = abs(site, localize(lang, path));
 const image = abs(site, ogImage);
-const alternates = LOCALES.map((l) => ({ lang: l, href: abs(site, localize(l, path)) }));
+const alternates = langs.map((l) => ({ lang: l, href: abs(site, localize(l, path)) }));
 const jsonLd = JSON.stringify(graph(organization(site), website(site, lang), ...schema)).replace(/</g, '\\u003c');
 ---
 
@@ -65,7 +66,7 @@ const jsonLd = JSON.stringify(graph(organization(site), website(site, lang), ...
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={d.meta.ogAlt} />
     <meta property="og:locale" content={meta.og} />
-    {LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE_META[l].og} />)}
+    {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE_META[l].og} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -88,7 +89,7 @@ const jsonLd = JSON.stringify(graph(organization(site), website(site, lang), ...
       class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-white"
       >{d.common.skip}</a
     >
-    <Header lang={lang} path={path} />
+    <Header lang={lang} path={path} langs={langs} />
     <main id="main">
       <slot />
     </main>

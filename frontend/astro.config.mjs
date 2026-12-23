@@ -7,6 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import { createHash } from 'node:crypto';
 import { THEME_SCRIPT } from './src/theme-script.mjs';
 import { CONTENT_UPDATED } from './src/config';
+import { BLOG_DATES } from './src/blog/dates';
 
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 
@@ -82,6 +83,10 @@ export default defineConfig({
       serialize(item) {
         const path = new URL(item.url).pathname.replace(/^\/(fr|es|de|ru|ar)(?=\/|$)/, '') || '/';
         item.priority = path === '/' ? 1.0 : ['/download', '/telegram-to-mt5-copier'].includes(path) ? 0.9 : 0.7;
+        const slug = path.match(/^\/blog\/(.+)$/)?.[1];
+        const dates = Object.values(BLOG_DATES).map((d) => d.updated).sort();
+        const blogDate = slug ? BLOG_DATES[/** @type {keyof typeof BLOG_DATES} */ (slug)]?.updated : path === '/blog' ? dates.at(-1) : null;
+        if (blogDate) item.lastmod = new Date(blogDate).toISOString();
         const en = item.links?.find((l) => l.lang === 'en');
         // links is shared by all languages of a page, so copy it instead of pushing
         if (en) item.links = [...(item.links ?? []), { lang: 'x-default', url: en.url }];

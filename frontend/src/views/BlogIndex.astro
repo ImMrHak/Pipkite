@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { BLOG_LANGS, BLOG_UI, POSTS, SLUGS, readMinutes, type BlogLang } from '../blog';
+import { BLOG_DATES } from '../blog/dates';
+import { localize } from '../i18n';
+import { date } from '../i18n/format';
+import { abs, breadcrumbs, webPage } from '../seo/schema';
+
+interface Props {
+  lang: BlogLang;
+}
+const { lang } = Astro.props;
+const ui = BLOG_UI[lang];
+const path = '/blog';
+const trail = [{ name: ui.name, path }];
+const site = Astro.site!;
+const posts = SLUGS.map((slug) => ({ slug, href: localize(lang, `/blog/${slug}`), ...POSTS[lang][slug] }));
+const schema = [
+  webPage(site, lang, path, ui.title, ui.description, {
+    '@type': 'CollectionPage',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(site, p.href), name: p.h1 })),
+    },
+  }),
+  breadcrumbs(site, lang, trail),
+];
+---
+
+<Layout lang={lang} path={path} title={ui.title} description={ui.description} schema={schema} langs={BLOG_LANGS}>
+  <div class="container-page pt-12 sm:pt-16">
+    <header class="mx-auto max-w-3xl text-center">
+      <Breadcrumbs lang={lang} trail={trail} />
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{ui.h1}</h1>
+      <p class="mt-5 text-lg text-pretty text-muted">{ui.lead}</p>
+    </header>
+    <ul class="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
+      {
+        posts.map((p) => (
+          <li class="card relative flex flex-col p-7">
+            <h2 class="text-xl leading-snug font-semibold text-balance text-fg">
+              <a href={p.href} class="after:absolute after:inset-0 hover:text-accent">{p.h1}</a>
+            </h2>
+            <p class="mt-3 flex-1 text-muted">{p.lead}</p>
+            <p class="mt-5 text-sm text-muted">
+              <time datetime={BLOG_DATES[p.slug].updated}>{date(lang, BLOG_DATES[p.slug].updated)}</time> · {ui.minutes(readMinutes(p))}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Layout>

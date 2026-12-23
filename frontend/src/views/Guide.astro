@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import ThemedShot, { type ShotName } from '../components/ThemedShot.astro';
+import { BLOG_UI, POSTS, SLUGS, hasBlog } from '../blog';
 import { CONTENT_UPDATED, RELEASE_DATE } from '../config';
 import { localize, localizeHtml, t, type Lang } from '../i18n';
 import { date } from '../i18n/format';
@@ -80,6 +81,17 @@ type FigureId = keyof typeof g.figures;
           </div>
           <a href={localize(lang, '/download')} class="btn-primary"><Icon name="download" size={16} /> {g.ctaButton}</a>
         </div>
+
+        {
+          hasBlog(lang) && (
+            <>
+              <h2>{BLOG_UI[lang].more}</h2>
+              <ul>
+                {SLUGS.map((s) => <li><a href={localize(lang, `/blog/${s}`)}>{POSTS[lang][s].h1}</a></li>)}
+              </ul>
+            </>
+          )
+        }
       </div>
     </div>
   </article>

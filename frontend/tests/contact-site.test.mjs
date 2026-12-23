@@ -11,6 +11,8 @@ const locales = [
   ['en', '', 'index.html', 'Contact Us', 'Home'],
   ['fr', '/fr', 'fr.html', 'Contactez-nous', 'Accueil'],
   ['es', '/es', 'es.html', 'Contáctanos', 'Inicio'],
+  ['de', '/de', 'de.html', 'Kontakt', 'Startseite'],
+  ['ru', '/ru', 'ru.html', 'Связаться', 'Главная'],
   ['ar', '/ar', 'ar.html', 'تواصل معنا', 'الرئيسية'],
 ];
 

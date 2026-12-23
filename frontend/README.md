@@ -77,6 +77,7 @@ Run `node --test tests/donation.test.mjs` for the address validation checks.
 frontend/
 ├── src/
 │   ├── i18n/         all the text, one file per language (en.ts is the reference)
+│   ├── blog/         blog articles in English and French, with their dates in dates.ts
 │   ├── views/        the pages: Home, Download, License, Guide, Contact, Donate, Changelog, Privacy, 404
 │   ├── pages/        the routes (English at /, other languages at /fr, /es, /ar)
 │   ├── components/   header, footer and home page sections
