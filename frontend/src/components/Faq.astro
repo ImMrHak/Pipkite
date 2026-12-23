@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { localizeHtml, t, type Lang } from '../i18n';
+import { localize, localizeHtml, t, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -24,7 +24,9 @@ const fq = t(lang).faq;
               <h3 class="text-base font-medium">{f.q}</h3>
               <Icon name="plus" size={18} class="shrink-0 text-muted transition group-open:rotate-45" />
             </summary>
-            <p class="-mt-1 pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
+            <p class="prose-links -mt-1 pb-5 text-sm leading-relaxed text-muted">
+              {f.a} {f.link && <a href={localize(lang, f.link.path)}>{f.link.text}</a>}
+            </p>
           </details>
         ))
       }

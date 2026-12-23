@@ -75,7 +75,12 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/get-license') && !/\/404$/.test(page) && (donationsEnabled || !/\/donate\/?$/.test(page)),
+      // My servers is a signed-in page: noindex, so no sitemap entry
+      filter: (page) =>
+        !page.includes('/get-license') &&
+        !/\/404$/.test(page) &&
+        !/\/vps\/servers$/.test(page) &&
+        (donationsEnabled || !/\/donate\/?$/.test(page)),
       // the real content date, google ignores lastmod that changes on every build
       lastmod: new Date(CONTENT_UPDATED),
       i18n: { defaultLocale: 'en', locales: LOCALES },

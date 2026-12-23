@@ -1,0 +1,212 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { API_BASE } from '../config';
+import { LOCALE_META, localize, localizeHtml, t, type Lang } from '../i18n';
+import { breadcrumbs, webPage } from '../seo/schema';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const s = d.vpsServers;
+const L = (p: string) => localize(lang, p);
+const path = '/vps/servers';
+const { vpsServersTitle: title, vpsServersDesc: description } = d.meta;
+const trail = [
+  { name: d.vps.breadcrumb, path: '/vps' },
+  { name: s.breadcrumb, path },
+];
+const site = Astro.site!;
+const schema = [webPage(site, lang, path, title, description), breadcrumbs(site, lang, trail)];
+const sitekey = import.meta.env.PUBLIC_SUPPORT_TURNSTILE_SITE_KEY?.trim();
+
+// every word the script shows
+const text = {
+  locale: lang === 'ar' ? 'ar-u-nu-latn' : LOCALE_META[lang].intl,
+  months: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i + 1, d.vps.months(i + 1)])),
+  loading: s.loading,
+  orderTitle: s.orderTitle,
+  renewalTitle: s.renewalTitle,
+  states: s.orderStates,
+  status: s.status,
+  power: s.power,
+  paidUntil: s.paidUntil,
+  endedHold: s.endedHold,
+  ended: s.ended,
+  deletedNote: s.deletedNote,
+  show: s.show,
+  hide: s.hide,
+  confirm: s.confirm,
+  done: s.done,
+  errors: s.errors,
+  linkSent: s.linkSent,
+  linkExpired: s.linkExpired,
+  signingIn: s.signingIn,
+  signInAgain: s.signInAgain,
+};
+const copyButton =
+  'inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md px-2 text-xs text-muted transition hover:bg-surface hover:text-fg';
+const actionButton = 'btn-ghost min-h-10 px-4 py-2 disabled:cursor-not-allowed disabled:opacity-60';
+---
+
+<Layout lang={lang} path={path} title={title} description={description} schema={schema} noindex>
+  <div class="container-page min-h-[calc(100dvh-10rem)] pt-12 sm:pt-16">
+    <header class="mx-auto max-w-3xl text-center">
+      <Breadcrumbs lang={lang} trail={trail} />
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{s.h1}</h1>
+      <p class="mt-4 text-lg text-pretty text-muted">{s.lead}</p>
+    </header>
+
+    <div class="mx-auto mt-10 max-w-3xl space-y-8" data-vps-servers data-api={API_BASE} data-lang={lang} data-sitekey={sitekey} data-text={JSON.stringify(text)}>
+      <section class="space-y-4" aria-label={s.orderTitle} data-orders hidden></section>
+
+      <p class="text-center text-sm text-muted [.no-js_&]:hidden" data-loading role="status">{s.loading}</p>
+      <noscript><p class="text-center text-sm text-muted">{d.vps.noScript}</p></noscript>
+
+      <section data-account hidden>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="min-w-0 text-sm text-muted">{s.signedInAs} <bdi class="font-medium break-all text-fg" dir="ltr" data-email></bdi></p>
+          <button type="button" class="btn-ghost min-h-10 px-4 py-2" data-sign-out>{s.signOut}</button>
+        </div>
+        <div class="mt-4 space-y-4" data-server-list></div>
+        <div class="card mt-4 p-7 text-center" data-no-servers hidden>
+          <p class="text-sm text-muted">{s.noServers}</p>
+          <a href={L('/vps#plans')} class="btn-primary mt-4 shadow-none">{s.orderOne}</a>
+        </div>
+      </section>
+
+      <section class="card p-6 sm:p-8" aria-labelledby="sign-in-title" data-sign-in hidden>
+        <h2 id="sign-in-title" class="text-xl font-semibold">{s.signInTitle}</h2>
+        <p class="mt-1.5 text-sm text-muted">{s.signInLead}</p>
+        <form class="mt-5" novalidate data-login-form>
+          <label class="block text-sm font-medium" for="login-email">{s.email}</label>
+          <div class="mt-1.5 flex flex-col gap-3 sm:flex-row">
+            <input class="field min-h-11 min-w-0 flex-1" id="login-email" name="email" type="email" maxlength="254" autocomplete="email" dir="ltr" required />
+            <button type="submit" class="btn-primary min-h-11 shadow-none disabled:cursor-not-allowed disabled:opacity-60">
+              <Icon name="mail" size={16} /> {s.sendLink}
+            </button>
+          </div>
+          <div class="mt-4 empty:hidden" data-verification></div>
+          <p class="mt-4 text-sm text-muted empty:hidden data-[error]:text-bad" data-login-status role="status" tabindex="-1"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <template data-order-template>
+    <article class="card overflow-hidden">
+      <div class="flex items-start gap-4 p-5 sm:p-6">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent data-[tone=good]:bg-good/15 data-[tone=good]:text-good data-[tone=warn]:bg-warn/15 data-[tone=warn]:text-warn data-[tone=bad]:bg-bad/15 data-[tone=bad]:text-bad" data-icon></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs text-muted"><span data-kind></span> <bdi class="font-mono" dir="ltr" data-reference></bdi> · <span data-summary></span></p>
+          <h2 class="mt-1 text-lg font-semibold" data-title></h2>
+          <p class="mt-1 text-sm text-pretty text-muted" data-text></p>
+          <div class="mt-4 flex flex-wrap gap-3 empty:hidden" data-actions></div>
+        </div>
+        <button type="button" class="-me-2 grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg" aria-label={s.forget} title={s.forget} data-forget>
+          <Icon name="close" size={16} />
+        </button>
+      </div>
+      <div class="space-y-5 border-t border-line p-5 sm:p-6" data-ready hidden>
+        <div data-login-slot></div>
+        <div class="guide !text-base">
+          <h3 class="!mt-0">{s.nextTitle}</h3>
+          <Fragment set:html={localizeHtml(lang, s.nextHtml)} />
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template data-pay-template>
+    <a class="btn-primary min-h-10 px-4 py-2 shadow-none" rel="noopener" data-pay><Icon name="arrow" size={16} class="rtl:-scale-x-100" /> {s.openPayment}</a>
+  </template>
+  <template data-reorder-template>
+    <a href={L('/vps#plans')} class="btn-ghost min-h-10 px-4 py-2">{s.orderOne}</a>
+  </template>
+
+  <template data-icon-templates>
+    <span data-icon-name="clock"><Icon name="clock" size={20} /></span>
+    <span data-icon-name="check"><Icon name="check" size={20} /></span>
+    <span data-icon-name="alert"><Icon name="alert" size={20} /></span>
+    <span data-icon-name="refresh"><Icon name="refresh" size={20} /></span>
+    <span data-icon-name="info"><Icon name="info" size={20} /></span>
+  </template>
+
+  <template data-login-template>
+    <div class="space-y-4">
+      <dl class="grid gap-3 sm:grid-cols-3">
+        <div class="min-w-0 rounded-xl bg-surface-2 px-4 py-3">
+          <dt class="text-xs text-muted">{s.address}</dt>
+          <dd class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <bdi class="min-w-0 break-all font-mono text-sm font-medium" dir="ltr" data-address></bdi>
+            <button type="button" class={`${copyButton} ms-auto`} data-copy-address><Icon name="copy" size={13} /> <span data-copy-label>{d.common.copy}</span></button>
+          </dd>
+        </div>
+        <div class="min-w-0 rounded-xl bg-surface-2 px-4 py-3">
+          <dt class="text-xs text-muted">{s.user}</dt>
+          <dd class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <bdi class="min-w-0 break-all font-mono text-sm font-medium" dir="ltr" data-user></bdi>
+            <button type="button" class={`${copyButton} ms-auto`} data-copy-user><Icon name="copy" size={13} /> <span data-copy-label>{d.common.copy}</span></button>
+          </dd>
+        </div>
+        <div class="min-w-0 rounded-xl bg-surface-2 px-4 py-3">
+          <dt class="text-xs text-muted">{s.password}</dt>
+          <dd class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <bdi class="min-w-0 break-all font-mono text-sm font-medium" dir="ltr" data-password>••••••••••••</bdi>
+            <span class="ms-auto flex shrink-0 items-center">
+              <button type="button" class={copyButton} data-show-password>{s.show}</button>
+              <button type="button" class={copyButton} data-copy-password hidden><Icon name="copy" size={13} /> <span data-copy-label>{d.common.copy}</span></button>
+            </span>
+          </dd>
+        </div>
+      </dl>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" class="btn-primary min-h-10 px-4 py-2 shadow-none" data-rdp><Icon name="download" size={16} /> {s.rdp}</button>
+        <p class="text-xs text-muted">{s.rdpNote}</p>
+      </div>
+    </div>
+  </template>
+
+  <template data-server-template>
+    <article class="card overflow-hidden">
+      <div class="flex flex-wrap items-start justify-between gap-3 p-5 sm:p-6">
+        <div class="min-w-0">
+          <h2 class="text-lg font-semibold" data-plan></h2>
+          <p class="mt-1 text-sm text-muted" data-dates></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted data-[tone=good]:bg-good/15 data-[tone=good]:text-good data-[tone=warn]:bg-warn/15 data-[tone=warn]:text-warn" data-status></span>
+          <span class="rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted data-[tone=good]:bg-good/15 data-[tone=good]:text-good" data-power hidden></span>
+        </div>
+      </div>
+      <div class="border-t border-line p-5 sm:p-6" data-login-slot hidden></div>
+      <div class="flex flex-wrap gap-2 border-t border-line px-5 py-4 sm:px-6" data-power-actions hidden>
+        <button type="button" class={actionButton} data-action="start" hidden><Icon name="zap" size={16} /> {s.start}</button>
+        <button type="button" class={actionButton} data-action="reboot" hidden><Icon name="refresh" size={16} /> {s.restart}</button>
+        <button type="button" class={actionButton} data-action="shutdown" hidden><Icon name="close" size={16} /> {s.shutdown}</button>
+        <button type="button" class={actionButton} data-action="password"><Icon name="key" size={16} /> {s.newPassword}</button>
+      </div>
+      <form class="flex flex-col gap-3 border-t border-line bg-bg px-5 py-4 sm:flex-row sm:items-end sm:px-6" data-renew hidden>
+        <label class="block min-w-0 flex-1">
+          <span class="block text-sm font-medium">{s.renewFor}</span>
+          <span class="relative mt-1.5 block">
+            <select class="field field-select min-h-11 cursor-pointer appearance-none pe-11 text-start" name="months"></select>
+            <svg class="pointer-events-none absolute end-4 top-1/2 mt-[3px] size-4 -translate-y-1/2 text-muted" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+          </span>
+        </label>
+        <button type="submit" class="btn-primary min-h-11 shadow-none disabled:cursor-not-allowed disabled:opacity-60"><Icon name="lock" size={16} /> {s.renew}</button>
+      </form>
+      <p class="border-t border-line px-5 py-3 text-sm text-muted empty:hidden data-[error]:text-bad sm:px-6" data-server-status role="status" tabindex="-1"></p>
+    </article>
+  </template>
+</Layout>
+
+<script>
+  import { mountServers } from '../vps/servers';
+
+  const root = document.querySelector<HTMLElement>('[data-vps-servers]');
+  if (root) mountServers(root);
+</script>

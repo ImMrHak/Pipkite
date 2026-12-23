@@ -19,6 +19,14 @@ export const fr: Dict = {
     guideTitle: 'Copier les signaux Telegram vers MT5 automatiquement (2026)',
     guideDesc:
       'Guide pas à pas pour copier les signaux Telegram vers MetaTrader 5 : connecter Telegram et MT5, choisir le format de chaque canal, régler le risque, tester sans risque.',
+    vpsTitle: 'Pipkite VPS – VPS Windows pour MT5 et la copie Telegram',
+    vpsDesc:
+      'Un VPS Windows de Pipkite pour copier les signaux Telegram vers MetaTrader 5 jour et nuit. Payez en crypto, il est installé automatiquement et se gère sur pipkite.com.',
+    vpsServersTitle: 'Mes serveurs – Pipkite VPS',
+    vpsServersDesc: 'Connectez-vous pour voir vos serveurs Pipkite VPS, leurs identifiants et leur date de fin, et pour les redémarrer ou les renouveler.',
+    vpsTermsTitle: 'Conditions de Pipkite VPS',
+    vpsTermsDesc:
+      'Les conditions d’achat et d’utilisation d’un serveur Pipkite VPS : paiement en crypto, livraison, renouvellement, remboursements et usage autorisé.',
     changelogTitle: `Journal des versions Pipkite – Nouveautés ${VERSION}`,
     changelogDesc: `Notes de version de Pipkite, le copieur Telegram vers MT5 gratuit. Dernière version : ${VERSION} : des ordres en attente depuis les idées de trade en anglais et en arabe, et les signaux au marché sans prix d’entrée.`,
     securityThanksTitle: 'Remerciements sécurité – Ceux qui ont rendu Pipkite plus sûr',
@@ -70,7 +78,7 @@ export const fr: Dict = {
     homeAria: 'Accueil Pipkite',
   },
 
-  nav: { how: 'Fonctionnement', guide: 'Guide d’installation', faq: 'FAQ', contact: 'Contactez-nous' },
+  nav: { how: 'Fonctionnement', guide: 'Guide d’installation', vps: 'VPS', faq: 'FAQ', contact: 'Contactez-nous' },
 
   footer: {
     tagline: 'Copieur gratuit de signaux Telegram vers MetaTrader 5 pour Windows. Lit la plupart des formats, apprend les autres.',
@@ -81,6 +89,8 @@ export const fr: Dict = {
     performance: 'Performances',
     changelog: 'Journal des versions',
     guide: 'Copier les signaux Telegram vers MT5',
+    vps: 'Pipkite VPS',
+    myServers: 'Mes serveurs',
     faq: 'FAQ',
     privacy: 'Confidentialité',
     security: 'Politique de sécurité',
@@ -287,6 +297,7 @@ export const fr: Dict = {
       {
         q: 'Mon PC doit-il rester allumé ?',
         a: 'Oui. Pipkite et MetaTrader tournent sur votre PC Windows : la veille, l’arrêt ou un terminal MT5 fermé suspendent la copie. Pipkite peut garder Windows éveillé pendant la copie ; pour copier 24 h/24, utilisez un VPS Windows.',
+        link: { path: '/vps', text: 'Obtenir un VPS Windows chez Pipkite' },
       },
       {
         q: 'Windows affiche un avertissement SmartScreen. Est-ce normal ?',
@@ -388,6 +399,7 @@ export const fr: Dict = {
       '.NET Framework 4.8 (inclus dans Windows 10/11)',
     ],
     reqNote: 'La veille, l’arrêt ou un terminal MT5 fermé suspendent la copie. Pour copier 24 h/24, utilisez un VPS Windows. L’application est en anglais, français, espagnol, allemand et russe.',
+    vpsLink: 'Obtenir un VPS Windows chez Pipkite',
   },
 
   license: {
@@ -454,7 +466,7 @@ export const fr: Dict = {
         id: 'need',
         title: 'Ce qu’il vous faut',
         html: `<ul>
-<li>Un PC Windows 10 (22H2) ou Windows 11, 64 bits, avec 4 Go de RAM. Un VPS Windows convient pour copier 24 h/24.</li>
+<li>Un PC Windows 10 (22H2) ou Windows 11, 64 bits, avec 4 Go de RAM. Un <a href="/vps">VPS Windows</a> convient pour copier 24 h/24.</li>
 <li>MetaTrader 5 (version bureau) connecté à votre courtier. Un compte démo est idéal pour le premier essai.</li>
 <li>Votre compte Telegram, membre des canaux ou groupes que vous voulez copier.</li>
 <li>Un API ID et un hash Telegram gratuits sur <code>my.telegram.org</code> (une minute).</li>
@@ -566,7 +578,7 @@ export const fr: Dict = {
         html: `<ul>
 <li>Associez d’abord un compte démo ; passez sur un compte réel seulement quand les résultats correspondent à vos attentes.</li>
 <li>Gardez toujours une règle de stop-loss et des limites de spread par symbole. Les symboles sans limites ne sont pas tradés.</li>
-<li>Gardez votre PC éveillé (Pipkite peut s’en charger) ou utilisez un VPS : la veille et l’arrêt suspendent la copie.</li>
+<li>Gardez votre PC éveillé (Pipkite peut s’en charger) ou utilisez un <a href="/vps">VPS</a> : la veille et l’arrêt suspendent la copie.</li>
 <li>Aucun copieur ne peut garantir exécution ni profit, et la revue IA peut se tromper.</li>
 </ul>`,
       },
@@ -601,6 +613,290 @@ export const fr: Dict = {
     ctaTitle: 'Prêt à copier votre premier signal ?',
     ctaText: 'Téléchargement gratuit, clé gratuite et un assistant qui fait le gros du travail.',
     ctaButton: 'Télécharger gratuitement',
+  },
+
+  vps: {
+    breadcrumb: 'Pipkite VPS',
+    eyebrow: 'Pipkite VPS',
+    h1: 'Un VPS Windows pour Pipkite et MetaTrader 5',
+    lead: 'Continuez à copier les signaux jour et nuit, même PC éteint. Payez en crypto, recevez votre serveur quelques minutes après la confirmation du paiement, et gérez-le ici.',
+    poweredBy: 'Propulsé par',
+    points: ['Prêt quelques minutes après la confirmation du paiement', 'Fichier Bureau à distance et identifiants dans Mes serveurs', 'Rappels avant la fin, renouvellement en un clic'],
+    seePlans: 'Voir les offres',
+    myServers: 'Mes serveurs',
+    plansTitle: 'Choisissez une offre',
+    plansLead: 'Prix en dollars américains. Vous payez en crypto via NOWPayments.',
+    period: 'Durée',
+    months: (n: number) => (n === 1 ? '1 mois' : `${n} mois`),
+    save: '−{n} %',
+    perMonth: '{price} par mois',
+    total: '{total} pour {period}',
+    recommended: 'Recommandé',
+    recommendedNote: 'La taille que nous recommandons pour Pipkite et MT5',
+    cpu: '{n} vCPU',
+    ram: '{n} Go de RAM',
+    disk: '{n} Go de disque',
+    order: 'Commander',
+    loading: 'Chargement des offres…',
+    noScript: 'Activez JavaScript pour voir les offres et commander.',
+    closedTitle: 'Pipkite VPS n’est pas disponible pour le moment',
+    closedText: 'Revenez bientôt. Vous pouvez aussi faire tourner Pipkite sur un VPS Windows d’un autre hébergeur : le guide est plus bas.',
+    closedButton: 'Lire le guide',
+    dialog: {
+      title: 'Commander {plan}',
+      email: 'E-mail',
+      emailHint: 'Les informations de votre serveur et les liens de connexion arrivent à cette adresse.',
+      total: 'Total',
+      termsHtml: 'J’accepte les <a href="/vps/terms" target="_blank">conditions de Pipkite VPS</a> et je veux que mon serveur soit installé tout de suite.',
+      pay: 'Payer en crypto',
+      payNote: 'À l’étape suivante, vous payez en USDT, BTC, ETH ou une autre crypto.',
+      cancel: 'Annuler',
+    },
+    status: {
+      sending: 'Création de votre commande…',
+      opening: 'Ouverture de la page de paiement…',
+      email: 'Saisissez une adresse e-mail valide.',
+      terms: 'Veuillez accepter les conditions.',
+      verification: 'Nous n’avons pas pu vérifier que vous n’êtes pas un robot. Réessayez.',
+      limited: 'Trop d’essais. Patientez quelques minutes, puis réessayez.',
+      closed: 'Pipkite VPS n’est pas disponible pour le moment.',
+      payment: 'La page de paiement n’a pas pu s’ouvrir. Réessayez dans quelques minutes.',
+      failed: 'Une erreur s’est produite. Réessayez, ou contactez-nous.',
+    },
+    howTitle: 'Comment ça marche',
+    how: [
+      { title: 'Commandez et payez', text: 'Choisissez une offre et une durée, saisissez votre e-mail et payez en crypto.' },
+      { title: 'Nous l’installons', text: 'Votre serveur Windows est en général prêt quelques minutes après la confirmation du paiement. Nous vous prévenons par e-mail.' },
+      { title: 'Connectez-vous', text: 'Ouvrez Mes serveurs, téléchargez le fichier Bureau à distance et connectez-vous. Installez ensuite MetaTrader 5 et Pipkite.' },
+      { title: 'Gardez-le en marche', text: 'Nous vous écrivons 7, 3 et 1 jour avant la date de fin. Renouvelez en un clic dans Mes serveurs.' },
+    ],
+    guideTitle: 'Installer Pipkite sur un VPS',
+    guideLead: 'Ces étapes valent pour Pipkite VPS comme pour un VPS Windows de n’importe quel autre hébergeur.',
+    sections: [
+      {
+        id: 'why',
+        title: 'Pourquoi un VPS',
+        html: `<p>La veille, l’arrêt, une coupure d’internet ou un MetaTrader fermé suspendent la copie. Un VPS (serveur privé virtuel) est un ordinateur Windows que vous louez dans un centre de données. Il reste allumé et en ligne : Pipkite et MetaTrader continuent de tourner pendant que votre PC est éteint.</p>
+<p>Vous l’utilisez depuis votre PC avec le Bureau à distance, et vous y installez Pipkite et MetaTrader comme sur un PC.</p>`,
+      },
+      {
+        id: 'need',
+        title: 'Ce qu’il vous faut',
+        html: `<ul>
+<li>Un VPS Windows 64 bits : Windows Server 2019 ou plus récent, ou Windows 10 (22H2) ou 11. Sous Windows Server 2019, l’installeur peut vous demander d’installer d’abord le .NET Framework 4.8 de Microsoft.</li>
+<li>Au moins 2 cœurs et 4 Go de RAM, comme pour un PC.</li>
+<li>Vos identifiants MetaTrader 5 chez votre courtier, votre compte Telegram et une <a href="/license">clé de licence gratuite</a>.</li>
+</ul>`,
+      },
+      {
+        id: 'setup',
+        title: 'Installation',
+        html: `<ol>
+<li>Obtenez un VPS Windows : commandez-en un ci-dessus, ou louez-en un chez un autre hébergeur. Si vous pouvez choisir son emplacement, prenez-en un proche des serveurs de votre courtier.</li>
+<li>Connectez-vous avec le Bureau à distance. Avec Pipkite VPS, téléchargez le fichier Bureau à distance dans <a href="/vps/servers">Mes serveurs</a> ; chez un autre hébergeur, utilisez l’adresse, le nom d’utilisateur et le mot de passe qu’il vous donne.</li>
+<li>Utilisez un mot de passe long que vous seul connaissez. Avec Pipkite VPS, <strong>Nouveau mot de passe</strong> dans Mes serveurs en crée un pour vous.</li>
+<li>Sur le VPS, téléchargez Pipkite uniquement depuis <a href="/download">pipkite.com</a> ou notre page GitHub, puis installez-le.</li>
+<li>Installez MetaTrader 5 depuis le site de votre courtier et connectez-vous.</li>
+<li>Suivez l’assistant de Pipkite comme sur un PC. Le <a href="/telegram-to-mt5-copier">guide d’installation</a> montre chaque étape.</li>
+<li>Essayez d’abord avec un compte démo.</li>
+</ol>`,
+      },
+      {
+        id: 'running',
+        title: 'Le garder en marche',
+        html: `<ul>
+<li>Pour partir, fermez simplement la fenêtre du Bureau à distance : Pipkite et MetaTrader continuent de tourner. Ne choisissez pas <strong>Se déconnecter</strong> dans le menu Démarrer : cela ferme votre session, et eux avec.</li>
+<li>Dans Pipkite, activez <strong>Démarrer Pipkite à l’ouverture de ma session Windows</strong> (Paramètres) et <strong>Démarrer MetaTrader automatiquement au lancement de Pipkite</strong> (page MetaTrader).</li>
+<li>Après un redémarrage du VPS, par exemple pour les mises à jour Windows, connectez-vous une fois avec le Bureau à distance. L’ouverture de session lance Pipkite, et Pipkite lance MetaTrader.</li>
+<li>Tant que Pipkite est arrêté, les trades ouverts restent chez votre courtier avec leur stop-loss et leur take-profit, mais aucun nouveau signal n’est copié.</li>
+</ul>`,
+      },
+      {
+        id: 'limits',
+        title: 'Ce qu’un VPS ne change pas',
+        html: `<ul>
+<li>Un VPS garde la copie active. Il ne rend ni les signaux meilleurs ni les trades plus rentables.</li>
+<li>La vitesse à laquelle les ordres arrivent chez votre courtier dépend de l’emplacement du VPS et des serveurs de votre courtier.</li>
+<li>Vos données Pipkite, votre session Telegram et votre connexion MetaTrader sont sur le VPS, et c’est l’hébergeur qui gère ce serveur. Choisissez un hébergeur de confiance.</li>
+</ul>`,
+      },
+      {
+        id: 'safety',
+        title: 'Rester en sécurité',
+        html: `<ul>
+<li>Utilisez un mot de passe long et unique pour le VPS et ne le partagez jamais. Le support Pipkite ne vous le demandera jamais.</li>
+<li>Laissez Windows installer ses mises à jour et ne partagez pas le VPS avec d’autres personnes.</li>
+<li>N’installez que des logiciels de confiance : le VPS contient votre session Telegram et votre connexion MetaTrader.</li>
+</ul>`,
+      },
+    ],
+    faqTitle: 'Questions',
+    faq: [
+      {
+        q: 'Qui fait tourner les serveurs ?',
+        a: 'GoVPSFX, un hébergeur de VPS pour traders, les fait tourner dans ses centres de données. Pipkite vend le service, encaisse le paiement et répond à vos questions à son sujet.',
+      },
+      {
+        q: 'Avec quelles cryptos puis-je payer ?',
+        a: 'USDT, BTC, ETH et bien d’autres, via NOWPayments. Les prix sont en dollars américains, et vous payez la même valeur dans la crypto de votre choix.',
+      },
+      {
+        q: 'En combien de temps mon serveur est-il prêt ?',
+        a: 'En général quelques minutes après la confirmation du paiement sur la blockchain. Si c’est plus long, nous vous écrivons. S’il n’est pas prêt sous 24 heures, nous vous remboursons intégralement.',
+      },
+      {
+        q: 'Comment m’y connecter ?',
+        a: 'Avec le Bureau à distance, inclus dans Windows ; Microsoft propose aussi des applications gratuites pour Mac, iPhone et Android. Mes serveurs affiche l’adresse, le nom d’utilisateur et le mot de passe, et vous donne un fichier Bureau à distance.',
+      },
+      {
+        q: 'Que se passe-t-il à la fin de la période ?',
+        a: 'Nous vous écrivons 7, 3 et 1 jour avant. Sans renouvellement, le serveur est arrêté et conservé peu de temps, puis supprimé avec tout son contenu. Le renouveler avant cela le remet tel qu’il était.',
+      },
+      {
+        q: 'Puis-je être remboursé ?',
+        a: 'Oui. Demandez-le dans les 3 jours suivant la livraison et nous vous remboursons intégralement. Les renouvellements ne sont pas remboursables. Les conditions donnent les détails.',
+      },
+      {
+        q: 'Puis-je choisir où se trouve le serveur ?',
+        a: 'Pas à la commande. Si vous avez besoin d’un pays précis, contactez-nous avant de commander.',
+      },
+      {
+        q: 'Puis-je y faire tourner d’autres logiciels ?',
+        a: 'Oui, c’est votre serveur Windows. Tout usage illégal ou abusif, comme le spam, les attaques ou le minage de crypto, est interdit et entraîne l’arrêt du serveur.',
+      },
+    ],
+    termsLink: 'Conditions de Pipkite VPS',
+  },
+
+  vpsServers: {
+    breadcrumb: 'Mes serveurs',
+    h1: 'Mes serveurs',
+    lead: 'Vos serveurs Pipkite VPS : leurs identifiants, leur date de fin et ce que vous pouvez en faire.',
+    signInTitle: 'Connexion',
+    signInLead: 'Saisissez l’e-mail utilisé pour la commande. Nous vous envoyons un lien de connexion, sans mot de passe.',
+    email: 'E-mail',
+    sendLink: 'M’envoyer un lien de connexion',
+    linkSent: 'Si cet e-mail a un Pipkite VPS, un lien de connexion est en route. Il ne sert qu’une fois, pendant 15 minutes.',
+    signingIn: 'Connexion en cours…',
+    linkExpired: 'Ce lien de connexion a expiré ou a déjà servi. Demandez-en un nouveau ci-dessous.',
+    signOut: 'Se déconnecter',
+    signedInAs: 'Connecté en tant que',
+    noServers: 'Aucun serveur pour cet e-mail pour l’instant.',
+    orderOne: 'Commander un serveur',
+    loading: 'Chargement…',
+    signInAgain: 'Vous avez été déconnecté. Veuillez vous reconnecter.',
+    orderTitle: 'Commande',
+    renewalTitle: 'Renouvellement',
+    orderStates: {
+      awaiting_payment: { title: 'En attente de votre paiement', text: 'Terminez le paiement sur la page de paiement. Cette page se met à jour toute seule.' },
+      confirming: { title: 'Paiement reçu', text: 'En attente de sa confirmation sur la blockchain. Cela peut prendre quelques minutes.' },
+      partially_paid: { title: 'Il manque une partie du paiement', text: 'Seule une partie du montant est arrivée. Payez le reste sur la même page de paiement, ou contactez-nous avec votre numéro de commande.' },
+      payment_failed: { title: 'Le paiement a expiré ou échoué', text: 'Si vous avez quand même envoyé des cryptos, contactez-nous avec votre numéro de commande. Sinon, vous pouvez commander à nouveau.' },
+      preparing: { title: 'Paiement confirmé', text: 'Installation de votre serveur. Cela prend en général quelques minutes.' },
+      ready: { title: 'Votre serveur est prêt', text: 'Voici ses identifiants. Vous les retrouvez aussi ici chaque fois que vous vous connectez avec votre e-mail.' },
+      readyNoLogin: { title: 'Votre serveur est prêt', text: 'Connectez-vous avec votre e-mail pour voir ses identifiants.' },
+      renewed: { title: 'Votre serveur est renouvelé', text: 'Sa nouvelle date de fin apparaît avec le serveur ci-dessous.' },
+      delayed: { title: 'Cela prend plus de temps que d’habitude', text: 'Nous le savons et nous nous en occupons. Nous vous écrivons dès que votre serveur est prêt. S’il n’est pas prêt sous 24 heures, nous vous remboursons intégralement.' },
+      refunded: { title: 'Cette commande a été remboursée', text: 'Contactez-nous si vous avez une question à son sujet.' },
+    },
+    openPayment: 'Ouvrir la page de paiement',
+    forget: 'Masquer cette commande',
+    status: { active: 'Actif', on_hold: 'Terminé', deleted: 'Supprimé' },
+    power: { running: 'En marche', stopped: 'Arrêté' },
+    paidUntil: 'Payé jusqu’au {date}',
+    endedHold: 'Terminé. Renouvelez-le avant le {date} pour le garder.',
+    ended: 'Terminé. Renouvelez-le vite pour le garder.',
+    deletedNote: 'Ce serveur a été supprimé après sa date de fin.',
+    address: 'Adresse',
+    user: 'Nom d’utilisateur',
+    password: 'Mot de passe',
+    show: 'Afficher',
+    hide: 'Masquer',
+    rdp: 'Fichier Bureau à distance',
+    rdpNote: 'Ouvrez le fichier, puis collez le mot de passe quand Windows le demande.',
+    restart: 'Redémarrer',
+    start: 'Démarrer',
+    shutdown: 'Arrêter',
+    newPassword: 'Nouveau mot de passe',
+    renew: 'Renouveler',
+    renewFor: 'Renouveler pour',
+    confirm: {
+      reboot: 'Redémarrer ce serveur ? Les programmes qui y tournent se ferment, et ne se rouvrent que s’ils démarrent avec Windows.',
+      shutdown: 'Arrêter ce serveur ? Pipkite et MetaTrader s’arrêtent jusqu’à ce que vous le redémarriez.',
+      password: 'Créer un nouveau mot de passe ? L’ancien ne fonctionnera plus.',
+    },
+    done: {
+      reboot: 'Redémarrage en cours. Cela prend une ou deux minutes.',
+      start: 'Démarrage en cours. Cela prend une ou deux minutes.',
+      shutdown: 'Arrêt en cours.',
+      password: 'Nouveau mot de passe défini.',
+    },
+    errors: {
+      email: 'Saisissez une adresse e-mail valide.',
+      limited: 'Trop d’essais. Patientez quelques minutes, puis réessayez.',
+      verification: 'Nous n’avons pas pu vérifier que vous n’êtes pas un robot. Réessayez.',
+      unavailable: 'Ce n’est pas disponible pour le moment. Réessayez dans quelques minutes.',
+      provider: 'Le serveur n’a pas répondu. Réessayez dans quelques minutes, ou contactez-nous.',
+      onHold: 'Renouvelez d’abord ce serveur.',
+      noPassword: 'Nous n’avons pas ce mot de passe. Utilisez Nouveau mot de passe pour en créer un.',
+      payment: 'La page de paiement n’a pas pu s’ouvrir. Réessayez dans quelques minutes.',
+      failed: 'Une erreur s’est produite. Réessayez, ou contactez-nous.',
+    },
+    nextTitle: 'Étapes suivantes',
+    nextHtml: `<ol>
+<li>Ouvrez le fichier Bureau à distance et connectez-vous avec le mot de passe ci-dessus.</li>
+<li>Sur le serveur, installez MetaTrader 5 depuis le site de votre courtier et <a href="/download">Pipkite</a>, puis suivez le <a href="/telegram-to-mt5-copier">guide d’installation</a>.</li>
+<li>Dans Pipkite, activez <strong>Démarrer Pipkite à l’ouverture de ma session Windows</strong> et <strong>Démarrer MetaTrader automatiquement au lancement de Pipkite</strong>.</li>
+<li>Pour partir, fermez la fenêtre du Bureau à distance. Ne vous déconnectez pas : cela ferme Pipkite et MetaTrader.</li>
+</ol>`,
+  },
+
+  vpsTerms: {
+    breadcrumb: 'Conditions',
+    h1: 'Conditions de Pipkite VPS',
+    lead: 'Les règles d’achat et d’utilisation d’un serveur Pipkite VPS, en termes simples.',
+    sections: [
+      {
+        h: 'Votre interlocuteur',
+        html: '<p>Pipkite vend Pipkite VPS et reste votre interlocuteur pour ce service. GoVPSFX, notre partenaire d’hébergement, fait tourner les serveurs dans ses centres de données. Vous payez Pipkite, et GoVPSFX ne reçoit de nous aucune de vos données personnelles.</p>',
+      },
+      {
+        h: 'Ce que vous obtenez',
+        html: '<p>Un serveur virtuel Windows avec les ressources de l’offre choisie, pour la durée payée, que vous utilisez avec le Bureau à distance. Nous l’installons dès la confirmation de votre paiement, en général en quelques minutes. S’il n’est pas prêt sous 24 heures, nous vous remboursons intégralement.</p>',
+      },
+      {
+        h: 'Prix et paiement',
+        html: '<p>Les prix sont en dollars américains et affichés avant le paiement. Vous payez en crypto via NOWPayments, sur sa propre page. Nous ne commençons l’installation qu’une fois le montant complet reçu ; si seule une partie arrive, payez le reste sur la même page ou contactez-nous. Les frais de réseau pour envoyer des cryptos sont à votre charge.</p>',
+      },
+      {
+        h: 'Fin de la période',
+        html: '<p>Nous vous écrivons 7, 3 et 1 jour avant la date de fin, et vous pouvez renouveler dans Mes serveurs. Sans renouvellement, le serveur est arrêté à la date de fin, conservé peu de temps, puis supprimé avec tout son contenu. Un serveur supprimé ne peut pas être récupéré.</p>',
+      },
+      {
+        h: 'Remboursements',
+        html: '<p>Demandez-le dans les 3 jours suivant la livraison et nous vous remboursons l’intégralité du prix payé en dollars américains, en USDT ou dans la crypto utilisée, à l’adresse que vous nous indiquez. Le serveur cesse alors d’être le vôtre. Les renouvellements ne sont pas remboursables.</p>',
+      },
+      {
+        h: 'Utilisation du serveur',
+        html: `<ul>
+<li>Le serveur est à votre disposition. Gardez son mot de passe pour vous, et conservez vos propres copies de tout ce qui compte : nous ne sauvegardons pas vos données.</li>
+<li>Ne l’utilisez pour rien d’illégal ou d’abusif, comme le spam, les attaques, le scan de réseaux, l’hameçonnage, les logiciels malveillants, la contrefaçon ou le minage de crypto. Nous arrêtons les serveurs utilisés ainsi, sans remboursement.</li>
+<li>Nous-mêmes ou GoVPSFX pouvons redémarrer un serveur pour maintenance ou sécurité.</li>
+</ul>`,
+      },
+      {
+        h: 'Pas de garantie',
+        html: '<p>Nous faisons en sorte que les serveurs tournent, mais nous ne pouvons pas promettre un service sans interruption. Un serveur ne rend pas le trading plus sûr ni plus rentable : le trading comporte un risque élevé de perte. Dans les limites permises par la loi, notre responsabilité se limite à ce que vous avez payé pour la période en cours.</p>',
+      },
+      {
+        h: 'Modifications',
+        html: '<p>Nous pouvons modifier ces conditions. La version affichée lors de votre commande ou de votre renouvellement s’applique à cette commande.</p>',
+      },
+      {
+        h: 'Contact',
+        html: '<p>Pour une question ou un remboursement, <a href="/contact">contactez-nous</a> avec votre numéro de commande.</p>',
+      },
+    ],
   },
 
   changelog: {
@@ -1028,6 +1324,10 @@ export const fr: Dict = {
       {
         h: 'Ce site',
         html: '<p>Le site compte les pages vues par page, langue et jour, et les clics de téléchargement par type de fichier. Le compteur de pages utilise votre adresse IP en mémoire pour la journée afin de limiter les abus. Chaque clic est compté. Si votre navigateur envoie Global Privacy Control ou Do Not Track, les pages vues ne sont pas comptées. Votre thème est conservé dans le navigateur. Notre hébergeur peut conserver des journaux serveur standard.</p>',
+      },
+      {
+        h: 'Pipkite VPS',
+        html: '<p>Quand vous commandez un serveur, nous conservons votre e-mail, votre commande (offre, durée, prix et état du paiement) ainsi que l’adresse, le nom d’utilisateur et le mot de passe de votre serveur, ce dernier chiffré. Nous nous en servons pour installer votre serveur, vous l’afficher dans Mes serveurs, vous envoyer ses e-mails (prêt, rappels, renouvellement) et vous aider. NOWPayments traite votre paiement sur sa propre page, selon sa propre politique de confidentialité, et nous indique seulement le montant et s’il a été payé. GoVPSFX, qui fait tourner les serveurs, ne reçoit de nous aucune donnée personnelle. La connexion dépose un cookie qui vous garde connecté jusqu’à 30 jours. Les liens de connexion et les sessions ne sont conservés que sous forme d’empreintes à sens unique et expirent d’eux-mêmes ; pour empêcher les abus, nous gardons brièvement une empreinte à clé de votre adresse réseau.</p>',
       },
       {
         h: 'Vos choix',

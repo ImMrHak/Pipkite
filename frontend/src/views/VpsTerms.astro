@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { VPS_TERMS_UPDATED } from '../config';
+import { localizeHtml, t, type Lang } from '../i18n';
+import { date } from '../i18n/format';
+import { breadcrumbs, webPage } from '../seo/schema';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const tm = d.vpsTerms;
+const path = '/vps/terms';
+const { vpsTermsTitle: title, vpsTermsDesc: description } = d.meta;
+const trail = [
+  { name: d.vps.breadcrumb, path: '/vps' },
+  { name: tm.breadcrumb, path },
+];
+const site = Astro.site!;
+const schema = [webPage(site, lang, path, title, description), breadcrumbs(site, lang, trail)];
+---
+
+<Layout lang={lang} path={path} title={title} description={description} schema={schema}>
+  <div class="container-page pt-12 sm:pt-16">
+    <header class="mx-auto max-w-3xl text-center">
+      <Breadcrumbs lang={lang} trail={trail} />
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">{tm.h1}</h1>
+      <p class="mt-4 text-sm text-muted">
+        {d.privacy.updated} <time datetime={VPS_TERMS_UPDATED}>{date(lang, VPS_TERMS_UPDATED)}</time>
+      </p>
+    </header>
+
+    <div class="guide mx-auto mt-10 max-w-3xl">
+      <div class="callout">
+        <p>{tm.lead}</p>
+      </div>
+      {
+        tm.sections.map((s) => (
+          <>
+            <h2>{s.h}</h2>
+            <Fragment set:html={localizeHtml(lang, s.html)} />
+          </>
+        ))
+      }
+      {d.privacy.englishPrevails && <p class="text-sm italic">{d.privacy.englishPrevails}</p>}
+    </div>
+  </div>
+</Layout>

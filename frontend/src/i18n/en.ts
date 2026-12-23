@@ -20,6 +20,14 @@ export const en = {
     guideTitle: 'How to Copy Telegram Signals to MT5 Automatically (2026)',
     guideDesc:
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
+    vpsTitle: 'Pipkite VPS – Windows VPS for MT5 and Telegram Copying',
+    vpsDesc:
+      'A Windows VPS from Pipkite to copy Telegram signals to MetaTrader 5 around the clock. Pay in crypto, get it set up automatically and manage it on pipkite.com.',
+    vpsServersTitle: 'My servers – Pipkite VPS',
+    vpsServersDesc: 'Sign in to see your Pipkite VPS servers, their login and end date, and to restart or renew them.',
+    vpsTermsTitle: 'Pipkite VPS Terms',
+    vpsTermsDesc:
+      'The terms for buying and using a Pipkite VPS server: crypto payment, delivery, renewal, refunds and acceptable use.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
     changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: pending orders from trade ideas in English and Arabic, and market signals without an entry price.`,
     securityThanksTitle: 'Security Thanks – People Who Made Pipkite Safer',
@@ -71,7 +79,7 @@ export const en = {
     homeAria: 'Pipkite home',
   },
 
-  nav: { how: 'How it works', guide: 'Setup guide', faq: 'FAQ', contact: 'Contact Us' },
+  nav: { how: 'How it works', guide: 'Setup guide', vps: 'VPS', faq: 'FAQ', contact: 'Contact Us' },
 
   footer: {
     tagline: 'Free Telegram-to-MetaTrader 5 signal copier for Windows. Reads most signal formats, learns the rest.',
@@ -82,6 +90,8 @@ export const en = {
     performance: 'Performance',
     changelog: 'Changelog',
     guide: 'How to copy Telegram signals to MT5',
+    vps: 'Pipkite VPS',
+    myServers: 'My servers',
     faq: 'FAQ',
     privacy: 'Privacy',
     security: 'Security policy',
@@ -288,6 +298,7 @@ export const en = {
       {
         q: 'Does my PC need to stay on?',
         a: 'Yes. Pipkite and MetaTrader run on your Windows PC, so sleep, shutdown or a closed MT5 terminal pause copying. Pipkite can keep Windows awake while copying; for 24/7 copying, run it on a Windows VPS.',
+        link: { path: '/vps', text: 'Get a Windows VPS from Pipkite' },
       },
       {
         q: 'Windows shows a SmartScreen warning. Is that normal?',
@@ -389,6 +400,7 @@ export const en = {
       '.NET Framework 4.8 (built into Windows 10/11)',
     ],
     reqNote: 'Sleep, shutdown or a closed MT5 terminal pause copying. For 24/7 copying, run it on a Windows VPS. The app is in English, French, Spanish, German and Russian.',
+    vpsLink: 'Get a Windows VPS from Pipkite',
   },
 
   license: {
@@ -455,7 +467,7 @@ export const en = {
         id: 'need',
         title: 'What you need',
         html: `<ul>
-<li>A Windows 10 (22H2) or Windows 11 PC, 64-bit, with 4 GB of RAM. A Windows VPS works for 24/7 copying.</li>
+<li>A Windows 10 (22H2) or Windows 11 PC, 64-bit, with 4 GB of RAM. A <a href="/vps">Windows VPS</a> works for 24/7 copying.</li>
 <li>MetaTrader 5 (desktop) logged in to your broker. A demo account is best for the first run.</li>
 <li>Your Telegram account, and membership of the channels or groups you want to copy.</li>
 <li>A free Telegram API ID and hash from <code>my.telegram.org</code> (takes a minute).</li>
@@ -567,7 +579,7 @@ export const en = {
         html: `<ul>
 <li>Pair a demo account first; move to a real account only when the results match what you expect.</li>
 <li>Always keep a stop-loss rule and per-symbol spread limits. Symbols without limits don't trade.</li>
-<li>Keep your PC awake (Pipkite can do this) or use a VPS: sleep and shutdown pause copying.</li>
+<li>Keep your PC awake (Pipkite can do this) or use a <a href="/vps">VPS</a>: sleep and shutdown pause copying.</li>
 <li>Remember no copier can guarantee fills or profits, and the AI review can be wrong.</li>
 </ul>`,
       },
@@ -602,6 +614,290 @@ export const en = {
     ctaTitle: 'Ready to copy your first signal?',
     ctaText: 'Free download, free key, and a setup wizard that does the heavy lifting.',
     ctaButton: 'Download free',
+  },
+
+  vps: {
+    breadcrumb: 'Pipkite VPS',
+    eyebrow: 'Pipkite VPS',
+    h1: 'A Windows VPS for Pipkite and MetaTrader 5',
+    lead: 'Keep copying signals around the clock while your PC is off. Pay in crypto, get your server minutes after the payment confirms, and manage it here.',
+    poweredBy: 'Powered by',
+    points: ['Ready minutes after the payment confirms', 'Remote Desktop file and login on My servers', 'Reminders before it ends, renewal in one click'],
+    seePlans: 'See plans',
+    myServers: 'My servers',
+    plansTitle: 'Choose a plan',
+    plansLead: 'Prices are in US dollars. You pay in crypto through NOWPayments.',
+    period: 'Period',
+    months: (n: number) => (n === 1 ? '1 month' : `${n} months`),
+    save: 'Save {n}%',
+    perMonth: '{price} a month',
+    total: '{total} for {period}',
+    recommended: 'Recommended',
+    recommendedNote: 'The size we recommend for Pipkite and MT5',
+    cpu: '{n} vCPU',
+    ram: '{n} GB RAM',
+    disk: '{n} GB disk',
+    order: 'Order',
+    loading: 'Loading plans…',
+    noScript: 'Turn on JavaScript to see the plans and order.',
+    closedTitle: "Pipkite VPS isn't available right now",
+    closedText: 'Please check back soon. You can also run Pipkite on a Windows VPS from another host: the guide is below.',
+    closedButton: 'Read the guide',
+    dialog: {
+      title: 'Order {plan}',
+      email: 'Email',
+      emailHint: 'Your server details and sign-in links go to this address.',
+      total: 'Total',
+      termsHtml: 'I accept the <a href="/vps/terms" target="_blank">Pipkite VPS terms</a> and want my server set up right away.',
+      pay: 'Pay with crypto',
+      payNote: 'On the next page you pay with USDT, BTC, ETH or another coin.',
+      cancel: 'Cancel',
+    },
+    status: {
+      sending: 'Creating your order…',
+      opening: 'Opening the payment page…',
+      email: 'Enter a valid email address.',
+      terms: 'Please accept the terms.',
+      verification: "We couldn't check that you're not a robot. Please try again.",
+      limited: 'Too many tries. Please wait a few minutes and try again.',
+      closed: "Pipkite VPS isn't available right now.",
+      payment: "The payment page couldn't be opened. Please try again in a few minutes.",
+      failed: 'Something went wrong. Please try again, or contact us.',
+    },
+    howTitle: 'How it works',
+    how: [
+      { title: 'Order and pay', text: 'Pick a plan and a period, enter your email and pay in crypto.' },
+      { title: 'We set it up', text: 'Your Windows server is usually ready a few minutes after the payment is confirmed. We email you when it is.' },
+      { title: 'Connect', text: 'Open My servers, download the Remote Desktop file and sign in. Then install MetaTrader 5 and Pipkite.' },
+      { title: 'Keep it running', text: 'We email you 7, 3 and 1 day before the end date. Renew in one click on My servers.' },
+    ],
+    guideTitle: 'Set up Pipkite on a VPS',
+    guideLead: 'These steps work on Pipkite VPS and on a Windows VPS from any other host.',
+    sections: [
+      {
+        id: 'why',
+        title: 'Why a VPS',
+        html: `<p>Sleep, shutdown, a lost internet connection or a closed MetaTrader pause copying. A VPS (virtual private server) is a Windows computer you rent in a data center. It stays on and online, so Pipkite and MetaTrader keep running while your PC is off.</p>
+<p>You use it from your PC with Remote Desktop, and you install Pipkite and MetaTrader on it the same way as on a PC.</p>`,
+      },
+      {
+        id: 'need',
+        title: 'What you need',
+        html: `<ul>
+<li>A Windows VPS, 64-bit: Windows Server 2019 or later, or Windows 10 (22H2) or 11. On Windows Server 2019, setup may ask you to install the .NET Framework 4.8 from Microsoft first.</li>
+<li>2 or more CPU cores and 4 GB of RAM, the same as for a PC.</li>
+<li>Your broker login for MetaTrader 5, your Telegram account and a <a href="/license">free Pipkite license key</a>.</li>
+</ul>`,
+      },
+      {
+        id: 'setup',
+        title: 'Set it up',
+        html: `<ol>
+<li>Get a Windows VPS: order one above, or rent one from another host. If you can choose its location, pick one close to your broker's servers.</li>
+<li>Connect with Remote Desktop. On Pipkite VPS, download the Remote Desktop file from <a href="/vps/servers">My servers</a>; with another host, use the address, user name and password it gives you.</li>
+<li>Use a long password that only you know. On Pipkite VPS, <strong>New password</strong> on My servers makes one for you.</li>
+<li>On the VPS, download Pipkite only from <a href="/download">pipkite.com</a> or our GitHub page, and install it.</li>
+<li>Install MetaTrader 5 from your broker and log in.</li>
+<li>Follow the Pipkite wizard as on a PC. The <a href="/telegram-to-mt5-copier">setup guide</a> shows each step.</li>
+<li>Try it with a demo account first.</li>
+</ol>`,
+      },
+      {
+        id: 'running',
+        title: 'Keep it running',
+        html: `<ul>
+<li>To leave, close the Remote Desktop window: Pipkite and MetaTrader keep running. Don't choose <strong>Sign out</strong> in the Start menu: that closes them.</li>
+<li>In Pipkite, turn on <strong>Start Pipkite when I sign in to Windows</strong> (Settings) and <strong>Start MetaTrader automatically when Pipkite starts</strong> (MetaTrader page).</li>
+<li>After the VPS restarts, for example for Windows updates, connect once with Remote Desktop. Signing in starts Pipkite, and Pipkite starts MetaTrader.</li>
+<li>While Pipkite is off, open trades stay at your broker with their stop loss and take profit, but no new signals are copied.</li>
+</ul>`,
+      },
+      {
+        id: 'limits',
+        title: "What a VPS doesn't change",
+        html: `<ul>
+<li>A VPS keeps copying on. It doesn't make signals better or trades more profitable.</li>
+<li>How fast orders reach your broker depends on where the VPS and your broker's servers are.</li>
+<li>Your Pipkite data, Telegram session and MetaTrader login live on the VPS, and the hosting company runs that server. Choose a host you trust.</li>
+</ul>`,
+      },
+      {
+        id: 'safety',
+        title: 'Staying safe',
+        html: `<ul>
+<li>Use a long, unique password for the VPS and never share it. Pipkite support never asks for it.</li>
+<li>Let Windows install its updates, and don't share the VPS with other people.</li>
+<li>Install only software you trust: the VPS holds your Telegram session and MetaTrader login.</li>
+</ul>`,
+      },
+    ],
+    faqTitle: 'Questions',
+    faq: [
+      {
+        q: 'Who runs the servers?',
+        a: 'GoVPSFX, a VPS host for traders, runs them in its data centers. Pipkite sells the service, takes the payment and answers your questions about it.',
+      },
+      {
+        q: 'Which coins can I pay with?',
+        a: 'USDT, BTC, ETH and many more, through NOWPayments. Prices are in US dollars, and you pay the same value in the coin you choose.',
+      },
+      {
+        q: 'How soon is my server ready?',
+        a: "Usually a few minutes after the payment is confirmed on the blockchain. If it takes longer, we email you. If it isn't ready within 24 hours, we refund you in full.",
+      },
+      {
+        q: 'How do I connect to it?',
+        a: 'With Remote Desktop, which is part of Windows; Microsoft also has free apps for Mac, iPhone and Android. My servers shows the address, user name and password, and gives you a Remote Desktop file.',
+      },
+      {
+        q: 'What happens when the period ends?',
+        a: "We email you 7, 3 and 1 day before. If you don't renew, the server is stopped and kept for a short time, then deleted with everything on it. Renewing before that brings it back as it was.",
+      },
+      {
+        q: 'Can I get a refund?',
+        a: "Yes. Ask within 3 days of delivery and we refund you in full. Renewals can't be refunded. The terms have the details.",
+      },
+      {
+        q: 'Can I choose where the server is?',
+        a: 'Not when ordering. If you need a particular country, contact us before you order.',
+      },
+      {
+        q: 'Can I run other software on it?',
+        a: "Yes, it's your Windows server. Anything illegal or abusive, such as spam, attacks or crypto mining, isn't allowed and gets the server stopped.",
+      },
+    ],
+    termsLink: 'Pipkite VPS terms',
+  },
+
+  vpsServers: {
+    breadcrumb: 'My servers',
+    h1: 'My servers',
+    lead: 'Your Pipkite VPS servers: their login, their end date and what you can do with them.',
+    signInTitle: 'Sign in',
+    signInLead: "Enter the email you ordered with. We'll send you a sign-in link, no password needed.",
+    email: 'Email',
+    sendLink: 'Email me a sign-in link',
+    linkSent: 'If this email has a Pipkite VPS, a sign-in link is on its way. It works once, for 15 minutes.',
+    signingIn: 'Signing you in…',
+    linkExpired: 'This sign-in link has expired or was already used. Ask for a new one below.',
+    signOut: 'Sign out',
+    signedInAs: 'Signed in as',
+    noServers: 'No servers for this email yet.',
+    orderOne: 'Order a server',
+    loading: 'Loading…',
+    signInAgain: 'You were signed out. Please sign in again.',
+    orderTitle: 'Order',
+    renewalTitle: 'Renewal',
+    orderStates: {
+      awaiting_payment: { title: 'Waiting for your payment', text: 'Finish paying on the payment page. This page updates by itself.' },
+      confirming: { title: 'Payment received', text: 'Waiting for the blockchain to confirm it. This can take a few minutes.' },
+      partially_paid: { title: 'Part of the payment is missing', text: 'Only part of the amount arrived. Pay the rest on the same payment page, or contact us with your order number.' },
+      payment_failed: { title: 'The payment expired or failed', text: 'If you sent coins anyway, contact us with your order number. Otherwise, you can order again.' },
+      preparing: { title: 'Payment confirmed', text: 'Setting up your server. This usually takes a few minutes.' },
+      ready: { title: 'Your server is ready', text: 'Here is its login. You also find it here whenever you sign in with your email.' },
+      readyNoLogin: { title: 'Your server is ready', text: 'Sign in with your email to see its login.' },
+      renewed: { title: 'Your server is renewed', text: 'Its new end date shows with the server below.' },
+      delayed: { title: 'This is taking longer than usual', text: "We know and we're on it. We'll email you as soon as your server is ready. If it isn't ready within 24 hours, we refund you in full." },
+      refunded: { title: 'This order was refunded', text: 'Contact us if you have a question about it.' },
+    },
+    openPayment: 'Open the payment page',
+    forget: 'Hide this order',
+    status: { active: 'Active', on_hold: 'Ended', deleted: 'Deleted' },
+    power: { running: 'Running', stopped: 'Stopped' },
+    paidUntil: 'Paid until {date}',
+    endedHold: 'Ended. Renew it by {date} to keep it.',
+    ended: 'Ended. Renew it soon to keep it.',
+    deletedNote: 'This server was deleted after its end date.',
+    address: 'Address',
+    user: 'User name',
+    password: 'Password',
+    show: 'Show',
+    hide: 'Hide',
+    rdp: 'Remote Desktop file',
+    rdpNote: 'Open the file, then paste the password when Windows asks for it.',
+    restart: 'Restart',
+    start: 'Start',
+    shutdown: 'Shut down',
+    newPassword: 'New password',
+    renew: 'Renew',
+    renewFor: 'Renew for',
+    confirm: {
+      reboot: 'Restart this server? Programs on it close, and open again only if they start with Windows.',
+      shutdown: 'Shut down this server? Pipkite and MetaTrader stop until you start it again.',
+      password: 'Make a new password? The old one stops working.',
+    },
+    done: {
+      reboot: 'Restarting. It takes a minute or two.',
+      start: 'Starting. It takes a minute or two.',
+      shutdown: 'Shutting down.',
+      password: 'New password set.',
+    },
+    errors: {
+      email: 'Enter a valid email address.',
+      limited: 'Too many tries. Please wait a few minutes and try again.',
+      verification: "We couldn't check that you're not a robot. Please try again.",
+      unavailable: "This isn't available right now. Please try again in a few minutes.",
+      provider: "The server didn't respond. Please try again in a few minutes, or contact us.",
+      onHold: 'Renew this server first.',
+      noPassword: "We don't have this password. Use New password to make one.",
+      payment: "The payment page couldn't be opened. Please try again in a few minutes.",
+      failed: 'Something went wrong. Please try again, or contact us.',
+    },
+    nextTitle: 'Next steps',
+    nextHtml: `<ol>
+<li>Open the Remote Desktop file and sign in with the password above.</li>
+<li>On the server, install MetaTrader 5 from your broker and <a href="/download">Pipkite</a>, then follow the <a href="/telegram-to-mt5-copier">setup guide</a>.</li>
+<li>In Pipkite, turn on <strong>Start Pipkite when I sign in to Windows</strong> and <strong>Start MetaTrader automatically when Pipkite starts</strong>.</li>
+<li>To leave, close the Remote Desktop window. Don't sign out: that closes Pipkite and MetaTrader.</li>
+</ol>`,
+  },
+
+  vpsTerms: {
+    breadcrumb: 'Terms',
+    h1: 'Pipkite VPS terms',
+    lead: 'The rules for buying and using a Pipkite VPS server, in plain language.',
+    sections: [
+      {
+        h: 'Who you deal with',
+        html: '<p>Pipkite sells Pipkite VPS and is your contact for it. GoVPSFX, our hosting partner, runs the servers in its data centers. You pay Pipkite, and GoVPSFX gets none of your personal details from us.</p>',
+      },
+      {
+        h: 'What you get',
+        html: "<p>A Windows virtual server with the resources of the plan you chose, for the period you paid for, that you use with Remote Desktop. We set it up once your payment is confirmed, usually within minutes. If it isn't ready within 24 hours, we refund you in full.</p>",
+      },
+      {
+        h: 'Prices and payment',
+        html: '<p>Prices are in US dollars and shown before you pay. You pay in crypto through NOWPayments, on its own page. We start setting up your server only when the full amount has arrived; if only part of it arrives, pay the rest on the same page or contact us. Network fees for sending crypto are yours.</p>',
+      },
+      {
+        h: 'End of the period',
+        html: "<p>We email you 7, 3 and 1 day before the end date, and you can renew on My servers. If you don't renew, the server is stopped at the end date, kept for a short time, then deleted with everything on it. A deleted server can't be recovered.</p>",
+      },
+      {
+        h: 'Refunds',
+        html: "<p>Ask within 3 days of delivery and we refund the full US dollar price you paid, in USDT or in the coin you paid with, to an address you give us. The server then stops being yours. Renewals can't be refunded.</p>",
+      },
+      {
+        h: 'Using the server',
+        html: `<ul>
+<li>The server is yours to use. Keep its password private, and keep your own copies of anything important: we don't back up your data.</li>
+<li>Don't use it for anything illegal or abusive, such as spam, attacks, scanning, phishing, malware, copyright infringement or crypto mining. We stop servers used that way, without a refund.</li>
+<li>We or GoVPSFX may restart a server for maintenance or security.</li>
+</ul>`,
+      },
+      {
+        h: 'No guarantees',
+        html: "<p>We work to keep servers running, but we can't promise uninterrupted service. A server doesn't make trading safer or more profitable: trading carries a high risk of loss. As far as the law allows, our liability is limited to what you paid for the current period.</p>",
+      },
+      {
+        h: 'Changes',
+        html: '<p>We may update these terms. The version shown when you order or renew applies to that order.</p>',
+      },
+      {
+        h: 'Contact',
+        html: '<p>For a question or a refund, <a href="/contact">contact us</a> with your order number.</p>',
+      },
+    ],
   },
 
   changelog: {
@@ -1029,6 +1325,10 @@ export const en = {
       {
         h: 'This website',
         html: '<p>The site counts page views by page, language and day, and download clicks by installer or zip. The page view counter uses your IP address in memory for that day to prevent inflated numbers. Every download click is counted. If your browser sends Global Privacy Control or Do Not Track, page views are skipped. Your theme choice (light or dark) is saved in your browser. Our hosting provider may keep standard server logs.</p>',
+      },
+      {
+        h: 'Pipkite VPS',
+        html: '<p>When you order a server we store your email, your order (plan, period, price and payment status) and your server’s address, user name and password, the password encrypted. We use them to set up your server, show it to you on My servers, send you its emails (ready, reminders, renewal) and help you. NOWPayments handles your payment on its own page, under its own privacy policy, and tells us only the amount and whether it was paid. GoVPSFX, which runs the servers, gets no personal details from us. Signing in sets one cookie that keeps you signed in for up to 30 days. Sign-in links and sessions are stored only as one-way hashes and expire on their own, and to stop abuse we briefly keep a keyed hash of your network address.</p>',
       },
       {
         h: 'Your choices',

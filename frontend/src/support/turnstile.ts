@@ -44,7 +44,7 @@ function loadTurnstile(): Promise<Turnstile> {
   return pending;
 }
 
-export async function verifyVisitor(container: HTMLElement, sitekey: string, language: string) {
+export async function verifyVisitor(container: HTMLElement, sitekey: string, language: string, action = 'support_ticket') {
   const turnstile = await loadTurnstile();
   let id: string | undefined;
   let timer: number | undefined;
@@ -54,7 +54,7 @@ export async function verifyVisitor(container: HTMLElement, sitekey: string, lan
       timer = window.setTimeout(fail, 90_000);
       const size = (container.parentElement?.clientWidth ?? 0) < 340 ? 'compact' : 'flexible';
       id = turnstile.render(container, {
-        sitekey, language, action: 'support_ticket', appearance: 'interaction-only', size,
+        sitekey, language, action, appearance: 'interaction-only', size,
         callback: resolve, 'error-callback': fail, 'expired-callback': fail, 'timeout-callback': fail,
       });
       container.scrollIntoView({ block: 'nearest' });

@@ -62,6 +62,17 @@ www.{$SITE_DOMAIN:localhost} {
 				header_down -Server
 			}
 		}
+		# Pipkite VPS: the store, My servers and the payment provider's notices
+		@vps path /api/v1/vps/*
+		handle @vps {
+			request_body {
+				max_size 16KB
+			}
+			reverse_proxy {$API_UPSTREAM:localhost:8080} {
+				header_up X-Real-IP {client_ip}
+				header_down -Server
+			}
+		}
 		# AI reviews carry the market candles of 5 timeframes (about 30 KB)
 		@aiSuggest path /api/v1/ai/suggest
 		handle @aiSuggest {

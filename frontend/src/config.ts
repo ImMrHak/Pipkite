@@ -78,6 +78,12 @@ export const COMPARISON: { label: string; p50Ms: number }[] = [
 ];
 export const COMPARISON_METHOD = '';
 
+// /vps: the company whose servers Pipkite VPS resells, named in the "Powered by" badge. The plans and prices come
+// from the backend at runtime, so the page never shows a price the store wouldn't charge.
+export const VPS_PROVIDER = 'GoVPSFX';
+// the date the VPS terms last changed (not CONTENT_UPDATED: terms date from when their text changes)
+export const VPS_TERMS_UPDATED = '2026-12-23';
+
 // /security-thanks: people who privately reported a real security problem, newest first, added with their OK
 // once it's fixed. url is optional (their site or GitHub profile). findings names a list in i18n
 // securityThanks.findings: only what was patched, shown with the version that fixed it.
