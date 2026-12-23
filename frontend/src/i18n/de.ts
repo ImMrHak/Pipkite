@@ -73,7 +73,7 @@ export const de: Dict = {
     homeAria: 'Pipkite-Startseite',
   },
 
-  nav: { how: 'So funktioniert’s', guide: 'Einrichtung', faq: 'FAQ', contact: 'Kontakt' },
+  nav: { how: 'So funktioniert’s', guide: 'Einrichtung', vps: 'VPS', faq: 'FAQ', contact: 'Kontakt' },
 
   footer: {
     tagline: 'Kostenloser Signalkopierer von Telegram nach MetaTrader 5 für Windows. Liest die meisten Signalformate und lernt den Rest.',

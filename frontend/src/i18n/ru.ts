@@ -73,7 +73,7 @@ export const ru: Dict = {
     homeAria: 'Главная Pipkite',
   },
 
-  nav: { how: 'Как это работает', guide: 'Руководство', faq: 'Вопросы', contact: 'Связаться' },
+  nav: { how: 'Как это работает', guide: 'Руководство', vps: 'VPS', faq: 'Вопросы', contact: 'Связаться' },
 
   footer: {
     tagline: 'Бесплатный копировщик сигналов из Telegram в MetaTrader 5 для Windows. Читает большинство форматов сигналов, остальным учится.',
