@@ -1,0 +1,9 @@
+---
+import View from '../../../views/BlogIndex.astro';
+import { BLOG_LANGS, type BlogLang } from '../../../blog';
+
+export const getStaticPaths = () => BLOG_LANGS.filter((l) => l !== 'en').map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params as { lang: BlogLang };
+---
+
+<View lang={lang} />

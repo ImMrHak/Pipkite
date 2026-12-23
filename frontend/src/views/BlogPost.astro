@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import ThemedShot from '../components/ThemedShot.astro';
+import { BLOG_LANGS, BLOG_UI, POSTS, SLUGS, readMinutes, type BlogLang, type Slug } from '../blog';
+import { BLOG_DATES } from '../blog/dates';
+import { localize, localizeHtml, t } from '../i18n';
+import { date } from '../i18n/format';
+import { abs, blogPosting, breadcrumbs, faqPage, webPage } from '../seo/schema';
+
+interface Props {
+  lang: BlogLang;
+  slug: Slug;
+}
+const { lang, slug } = Astro.props;
+const d = t(lang);
+const ui = BLOG_UI[lang];
+const post = POSTS[lang][slug];
+const { published, updated } = BLOG_DATES[slug];
+const path = `/blog/${slug}`;
+const trail = [{ name: ui.name, path: '/blog' }, { name: post.h1, path }];
+const site = Astro.site!;
+const schema = [
+  webPage(site, lang, path, post.title, post.description, { dateModified: updated }),
+  blogPosting(site, lang, path, post.h1, post.description, abs(site, '/og.png'), published, updated),
+  faqPage(site, lang, path, post.faq),
+  breadcrumbs(site, lang, trail),
+];
+const others = SLUGS.filter((s) => s !== slug);
+---
+
+<Layout lang={lang} path={path} title={post.title} description={post.description} schema={schema} ogType="article" langs={BLOG_LANGS}>
+  <article class="container-page pt-12 sm:pt-16">
+    <header class="mx-auto max-w-3xl text-center">
+      <Breadcrumbs lang={lang} trail={trail} />
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{post.h1}</h1>
+      <p class="mt-5 text-lg text-pretty text-muted">{post.lead}</p>
+      <p class="mt-4 text-sm text-muted">
+        {ui.by} Pipkite · {ui.updated} <time datetime={updated}>{date(lang, updated)}</time> · {ui.minutes(readMinutes(post))}
+      </p>
+    </header>
+
+    <div class="mx-auto mt-12 grid max-w-6xl gap-12 lg:grid-cols-[240px_1fr]">
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <nav aria-label={d.common.onThisPage} class="card p-5">
+          <p class="text-xs font-semibold tracking-wide text-muted uppercase">{d.common.onThisPage}</p>
+          <ol class="mt-3 space-y-2 text-sm">
+            {post.sections.map((s) => <li><a href={`#${s.id}`} class="text-muted hover:text-fg">{s.title}</a></li>)}
+            <li><a href="#faq" class="text-muted hover:text-fg">{ui.faq}</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="guide min-w-0">
+        <div class="callout">
+          <p class="font-semibold text-fg">{ui.short}</p>
+          <p>{post.short}</p>
+        </div>
+
+        {
+          post.sections.map((s) => (
+            <>
+              <h2 id={s.id}>{s.title}</h2>
+              {s.figure && (
+                <figure>
+                  <div class="overflow-hidden rounded-xl border border-line" dir="ltr">
+                    <ThemedShot name={s.figure.name} alt={s.figure.alt} />
+                  </div>
+                  <figcaption>{s.figure.caption}</figcaption>
+                </figure>
+              )}
+              <Fragment set:html={localizeHtml(lang, s.html)} />
+            </>
+          ))
+        }
+
+        <h2 id="faq">{ui.faq}</h2>
+        {
+          post.faq.map((f) => (
+            <>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </>
+          ))
+        }
+
+        <div class="not-guide card mt-14 flex flex-col items-start gap-5 p-7 sm:flex-row sm:items-center">
+          <div class="flex-1">
+            <p class="text-lg font-semibold text-fg">{d.guide.ctaTitle}</p>
+            <p class="mt-1 text-sm text-muted">{d.guide.ctaText}</p>
+          </div>
+          <a href={localize(lang, '/download')} class="btn-primary"><Icon name="download" size={16} /> {d.guide.ctaButton}</a>
+        </div>
+
+        <h2>{ui.more}</h2>
+        <ul>
+          {others.map((s) => <li><a href={localize(lang, `/blog/${s}`)}>{POSTS[lang][s].h1}</a></li>)}
+          <li><a href={localize(lang, '/telegram-to-mt5-copier')}>{d.guide.h1}</a></li>
+        </ul>
+        <p class="text-sm">{ui.about}</p>
+      </div>
+    </div>
+  </article>
+</Layout>

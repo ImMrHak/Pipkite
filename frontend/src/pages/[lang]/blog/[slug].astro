@@ -1,0 +1,10 @@
+---
+import View from '../../../views/BlogPost.astro';
+import { BLOG_LANGS, SLUGS, type BlogLang, type Slug } from '../../../blog';
+
+export const getStaticPaths = () =>
+  BLOG_LANGS.filter((l) => l !== 'en').flatMap((lang) => SLUGS.map((slug) => ({ params: { lang, slug } })));
+const { lang, slug } = Astro.params as { lang: BlogLang; slug: Slug };
+---
+
+<View lang={lang} slug={slug} />

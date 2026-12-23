@@ -1,0 +1,9 @@
+---
+import View from '../../views/BlogPost.astro';
+import { SLUGS, type Slug } from '../../blog';
+
+export const getStaticPaths = () => SLUGS.map((slug) => ({ params: { slug } }));
+const { slug } = Astro.params as { slug: Slug };
+---
+
+<View lang="en" slug={slug} />

@@ -8,7 +8,7 @@ const p95 = num(L, BENCH.ownOverheadP95Ms, 1);
 
 export const ru: Dict = {
   meta: {
-    homeTitle: 'Pipkite: бесплатный копировщик сигналов из Telegram в MT5',
+    homeTitle: 'Бесплатный копировщик сигналов из Telegram в MT5 | Pipkite',
     homeDesc:
       'Pipkite — бесплатное приложение для Windows, которое копирует сигналы из Telegram в MetaTrader 5 примерно за 3 мс. Читает большинство форматов сигналов, с проверкой ИИ и паузой в один клик.',
     downloadTitle: `Скачать Pipkite ${VERSION} – бесплатный копировщик Telegram в MT5`,

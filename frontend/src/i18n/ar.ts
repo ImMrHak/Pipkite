@@ -9,7 +9,7 @@ const p95 = num(L, BENCH.ownOverheadP95Ms, 1);
 
 export const ar: Dict = {
   meta: {
-    homeTitle: 'Pipkite: ناسخ إشارات Telegram إلى MT5 مجانًا',
+    homeTitle: 'ناسخ إشارات Telegram إلى MT5 مجانًا | Pipkite',
     homeDesc:
       'Pipkite تطبيق Windows مجاني ينسخ إشارات التداول من Telegram إلى MetaTrader 5 في نحو 3 ملّي ثانية، ويقرأ معظم تنسيقات الإشارات، مع مراجعة بالذكاء الاصطناعي.',
     downloadTitle: `تنزيل Pipkite ${VERSION} – ناسخ Telegram إلى MT5 مجانًا`,

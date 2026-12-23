@@ -1,13 +1,15 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import { hasBlog } from '../blog';
 import { LOCALES, LOCALE_META, localize, t, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
   path: string; // without the /fr, /es, /ar prefix
+  langs?: readonly Lang[]; // the other languages go to their home page
 }
-const { lang, path } = Astro.props;
+const { lang, path, langs = LOCALES } = Astro.props;
 const d = t(lang);
 const L = (p: string) => localize(lang, p);
 
@@ -17,6 +19,7 @@ const links = [
   { href: '/telegram-to-mt5-copier', label: d.nav.guide },
   { href: '/#faq', label: d.nav.faq },
   { href: '/contact', label: d.nav.contact },
+  ...(hasBlog(lang) ? [{ href: '/blog', label: 'Blog' }] : []),
 ];
 const activeLink = 'aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg aria-[current=location]:bg-surface-2 aria-[current=location]:text-fg';
 ---
@@ -60,7 +63,7 @@ const activeLink = 'aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg
             LOCALES.map((l) => (
               <li>
                 <a
-                  href={localize(l, path)}
+                  href={localize(l, langs.includes(l) ? path : '/')}
                   hreflang={l}
                   lang={l}
                   aria-current={l === lang ? 'page' : undefined}

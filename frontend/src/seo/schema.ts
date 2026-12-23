@@ -137,4 +137,18 @@ export function article(
   };
 }
 
+export function blogPosting(
+  site: URL,
+  lang: Lang,
+  path: string,
+  headline: string,
+  description: string,
+  image: string,
+  datePublished: string,
+  dateModified: string,
+): Thing {
+  // written by Pipkite: the author is the organization, as in article()
+  return { ...article(site, lang, path, headline, description, image, datePublished), '@type': 'BlogPosting', dateModified };
+}
+
 export const graph = (...things: Thing[]) => ({ '@context': 'https://schema.org', '@graph': things });

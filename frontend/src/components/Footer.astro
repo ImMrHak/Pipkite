@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { hasBlog } from '../blog';
 import { GITHUB_URL, IDEAS_URL, TELEGRAM_URL, VERSION, YOUTUBE_URL } from '../config';
 import { localize, t, type Lang } from '../i18n';
 
@@ -52,6 +53,7 @@ const social = [
       <p class="text-sm font-semibold text-fg">{d.footer.help}</p>
       <ul class="mt-3 space-y-2 text-sm text-muted">
         <li><a class="hover:text-fg" href={L('/telegram-to-mt5-copier')}>{d.footer.guide}</a></li>
+        {hasBlog(lang) && <li><a class="hover:text-fg" href={L('/blog')}>Blog</a></li>}
         <li><a class="hover:text-fg" href={L('/#faq')}>{d.footer.faq}</a></li>
         <li><a class="hover:text-fg" href={L('/contact')}>{d.nav.contact}</a></li>
         <li><a class="hover:text-fg" href={L('/privacy')}>{d.footer.privacy}</a></li>
