@@ -2,7 +2,7 @@
 
 export const SITE_NAME = 'Pipkite';
 export const VERSION = '1.1.4';
-export const CONTENT_UPDATED = '2026-12-21';
+export const CONTENT_UPDATED = '2026-12-23';
 
 // empty = hidden
 export const CONTACT_EMAIL = 'support@pipkite.com';
@@ -77,6 +77,14 @@ export const COMPARISON: { label: string; p50Ms: number }[] = [
   // { label: 'Copier B', p50Ms: 0 },
 ];
 export const COMPARISON_METHOD = '';
+
+// /vps: the Windows VPS host we tested. The link and code carry our referral, so the page discloses the
+// commission next to them. Empty url = no partner box, and the page stays a plain VPS guide.
+export const VPS_PARTNER = {
+  name: 'GoVPSFX',
+  url: 'https://my.govpsfx.com/?ref=NTE5MjQ6OkVO',
+  code: 'NTE5MjQ6OkVO',
+};
 
 // /security-thanks: people who privately reported a real security problem, newest first, added with their OK
 // once it's fixed. url is optional (their site or GitHub profile). findings names a list in i18n

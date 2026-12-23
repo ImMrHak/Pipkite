@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { CONTENT_UPDATED, VPS_PARTNER } from '../config';
+import { localize, localizeHtml, t, type Lang } from '../i18n';
+import { date } from '../i18n/format';
+import { abs, article, breadcrumbs, webPage } from '../seo/schema';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const v = d.vps;
+const g = d.guide;
+const path = '/vps';
+const { vpsTitle: title, vpsDesc: description } = d.meta;
+const trail = [{ name: v.breadcrumb, path }];
+const site = Astro.site!;
+const schema = [
+  webPage(site, lang, path, title, description),
+  article(site, lang, path, title, description, abs(site, '/og.png'), '2026-12-23'),
+  breadcrumbs(site, lang, trail),
+];
+---
+
+<Layout lang={lang} path={path} title={title} description={description} schema={schema} ogType="article">
+  <article class="container-page pt-12 sm:pt-16">
+    <header class="mx-auto max-w-3xl text-center">
+      <Breadcrumbs lang={lang} trail={trail} />
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{v.h1}</h1>
+      <p class="mt-5 text-lg text-pretty text-muted">{v.lead}</p>
+      <p class="mt-4 text-sm text-muted">
+        {g.updated} <time datetime={CONTENT_UPDATED}>{date(lang, CONTENT_UPDATED)}</time>
+      </p>
+    </header>
+
+    <div class="guide mx-auto mt-12 max-w-3xl">
+      <div class="callout">
+        <p class="font-semibold text-fg">{g.shortTitle}</p>
+        <p>{v.short}</p>
+      </div>
+
+      {
+        VPS_PARTNER.url && (
+          <section aria-labelledby="partner" class="not-guide card mt-8 p-6 sm:p-7">
+            <h2 id="partner" class="text-lg font-semibold text-fg">{v.partner.title(VPS_PARTNER.name)}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{v.partner.text}</p>
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href={VPS_PARTNER.url} rel="sponsored noopener" class="btn-primary">
+                {v.partner.button(VPS_PARTNER.name)} <Icon name="arrow" size={16} class="rtl:-scale-x-100" />
+              </a>
+              {VPS_PARTNER.code && (
+                <div class="flex items-center justify-between gap-3 rounded-xl bg-surface-2 py-1.5 ps-3 pe-1.5">
+                  <div class="min-w-0 leading-tight">
+                    <span class="block text-xs text-muted">{v.partner.code}</span>
+                    <span class="font-mono text-sm font-medium text-fg" dir="ltr">{VPS_PARTNER.code}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy={VPS_PARTNER.code}
+                    class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted transition hover:bg-surface hover:text-fg"
+                  >
+                    <Icon name="copy" size={13} /> <span data-copy-label>{d.common.copy}</span>
+                  </button>
+                </div>
+              )}
+            </div>
+            <p class="mt-4 text-xs leading-relaxed text-muted">{v.partner.disclosure}</p>
+          </section>
+        )
+      }
+
+      {
+        v.sections.map((s) => (
+          <>
+            <h2 id={s.id}>{s.title}</h2>
+            <Fragment set:html={localizeHtml(lang, s.html)} />
+          </>
+        ))
+      }
+
+      <div class="not-guide card mt-14 flex flex-col items-start gap-5 p-7 sm:flex-row sm:items-center">
+        <div class="flex-1">
+          <p class="text-lg font-semibold text-fg">{g.ctaTitle}</p>
+          <p class="mt-1 text-sm text-muted">{g.ctaText}</p>
+        </div>
+        <a href={localize(lang, '/download')} class="btn-primary"><Icon name="download" size={16} /> {g.ctaButton}</a>
+      </div>
+    </div>
+  </article>
+</Layout>

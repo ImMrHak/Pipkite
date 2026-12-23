@@ -20,6 +20,9 @@ export const en = {
     guideTitle: 'How to Copy Telegram Signals to MT5 Automatically (2026)',
     guideDesc:
       'Step-by-step guide to copy Telegram trading signals to MetaTrader 5 automatically: connect Telegram and MT5, pick each channel’s format, set risk rules, test safely.',
+    vpsTitle: 'Run Pipkite 24/7 on a Windows VPS – Telegram MT5 Copier',
+    vpsDesc:
+      'Run Pipkite and MetaTrader 5 on a Windows VPS so Telegram signals keep copying while your PC is off: what to rent, setup steps and staying safe.',
     changelogTitle: `Pipkite Changelog – What's New in ${VERSION}`,
     changelogDesc: `Release notes for Pipkite, the free Telegram to MT5 copier. Latest: version ${VERSION}: pending orders from trade ideas in English and Arabic, and market signals without an entry price.`,
     securityThanksTitle: 'Security Thanks – People Who Made Pipkite Safer',
@@ -82,6 +85,7 @@ export const en = {
     performance: 'Performance',
     changelog: 'Changelog',
     guide: 'How to copy Telegram signals to MT5',
+    vps: 'Run 24/7 on a VPS',
     faq: 'FAQ',
     privacy: 'Privacy',
     security: 'Security policy',
@@ -288,6 +292,7 @@ export const en = {
       {
         q: 'Does my PC need to stay on?',
         a: 'Yes. Pipkite and MetaTrader run on your Windows PC, so sleep, shutdown or a closed MT5 terminal pause copying. Pipkite can keep Windows awake while copying; for 24/7 copying, run it on a Windows VPS.',
+        link: { path: '/vps', text: 'How to run Pipkite on a VPS' },
       },
       {
         q: 'Windows shows a SmartScreen warning. Is that normal?',
@@ -389,6 +394,7 @@ export const en = {
       '.NET Framework 4.8 (built into Windows 10/11)',
     ],
     reqNote: 'Sleep, shutdown or a closed MT5 terminal pause copying. For 24/7 copying, run it on a Windows VPS. The app is in English, French, Spanish, German and Russian.',
+    vpsLink: 'How to run Pipkite on a VPS',
   },
 
   license: {
@@ -455,7 +461,7 @@ export const en = {
         id: 'need',
         title: 'What you need',
         html: `<ul>
-<li>A Windows 10 (22H2) or Windows 11 PC, 64-bit, with 4 GB of RAM. A Windows VPS works for 24/7 copying.</li>
+<li>A Windows 10 (22H2) or Windows 11 PC, 64-bit, with 4 GB of RAM. A <a href="/vps">Windows VPS</a> works for 24/7 copying.</li>
 <li>MetaTrader 5 (desktop) logged in to your broker. A demo account is best for the first run.</li>
 <li>Your Telegram account, and membership of the channels or groups you want to copy.</li>
 <li>A free Telegram API ID and hash from <code>my.telegram.org</code> (takes a minute).</li>
@@ -567,7 +573,7 @@ export const en = {
         html: `<ul>
 <li>Pair a demo account first; move to a real account only when the results match what you expect.</li>
 <li>Always keep a stop-loss rule and per-symbol spread limits. Symbols without limits don't trade.</li>
-<li>Keep your PC awake (Pipkite can do this) or use a VPS: sleep and shutdown pause copying.</li>
+<li>Keep your PC awake (Pipkite can do this) or use a <a href="/vps">VPS</a>: sleep and shutdown pause copying.</li>
 <li>Remember no copier can guarantee fills or profits, and the AI review can be wrong.</li>
 </ul>`,
       },
@@ -602,6 +608,82 @@ export const en = {
     ctaTitle: 'Ready to copy your first signal?',
     ctaText: 'Free download, free key, and a setup wizard that does the heavy lifting.',
     ctaButton: 'Download free',
+  },
+
+  vps: {
+    breadcrumb: 'Windows VPS',
+    h1: 'Run Pipkite 24/7 on a Windows VPS',
+    lead:
+      'Pipkite copies only while Windows and MetaTrader are running. On a VPS they keep running in a data center, so signals keep copying while your own PC is off.',
+    short:
+      'Rent a Windows VPS with 2 CPU cores and 4 GB of RAM, connect to it with Remote Desktop, and install Pipkite and MetaTrader 5 as on a PC. When you leave, close the Remote Desktop window instead of signing out.',
+    partner: {
+      title: (name: string) => `Tested with ${name}`,
+      text:
+        'We ran Pipkite and MetaTrader 5 on their Windows virtual server with 4 GB of RAM; choose that over a shared terminal server. Their servers are in the Netherlands, Germany and Finland, and they can move yours on request. You rent and pay on their site, and they support the server.',
+      button: (name: string) => `Rent a VPS at ${name}`,
+      code: 'Referral code',
+      disclosure:
+        'We earn a commission when you rent through this link or code, at no extra cost to you. Pipkite runs on any Windows VPS that meets the requirements below.',
+    },
+    sections: [
+      {
+        id: 'why',
+        title: 'Why a VPS',
+        html: `<p>Sleep, shutdown, a lost internet connection or a closed MetaTrader pause copying. A VPS (virtual private server) is a Windows computer you rent in a data center. It stays on and online, so Pipkite and MetaTrader keep running while your PC is off.</p>
+<p>You use it from your PC with Remote Desktop, and you install Pipkite and MetaTrader on it the same way as on a PC.</p>`,
+      },
+      {
+        id: 'need',
+        title: 'What you need',
+        html: `<ul>
+<li>A Windows VPS, 64-bit: Windows Server 2019 or later, or Windows 10 (22H2) or 11. On Windows Server 2019, setup may ask you to install the .NET Framework 4.8 from Microsoft first.</li>
+<li>2 or more CPU cores and 4 GB of RAM, the same as for a PC.</li>
+<li>Your broker login for MetaTrader 5, your Telegram account and a <a href="/license">free Pipkite license key</a>.</li>
+</ul>`,
+      },
+      {
+        id: 'setup',
+        title: 'Set it up',
+        html: `<ol>
+<li>Rent a Windows VPS. If you can choose its location, pick one close to your broker's servers.</li>
+<li>Connect with Remote Desktop, using the address, user name and password your host gives you.</li>
+<li>Change the password to a long one that only you know.</li>
+<li>On the VPS, download Pipkite only from <a href="/download">pipkite.com</a> or our GitHub page, and install it.</li>
+<li>Install MetaTrader 5 from your broker and log in.</li>
+<li>Follow the Pipkite wizard as on a PC. The <a href="/telegram-to-mt5-copier">setup guide</a> shows each step.</li>
+<li>Try it with a demo account first.</li>
+</ol>`,
+      },
+      {
+        id: 'running',
+        title: 'Keep it running',
+        html: `<ul>
+<li>To leave, close the Remote Desktop window: Pipkite and MetaTrader keep running. Don't choose <strong>Sign out</strong> in the Start menu: that closes them.</li>
+<li>In Pipkite, turn on <strong>Start Pipkite when I sign in to Windows</strong> (Settings) and <strong>Start MetaTrader automatically when Pipkite starts</strong> (MetaTrader page).</li>
+<li>After the VPS restarts, for example for Windows updates, connect once with Remote Desktop. Signing in starts Pipkite, and Pipkite starts MetaTrader.</li>
+<li>While Pipkite is off, open trades stay at your broker with their stop loss and take profit, but no new signals are copied.</li>
+</ul>`,
+      },
+      {
+        id: 'limits',
+        title: "What a VPS doesn't change",
+        html: `<ul>
+<li>A VPS keeps copying on. It doesn't make signals better or trades more profitable.</li>
+<li>How fast orders reach your broker depends on where the VPS and your broker's servers are.</li>
+<li>Your Pipkite data, Telegram session and MetaTrader login live on the VPS, and the hosting company runs that server. Choose a host you trust.</li>
+</ul>`,
+      },
+      {
+        id: 'safety',
+        title: 'Staying safe',
+        html: `<ul>
+<li>Use a long, unique password for the VPS and never share it. Pipkite support never asks for it.</li>
+<li>Let Windows install its updates, and don't share the VPS with other people.</li>
+<li>Install only software you trust: the VPS holds your Telegram session and MetaTrader login.</li>
+</ul>`,
+      },
+    ],
   },
 
   changelog: {
@@ -1029,6 +1111,11 @@ export const en = {
       {
         h: 'This website',
         html: '<p>The site counts page views by page, language and day, and download clicks by installer or zip. The page view counter uses your IP address in memory for that day to prevent inflated numbers. Every download click is counted. If your browser sends Global Privacy Control or Do Not Track, page views are skipped. Your theme choice (light or dark) is saved in your browser. Our hosting provider may keep standard server logs.</p>',
+      },
+      {
+        h: 'Partner links',
+        html:
+          '<p>The <a href="/vps">VPS page</a> links to a hosting company we tested. The link and code on that page tell the host you came from us, so it can pay us a commission when you rent. We share no data with the host, and its own privacy policy applies on its site.</p>',
       },
       {
         h: 'Your choices',

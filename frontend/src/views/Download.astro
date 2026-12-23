@@ -119,7 +119,9 @@ const options = [
           ))
         }
       </ul>
-      <p class="mt-6 rounded-xl bg-surface-2 p-4 text-xs leading-relaxed text-muted">{dl.reqNote}</p>
+      <p class="prose-links mt-6 rounded-xl bg-surface-2 p-4 text-xs leading-relaxed text-muted">
+        {dl.reqNote} <a href={L('/vps')}>{dl.vpsLink}</a>
+      </p>
     </div>
   </section>
 </Layout>

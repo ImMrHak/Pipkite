@@ -78,7 +78,7 @@ password stays inside MetaTrader.
 
 ## Requirements
 
-- Windows 10 or 11, 64-bit. For copying 24/7, a Windows VPS.
+- Windows 10 or 11, 64-bit. For copying 24/7, a [Windows VPS](https://pipkite.com/vps).
 - MetaTrader 5 (desktop) from your broker. **Start with a demo account.**
 - A Telegram account that's a member of the channels you want to copy, and a free API ID and hash from
   [my.telegram.org](https://my.telegram.org).

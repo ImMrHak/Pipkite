@@ -19,6 +19,9 @@ export const es: Dict = {
     guideTitle: 'Cómo copiar señales de Telegram a MT5 automáticamente (2026)',
     guideDesc:
       'Guía paso a paso para copiar señales de Telegram a MetaTrader 5: conecta Telegram y MT5, elige el formato de cada canal, fija tu riesgo y prueba.',
+    vpsTitle: 'Pipkite 24/7 en un VPS con Windows – Copiador Telegram MT5',
+    vpsDesc:
+      'Ejecuta Pipkite y MetaTrader 5 en un VPS con Windows para seguir copiando señales de Telegram con tu PC apagado: qué alquilar, pasos y seguridad.',
     changelogTitle: `Novedades de Pipkite – Versión ${VERSION}`,
     changelogDesc: `Notas de versión de Pipkite, el copiador gratuito de Telegram a MT5. Última versión: ${VERSION}: órdenes pendientes a partir de ideas de trading en inglés y árabe, y señales a mercado sin precio de entrada.`,
     securityThanksTitle: 'Agradecimientos de seguridad – Quienes hicieron Pipkite más seguro',
@@ -81,6 +84,7 @@ export const es: Dict = {
     performance: 'Rendimiento',
     changelog: 'Novedades',
     guide: 'Cómo copiar señales de Telegram a MT5',
+    vps: 'Copia 24/7 en un VPS',
     faq: 'Preguntas frecuentes',
     privacy: 'Privacidad',
     security: 'Política de seguridad',
@@ -287,6 +291,7 @@ export const es: Dict = {
       {
         q: '¿Mi PC tiene que estar encendido?',
         a: 'Sí. Pipkite y MetaTrader funcionan en tu PC con Windows, así que la suspensión, el apagado o un terminal MT5 cerrado pausan la copia. Pipkite puede mantener Windows despierto mientras copia; para copiar 24/7, usa un VPS con Windows.',
+        link: { path: '/vps', text: 'Cómo usar Pipkite en un VPS' },
       },
       {
         q: 'Windows muestra un aviso de SmartScreen. ¿Es normal?',
@@ -388,6 +393,7 @@ export const es: Dict = {
       '.NET Framework 4.8 (incluido en Windows 10/11)',
     ],
     reqNote: 'La suspensión, el apagado o un terminal MT5 cerrado pausan la copia. Para copiar 24/7, usa un VPS con Windows. La app está en inglés, francés, español, alemán y ruso.',
+    vpsLink: 'Cómo usar Pipkite en un VPS',
   },
 
   license: {
@@ -454,7 +460,7 @@ export const es: Dict = {
         id: 'need',
         title: 'Qué necesitas',
         html: `<ul>
-<li>Un PC con Windows 10 (22H2) o Windows 11, de 64 bits, con 4 GB de RAM. Un VPS con Windows sirve para copiar 24/7.</li>
+<li>Un PC con Windows 10 (22H2) o Windows 11, de 64 bits, con 4 GB de RAM. Un <a href="/vps">VPS con Windows</a> sirve para copiar 24/7.</li>
 <li>MetaTrader 5 (escritorio) con sesión iniciada en tu bróker. Una cuenta demo es lo mejor para empezar.</li>
 <li>Tu cuenta de Telegram, miembro de los canales o grupos que quieres copiar.</li>
 <li>Un API ID y un hash de Telegram gratis en <code>my.telegram.org</code> (un minuto).</li>
@@ -566,7 +572,7 @@ export const es: Dict = {
         html: `<ul>
 <li>Empareja primero una cuenta demo; pasa a una cuenta real solo cuando los resultados sean los que esperas.</li>
 <li>Mantén siempre una regla de stop-loss y límites de spread por símbolo. Los símbolos sin límites no se operan.</li>
-<li>Mantén tu PC despierto (Pipkite puede hacerlo) o usa un VPS: la suspensión y el apagado pausan la copia.</li>
+<li>Mantén tu PC despierto (Pipkite puede hacerlo) o usa un <a href="/vps">VPS</a>: la suspensión y el apagado pausan la copia.</li>
 <li>Ningún copiador puede garantizar ejecuciones ni beneficios, y la revisión con IA puede equivocarse.</li>
 </ul>`,
       },
@@ -601,6 +607,82 @@ export const es: Dict = {
     ctaTitle: '¿Listo para copiar tu primera señal?',
     ctaText: 'Descarga gratis, clave gratis y un asistente que hace el trabajo pesado.',
     ctaButton: 'Descargar gratis',
+  },
+
+  vps: {
+    breadcrumb: 'VPS con Windows',
+    h1: 'Ejecuta Pipkite 24/7 en un VPS con Windows',
+    lead:
+      'Pipkite solo copia mientras Windows y MetaTrader están en marcha. En un VPS siguen en marcha en un centro de datos, así que las señales se siguen copiando con tu PC apagado.',
+    short:
+      'Alquila un VPS con Windows, 2 núcleos y 4 GB de RAM, conéctate con Escritorio remoto e instala Pipkite y MetaTrader 5 como en un PC. Al terminar, cierra la ventana de Escritorio remoto en lugar de cerrar sesión.',
+    partner: {
+      title: (name: string) => `Probado con ${name}`,
+      text:
+        'Ejecutamos Pipkite y MetaTrader 5 en su servidor virtual con Windows y 4 GB de RAM; elige ese y no un servidor de terminales compartido. Sus servidores están en los Países Bajos, Alemania y Finlandia, y pueden mover el tuyo si lo pides. Alquilas y pagas en su web, y ellos dan soporte al servidor.',
+      button: (name: string) => `Alquilar un VPS en ${name}`,
+      code: 'Código de referido',
+      disclosure:
+        'Ganamos una comisión si alquilas con este enlace o código, sin coste extra para ti. Pipkite funciona en cualquier VPS con Windows que cumpla los requisitos de abajo.',
+    },
+    sections: [
+      {
+        id: 'why',
+        title: 'Por qué un VPS',
+        html: `<p>La suspensión, el apagado, un corte de internet o un MetaTrader cerrado pausan la copia. Un VPS (servidor privado virtual) es un equipo con Windows que alquilas en un centro de datos. Sigue encendido y conectado, así que Pipkite y MetaTrader siguen en marcha con tu PC apagado.</p>
+<p>Lo usas desde tu PC con Escritorio remoto, e instalas Pipkite y MetaTrader en él igual que en un PC.</p>`,
+      },
+      {
+        id: 'need',
+        title: 'Qué necesitas',
+        html: `<ul>
+<li>Un VPS con Windows de 64 bits: Windows Server 2019 o posterior, o Windows 10 (22H2) u 11. En Windows Server 2019, el instalador puede pedirte que instales antes .NET Framework 4.8 de Microsoft.</li>
+<li>2 o más núcleos y 4 GB de RAM, lo mismo que para un PC.</li>
+<li>Tus datos de acceso a MetaTrader 5 de tu bróker, tu cuenta de Telegram y una <a href="/license">clave de licencia gratis</a>.</li>
+</ul>`,
+      },
+      {
+        id: 'setup',
+        title: 'Configúralo',
+        html: `<ol>
+<li>Alquila un VPS con Windows. Si puedes elegir su ubicación, escoge una cerca de los servidores de tu bróker.</li>
+<li>Conéctate con Escritorio remoto, con la dirección, el usuario y la contraseña que te da tu proveedor.</li>
+<li>Cambia la contraseña por una larga que solo tú conozcas.</li>
+<li>En el VPS, descarga Pipkite solo desde <a href="/download">pipkite.com</a> o nuestra página de GitHub, e instálalo.</li>
+<li>Instala MetaTrader 5 desde la web de tu bróker e inicia sesión.</li>
+<li>Sigue el asistente de Pipkite como en un PC. La <a href="/telegram-to-mt5-copier">guía de configuración</a> muestra cada paso.</li>
+<li>Pruébalo primero con una cuenta demo.</li>
+</ol>`,
+      },
+      {
+        id: 'running',
+        title: 'Mantenlo en marcha',
+        html: `<ul>
+<li>Para salir, cierra la ventana de Escritorio remoto: Pipkite y MetaTrader siguen en marcha. No elijas <strong>Cerrar sesión</strong> en el menú Inicio: eso los cierra.</li>
+<li>En Pipkite, activa <strong>Iniciar Pipkite al iniciar sesión en Windows</strong> (Ajustes) e <strong>Iniciar MetaTrader automáticamente al iniciar Pipkite</strong> (página MetaTrader).</li>
+<li>Cuando el VPS se reinicie, por ejemplo por actualizaciones de Windows, conéctate una vez con Escritorio remoto. Al iniciar sesión se abre Pipkite, y Pipkite abre MetaTrader.</li>
+<li>Mientras Pipkite está cerrado, las operaciones abiertas siguen en tu bróker con su stop-loss y su take-profit, pero no se copian señales nuevas.</li>
+</ul>`,
+      },
+      {
+        id: 'limits',
+        title: 'Lo que un VPS no cambia',
+        html: `<ul>
+<li>Un VPS mantiene la copia activa. No mejora las señales ni hace las operaciones más rentables.</li>
+<li>La rapidez con la que las órdenes llegan a tu bróker depende de dónde estén el VPS y los servidores de tu bróker.</li>
+<li>Tus datos de Pipkite, tu sesión de Telegram y tu acceso a MetaTrader están en el VPS, y la empresa de hosting gestiona ese servidor. Elige un proveedor de confianza.</li>
+</ul>`,
+      },
+      {
+        id: 'safety',
+        title: 'Mantente seguro',
+        html: `<ul>
+<li>Usa una contraseña larga y única para el VPS y nunca la compartas. El soporte de Pipkite nunca te la pedirá.</li>
+<li>Deja que Windows instale sus actualizaciones y no compartas el VPS con otras personas.</li>
+<li>Instala solo software de confianza: el VPS guarda tu sesión de Telegram y tu acceso a MetaTrader.</li>
+</ul>`,
+      },
+    ],
   },
 
   changelog: {
@@ -1028,6 +1110,11 @@ export const es: Dict = {
       {
         h: 'Esta web',
         html: '<p>La web cuenta las páginas vistas por página, idioma y día, y los clics de descarga por tipo de archivo. El contador de páginas usa tu dirección IP en memoria durante el día para evitar abusos. Se cuentan todos los clics de descarga. Si tu navegador indica Global Privacy Control o Do Not Track, se omiten las páginas vistas. El tema se guarda en el navegador. El proveedor de alojamiento puede conservar registros estándar del servidor.</p>',
+      },
+      {
+        h: 'Enlaces de socios',
+        html:
+          '<p>La <a href="/vps">página del VPS</a> enlaza con una empresa de hosting que probamos. El enlace y el código de esa página le indican que vienes de nuestra parte, para que pueda pagarnos una comisión si alquilas. No compartimos ningún dato con esa empresa, y en su web se aplica su propia política de privacidad.</p>',
       },
       {
         h: 'Tus opciones',
