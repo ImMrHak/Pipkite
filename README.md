@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/svg/pipkite-logo-on-dark.svg">
-  <img src="brand/svg/pipkite-logo-on-light.svg" alt="Pipkite" width="300">
+  <source media="(prefers-color-scheme: dark)" srcset="frontend/src/assets/brand/pipkite-logo-on-dark.png">
+  <img src="frontend/src/assets/brand/pipkite-logo-on-light.png" alt="Pipkite" width="360">
 </picture>
 
 ### Copy trading signals from Telegram to MetaTrader 5, safely and in milliseconds.

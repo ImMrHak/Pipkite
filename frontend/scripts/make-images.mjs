@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = (f) => join(root, 'public', f);
 
-// the icons in public/ come from ../brand (the logo set); this only builds the social image
-const brandLogo = join(root, '..', 'brand', 'svg', 'pipkite-logo-on-dark.svg');
+// the icons in public/ are made from the new logo mark; this only builds the social image
+const brandLogo = join(root, 'src', 'assets', 'brand', 'pipkite-logo-on-dark.png');
 
 const W = 1200;
 const H = 630;
@@ -41,7 +41,7 @@ const frame = Buffer.from(
 
 await sharp(Buffer.from(bg))
   .composite([
-    { input: await sharp(brandLogo, { density: 40 }).resize({ width: 250 }).toBuffer(), left: 64, top: 58 },
+    { input: await sharp(brandLogo).resize({ width: 280 }).toBuffer(), left: 64, top: 58 },
     { input: frame, left: 618, top: 168 },
     { input: shot, left: 620, top: 170 },
   ])
